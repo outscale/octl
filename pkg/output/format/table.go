@@ -37,6 +37,7 @@ var (
 			"in-use":    style.Green,
 			"allocated": style.Green,
 			"active":    style.Green,
+			"UP":        style.Green,
 
 			"creating":           style.Yellow,
 			"pending":            style.Yellow,
@@ -50,6 +51,7 @@ var (
 			"detaching":          style.Yellow,
 			"shutting-down":      style.Yellow,
 			"pending-acceptance": style.Yellow,
+			"UNKNOWN":            style.Yellow,
 
 			"deleting":     style.Red,
 			"deleted":      style.Red,
@@ -58,6 +60,7 @@ var (
 			"expired":      style.Red,
 			"failed":       style.Red,
 			"terminated":   style.Red,
+			"DOWN":         style.Red,
 
 			StateDisappeared: style.Faint,
 		},
