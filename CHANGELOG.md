@@ -1,5 +1,26 @@
 # 📜 Changelog
 
+## [v0.0.37](https://github.com/outscale/octl/releases/tag/v0.0.37) - 2026-12-01
+
+### ✨ Added
+* 🚸 ux(output): replace -o raw with -o json --raw / do not hide 0 values in yaml by @jfbus in https://github.com/outscale/octl/pull/401
+* 🚸 ux(--watch): display disappearing rows in --watch by @jfbus in https://github.com/outscale/octl/pull/403
+* ✨ feat(storage): bucket teardown command by @ryohkhn in https://github.com/outscale/octl/pull/408
+* ✨ feat(storage): object teardown command by @ryohkhn in https://github.com/outscale/octl/pull/409
+### 🛠️ Changed / Refactoring
+* 🚸 ux(storage): add --version flag to 'object describe' by @ryohkhn in https://github.com/outscale/octl/pull/400
+* 🚸 ux(iaas): change apiaccespolicy output to yaml by @ryohkhn in https://github.com/outscale/octl/pull/411
+* 🚸 ux(iaas): add colors for ReadVmsHealth states by @jfbus in https://github.com/outscale/octl/pull/418
+### 🐛 Fixed
+* 🐛 fix(yaml): display oneOf attributes by @jfbus in https://github.com/outscale/octl/pull/402
+* 🐛 fix(update): avoid displaying update message twice by @jfbus in https://github.com/outscale/octl/pull/404
+* 🐛 fix(net_teardown): route_table can be linked to a net by @ryohkhn in https://github.com/outscale/octl/pull/410
+### 📦 Dependency updates
+* ⬆️ deps(gomod): update go toolchain directive to v1.27.4 by @Open-Source-Bot in https://github.com/outscale/octl/pull/394
+* ⬆️ deps(dockerfile): update gcr.io/distroless/static-debian13:debug docker digest to ebd3275 by @Open-Source-Bot in https://github.com/outscale/octl/pull/397
+* ⬆️ deps(gomod): update module github.com/itchyny/gojq to v0.12.20 by @Open-Source-Bot in https://github.com/outscale/octl/pull/405
+
+
 ## [v0.0.36](https://github.com/outscale/octl/releases/tag/v0.0.36) - 2026-11-12
 
 ### 💥 Breaking
