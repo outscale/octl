@@ -10,7 +10,7 @@ import (
 
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/output/filter"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/outscale/octl/pkg/output/format"
-	"github.com/outscale/osc-sdk-go/v3/pkg/oks"
+	"github.com/outscale/osc-sdk-go/services/oks/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

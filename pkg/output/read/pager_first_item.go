@@ -23,7 +23,7 @@ func (FirstItemPager) HasMore(res reflect.Value) bool {
 
 func (FirstItemPager) NextItem(res reflect.Value, fetch FetchPage, nextIndex int) (FetchPage, bool) {
 	fetch = fetch.Clone()
-	for _, arg := range fetch.Args {
+	for _, arg := range fetch.ArgList() {
 		arg = reflect.Indirect(arg)
 		if arg.Kind() != reflect.Struct {
 			continue

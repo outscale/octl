@@ -8,10 +8,10 @@ package cmd
 import (
 	"reflect"
 
-	"github.com/outscale/goutils/sdk/metadata"
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/output"
 	"github.com/outscale/octl/pkg/output/read"
+	"github.com/outscale/osc-sdk-go/services/metadata/v3"
 	"github.com/spf13/cobra"
 )
 
@@ -54,10 +54,14 @@ func init() {
 
 func runMetadata(fn string) func(cmd *cobra.Command, args []string) {
 	return func(cmd *cobra.Command, args []string) {
+		c, err := metadata.NewClient(sdkOptions(cmd)...)
+		if err != nil {
+			messages.ExitErr(err)
+		}
 		_, out, err := output.NewFromFlags(cmd.Flags(), "yaml", "", nil, false, false)
 		if err == nil {
-			call := read.FetchPage{
-				Method: reflect.ValueOf(metadata.DefaultService).MethodByName(fn),
+			call := &read.FetchPageCall{
+				Method: reflect.ValueOf(c).MethodByName(fn),
 				Args:   []reflect.Value{reflect.ValueOf(cmd.Context())},
 			}
 			err = out.Output(cmd.Context(), call)

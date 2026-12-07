@@ -12,7 +12,7 @@ import (
 	configbuilder "github.com/outscale/octl/pkg/builder/config"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/messages"
-	"github.com/outscale/osc-sdk-go/v3/pkg/oks"
+	"github.com/outscale/osc-sdk-go/services/oks/v3"
 )
 
 func main() {
@@ -64,7 +64,7 @@ func main() {
 	}
 
 	sb := configbuilder.NewSpecBuilder(cfg)
-	spec := sb.BuildSpec(&base, "github.com/outscale/osc-sdk-go/v3/pkg/oks")
+	spec := sb.BuildSpec(&base, "github.com/outscale/osc-sdk-go/services/oks/v3")
 
 	b := configbuilder.NewClientBuilder[*oks.Client](cfg)
 	b.BuildFor(&base, spec)

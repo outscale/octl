@@ -16,8 +16,8 @@ import (
 	"github.com/outscale/octl/pkg/markdown"
 	"github.com/outscale/octl/pkg/output"
 	"github.com/outscale/octl/pkg/version"
-	"github.com/outscale/osc-sdk-go/v3/pkg/oks"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/oks/v3"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
@@ -130,8 +130,15 @@ func init() {
 	})
 
 	_ = rootCmd.RegisterFlagCompletionFunc("profile", func(cmd *cobra.Command, _ []string, _ string) ([]cobra.Completion, cobra.ShellCompDirective) {
-		cf, _ := loadConfig(cmd)
-		return lo.Map(lo.Keys(cf.Profiles), func(k string, _ int) cobra.Completion { return cobra.Completion(k) }), cobra.ShellCompDirectiveDefault
+		cf, err := loadConfig(cmd)
+		if err != nil {
+			return nil, cobra.ShellCompDirectiveDefault
+		}
+		lst, err := cf.ListProfiles()
+		if err != nil {
+			return nil, cobra.ShellCompDirectiveDefault
+		}
+		return lo.Map(lst, func(p profile.Profile, _ int) cobra.Completion { return cobra.Completion(p.Name) }), cobra.ShellCompDirectiveDefault
 	})
 }
 
