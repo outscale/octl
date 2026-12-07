@@ -14,12 +14,45 @@ import (
 	"github.com/outscale/octl/pkg/spinner"
 )
 
-type FetchPage struct {
+type FetchPage interface {
+	ArgList() []reflect.Value
+
+	Clone() FetchPage
+	Call(ctx context.Context) []reflect.Value
+}
+
+func Static(content any) FetchPage {
+	return &static{content: content}
+}
+
+type static struct {
+	content any
+}
+
+func (f *static) ArgList() []reflect.Value {
+	return nil
+}
+
+func (f *static) Clone() FetchPage {
+	return f
+}
+
+func (f *static) Call(ctx context.Context) []reflect.Value {
+	return []reflect.Value{reflect.ValueOf(f.content), reflect.Zero(reflect.TypeFor[error]())}
+}
+
+var _ FetchPage = (*static)(nil)
+
+type FetchPageCall struct {
 	Method reflect.Value
 	Args   []reflect.Value
 }
 
-func (f *FetchPage) Clone() FetchPage {
+func (f *FetchPageCall) ArgList() []reflect.Value {
+	return f.Args
+}
+
+func (f *FetchPageCall) Clone() FetchPage {
 	nArgs := make([]reflect.Value, len(f.Args))
 	nArgs[0] = f.Args[0] // ctx
 	for i := 1; i < len(f.Args); i++ {
@@ -33,13 +66,13 @@ func (f *FetchPage) Clone() FetchPage {
 			nArgs[i] = nval.Elem()
 		}
 	}
-	return FetchPage{
+	return &FetchPageCall{
 		Method: f.Method,
 		Args:   nArgs,
 	}
 }
 
-func (f *FetchPage) Call(ctx context.Context) []reflect.Value {
+func (f *FetchPageCall) Call(ctx context.Context) []reflect.Value {
 	// display a spinner if API call lasts more than 200ms
 	stopSpinner := func() {}
 	if isatty.IsTerminal(os.Stderr.Fd()) {
@@ -55,3 +88,5 @@ func (f *FetchPage) Call(ctx context.Context) []reflect.Value {
 
 	return res
 }
+
+var _ FetchPage = (*FetchPageCall)(nil)

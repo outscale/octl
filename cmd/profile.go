@@ -6,17 +6,16 @@ SPDX-License-Identifier: BSD-3-Clause
 package cmd
 
 import (
-	"cmp"
 	"errors"
 	"io/fs"
 	"os"
-	"slices"
 
 	"github.com/charmbracelet/huh"
 	"github.com/outscale/goutils/sdk/sanitize"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/output"
+	"github.com/outscale/octl/pkg/output/read"
 	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
@@ -87,9 +86,9 @@ func init() {
 }
 
 type profileEntry struct {
-	Name            string `json:"name"`
-	Default         bool   `json:"default,omitempty"`
-	profile.Profile `json:",inline"`
+	Name           string `json:"name"`
+	Default        bool   `json:"default,omitempty"`
+	profile.Fields `json:",inline"`
 }
 
 var profileColumns = config.Columns{{Title: "Name", Content: ".name"}, {Title: "Region", Content: ".region"}, {Title: "Default", Content: ".default"}}
@@ -106,7 +105,7 @@ func configPath(cmd *cobra.Command) string {
 }
 
 func loadConfig(cmd *cobra.Command) (*profile.ConfigFile, error) {
-	return profile.LoadConfigFile(configPath(cmd))
+	return profile.LoadConfigFile(profile.Options{FilePath: new(configPath(cmd))})
 }
 
 func listProfiles(cmd *cobra.Command, _ []string) {
@@ -114,44 +113,31 @@ func listProfiles(cmd *cobra.Command, _ []string) {
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	out, _, err := output.NewFromFlags(cmd.Flags(), "table", "", profileColumns, false, true)
+	_, out, err := output.NewFromFlags(cmd.Flags(), "table", "", profileColumns, false, false)
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	def, _, err := cf.DefaultProfile()
-	switch {
-	case errors.Is(err, profile.ErrNoDefaultProfile):
-	case err != nil:
+	lst, err := cf.ListProfiles()
+	if err != nil {
 		messages.ExitErr(err)
 	}
-	lst := lo.MapToSlice(cf.Profiles, func(k string, v profile.Profile) profileEntry {
-		return profileEntry{Name: k, Profile: v, Default: k == def}
-	})
-	slices.SortFunc(lst,
-		func(a, b profileEntry) int {
-			return cmp.Compare(a.Name, b.Name)
-		})
-	_ = out.Format(cmd.Context(), os.Stdout, sanitizer.Sanitize(lst))
+	profs := lo.Map(lst, func(p profile.Profile, _ int) profileEntry { return profileEntry(p) })
+	err = out.Output(cmd.Context(), read.Static(sanitizer.Sanitize(profs)))
+	if err != nil {
+		messages.ExitErr(err)
+	}
 }
 
 func currentProfile(cmd *cobra.Command, _ []string) {
-	cf, err := loadConfig(cmd)
+	p := loadProfile(cmd)
+	_, out, err := output.NewFromFlags(cmd.Flags(), "yaml", "", profileColumns, false, false)
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	out, _, err := output.NewFromFlags(cmd.Flags(), "yaml", "", profileColumns, false, true)
+	err = out.Output(cmd.Context(), read.Static(sanitizer.Sanitize(profileEntry(*p))))
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	prof := *loadProfile(cmd)
-	name, _ := cmd.Flags().GetString("profile")
-	if name == "" {
-		name, _ = lo.FindKeyBy(cf.Profiles, func(name string, p profile.Profile) bool {
-			return prof.AccessKey == p.AccessKey && prof.Region == p.Region
-		})
-	}
-	_ = out.Format(cmd.Context(), os.Stdout,
-		sanitizer.Sanitize(profileEntry{Name: name, Profile: prof, Default: prof.Default}))
 }
 
 func addProfile(cmd *cobra.Command, args []string) {
@@ -161,24 +147,18 @@ func addProfile(cmd *cobra.Command, args []string) {
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
 		cf = &profile.ConfigFile{
-			Path:     configPath(cmd),
-			Profiles: map[string]profile.Profile{},
+			FilePath: new(configPath(cmd)),
 		}
 	case err != nil:
 		messages.ExitErr(err)
 	}
-	if _, found := cf.Profiles[name]; found {
+	if _, err := cf.Profile(name); err == nil {
 		messages.Exit(1, "Profile %q already exists", name)
 	}
 
 	ak, _ := cmd.Flags().GetString("ak")
 	if ak == "" {
 		messages.Exit(1, "Access key is required")
-	}
-	for name, eprof := range cf.Profiles {
-		if eprof.AccessKey == ak {
-			messages.Exit(1, "Profile %q already exists with the same access key", name)
-		}
 	}
 
 	sk, _ := cmd.Flags().GetString("sk")
@@ -198,16 +178,16 @@ func addProfile(cmd *cobra.Command, args []string) {
 	}
 	def, _ := cmd.Flags().GetBool("default")
 	newProfile := profile.Profile{
+		Name:      name,
 		AccessKey: ak,
 		SecretKey: sk,
 		Region:    region,
 		Default:   def,
 	}
-	cf.Profiles[name] = newProfile
-	if def {
-		_ = cf.SetDefault(name)
+	err = cf.AddProfile(newProfile)
+	if err == nil {
+		err = cf.Save()
 	}
-	err = cf.Save()
 	if err != nil {
 		messages.ExitErr(err)
 	}
@@ -217,10 +197,9 @@ func addProfile(cmd *cobra.Command, args []string) {
 func setDefaultProfile(cmd *cobra.Command, args []string) {
 	name := args[0]
 	cf, err := loadConfig(cmd)
-	if err != nil {
-		messages.ExitErr(err)
+	if err == nil {
+		err = cf.SetDefault(name)
 	}
-	err = cf.SetDefault(name)
 	if err == nil {
 		err = cf.Save()
 	}
@@ -233,14 +212,12 @@ func setDefaultProfile(cmd *cobra.Command, args []string) {
 func deleteProfile(cmd *cobra.Command, args []string) {
 	name := args[0]
 	cf, err := loadConfig(cmd)
-	if err != nil {
-		messages.ExitErr(err)
+	if err == nil {
+		err = cf.RemoveProfile(name)
 	}
-	if _, found := cf.Profiles[name]; !found {
-		messages.Exit(1, "Profile %q does not exist", name)
+	if err == nil {
+		err = cf.Save()
 	}
-	delete(cf.Profiles, name)
-	err = cf.Save()
 	if err != nil {
 		messages.ExitErr(err)
 	}

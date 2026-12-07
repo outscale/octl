@@ -119,7 +119,7 @@ func doRun[Client any, Error error](cmd *cobra.Command, args []string, cl Client
 }
 
 func runSingle[Client any, Error error](ctx context.Context, cl Client, callName string, callArgs []reflect.Value, out output.Outputter) error {
-	call := read.FetchPage{
+	call := &read.FetchPageCall{
 		Method: reflect.ValueOf(cl).MethodByName(callName),
 		Args:   callArgs,
 	}

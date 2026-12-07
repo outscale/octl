@@ -7,7 +7,7 @@ import (
 	"github.com/outscale/goutils/sdk/metadata"
 	"github.com/outscale/goutils/sdk/ptr"
 	"github.com/outscale/octl/pkg/messages"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"

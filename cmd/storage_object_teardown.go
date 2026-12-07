@@ -17,7 +17,7 @@ import (
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/spinner"
 	"github.com/outscale/octl/pkg/tree"
-	"github.com/outscale/osc-sdk-go/v3/pkg/oos"
+	"github.com/outscale/osc-sdk-go/services/oos/v3"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 	"golang.org/x/sync/errgroup"

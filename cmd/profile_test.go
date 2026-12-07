@@ -6,6 +6,8 @@ SPDX-License-Identifier: BSD-3-Clause
 package cmd_test
 
 import (
+	"errors"
+	"io/fs"
 	"path/filepath"
 	"testing"
 
@@ -14,70 +16,81 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func configFilePath(t *testing.T, suffix string) string {
+	t.Helper()
+	return filepath.Join(t.TempDir(), suffix)
+}
+
+func configFile(t *testing.T, path string) *profile.ConfigFile {
+	t.Helper()
+	cf, err := profile.LoadConfigFile(profile.Options{FilePath: &path})
+	if errors.Is(err, fs.ErrNotExist) {
+		return &profile.ConfigFile{FilePath: &path}
+	}
+	require.NoError(t, err)
+	return cf
+}
+
 func TestProfileAdd(t *testing.T) {
 	t.Run("A profile can be added to a new file", func(t *testing.T) {
-		file := filepath.Join(t.TempDir(), "add.json")
-		_ = run(t, []string{"profile", "add", "add", "--ak", "foo", "--sk", "bar", "--config", file}, nil)
+		path := configFilePath(t, "add.json")
+		_ = run(t, []string{"profile", "add", "add", "--ak", "foo", "--sk", "bar", "--config", path}, nil)
 
-		cf, err := profile.LoadConfigFile(file)
+		cf := configFile(t, path)
+		p, err := cf.Profile("add")
 		require.NoError(t, err)
-		require.Len(t, cf.Profiles, 1)
-		assert.Equal(t, "foo", cf.Profiles["add"].AccessKey)
-		assert.Equal(t, "bar", cf.Profiles["add"].SecretKey)
+		assert.Equal(t, "foo", p.AccessKey)
+		assert.Equal(t, "bar", p.SecretKey)
 	})
 	t.Run("A profile can be added to an existing file", func(t *testing.T) {
-		file := filepath.Join(t.TempDir(), "add.json")
-		cf := &profile.ConfigFile{
-			Path: file,
-			Profiles: map[string]profile.Profile{
-				"bar": {},
-			},
-		}
-		err := cf.Save()
+		path := configFilePath(t, "add.json")
+		cf := configFile(t, path)
+		err := cf.AddProfile(profile.Profile{Name: "foo"})
 		require.NoError(t, err)
-		_ = run(t, []string{"profile", "add", "add", "--ak", "foo", "--sk", "bar", "--config", file}, nil)
+		err = cf.Save()
+		require.NoError(t, err)
+		_ = run(t, []string{"profile", "add", "add", "--ak", "foo", "--sk", "bar", "--config", path}, nil)
 
-		cf, err = profile.LoadConfigFile(file)
+		cf = configFile(t, path)
+		l, err := cf.ListProfiles()
 		require.NoError(t, err)
-		require.Len(t, cf.Profiles, 2)
-		assert.Equal(t, "foo", cf.Profiles["add"].AccessKey)
-		assert.Equal(t, "bar", cf.Profiles["add"].SecretKey)
+		require.Len(t, l, 2)
+		p, err := cf.Profile("add")
+		require.NoError(t, err)
+		assert.Equal(t, "foo", p.AccessKey)
+		assert.Equal(t, "bar", p.SecretKey)
 	})
 }
 
 func TestProfileDelete(t *testing.T) {
 	t.Run("A profile can be removed", func(t *testing.T) {
-		file := filepath.Join(t.TempDir(), "delete.json")
-		cf := &profile.ConfigFile{
-			Path: file,
-			Profiles: map[string]profile.Profile{
-				"foo": {},
-			},
-		}
-		err := cf.Save()
+		path := configFilePath(t, "delete.json")
+		cf := configFile(t, path)
+		err := cf.AddProfile(profile.Profile{Name: "foo"})
 		require.NoError(t, err)
-		_ = run(t, []string{"profile", "delete", "foo", "--config", file}, nil)
+		err = cf.Save()
+		require.NoError(t, err)
+		_ = run(t, []string{"profile", "delete", "foo", "--config", path}, nil)
 
-		cf, err = profile.LoadConfigFile(file)
+		cf = configFile(t, path)
+		l, err := cf.ListProfiles()
 		require.NoError(t, err)
-		require.Empty(t, cf.Profiles)
+		require.Empty(t, l)
 	})
 }
 
 func TestProfileList(t *testing.T) {
 	t.Run("Profiles can be listed", func(t *testing.T) {
-		file := filepath.Join(t.TempDir(), "list.json")
-		cf := &profile.ConfigFile{
-			Path: file,
-			Profiles: map[string]profile.Profile{
-				"foo": {Default: true},
-				"bar": {},
-			},
-		}
-		err := cf.Save()
+		path := configFilePath(t, "list.json")
+		cf := configFile(t, path)
+		err := cf.AddProfile(profile.Profile{Name: "foo", Default: true})
+		require.NoError(t, err)
+		err = cf.AddProfile(profile.Profile{Name: "bar"})
+		require.NoError(t, err)
+		err = cf.Save()
 		require.NoError(t, err)
 		var lst []any
-		runJSON(t, []string{"profile", "list", "--config", file, "-o", "json"}, nil, &lst)
+		runJSON(t, []string{"profile", "list", "--config", path, "-o", "json"}, nil, &lst)
 		require.Len(t, lst, 2)
 		assert.Equal(t, "bar", lst[0].(map[string]any)["name"])
 		assert.Empty(t, lst[0].(map[string]any)["default"])
@@ -85,54 +98,51 @@ func TestProfileList(t *testing.T) {
 		assert.Equal(t, true, lst[1].(map[string]any)["default"])
 	})
 	t.Run("Profiles can be listed, even if no default profile is configured", func(t *testing.T) {
-		file := filepath.Join(t.TempDir(), "list.json")
-		cf := &profile.ConfigFile{
-			Path: file,
-			Profiles: map[string]profile.Profile{
-				"foo": {},
-			},
-		}
-		err := cf.Save()
+		path := configFilePath(t, "list.json")
+		cf := configFile(t, path)
+		err := cf.AddProfile(profile.Profile{Name: "foo"})
+		require.NoError(t, err)
+		err = cf.AddProfile(profile.Profile{Name: "bar"})
+		require.NoError(t, err)
+		err = cf.Save()
 		require.NoError(t, err)
 		var lst []any
-		runJSON(t, []string{"profile", "list", "--config", file, "-o", "json"}, nil, &lst)
-		require.Len(t, lst, 1)
+		runJSON(t, []string{"profile", "list", "--config", path, "-o", "json"}, nil, &lst)
+		require.Len(t, lst, 2)
 	})
 	t.Run("Table output works", func(t *testing.T) {
-		file := filepath.Join(t.TempDir(), "list.json")
-		cf := &profile.ConfigFile{
-			Path: file,
-			Profiles: map[string]profile.Profile{
-				"foo": {
-					Default: true,
-					Region:  "eu-west-2",
-				},
-			},
-		}
-		err := cf.Save()
+		path := configFilePath(t, "list.json")
+		cf := configFile(t, path)
+		err := cf.AddProfile(profile.Profile{Name: "foo", Region: "foo", Default: true})
 		require.NoError(t, err)
-		res := run(t, []string{"profile", "list", "--config", file}, nil)
-		assert.Contains(t, string(res), "foo")
-		assert.Contains(t, string(res), "true")
-		assert.Contains(t, string(res), "eu-west-2")
+		err = cf.AddProfile(profile.Profile{Name: "bar", Region: "bar"})
+		require.NoError(t, err)
+		err = cf.Save()
+		require.NoError(t, err)
+		res := run(t, []string{"profile", "list", "--config", path}, nil)
+		assert.Equal(t, `┌──────┬────────┬─────────┐
+│ Name │ Region │ Default │
+├──────┼────────┼─────────┤
+│ bar  │ bar    │         │
+│ foo  │ foo    │ true    │
+└──────┴────────┴─────────┘
+`, string(res))
 	})
 }
 
 func TestProfileSetDefault(t *testing.T) {
 	t.Run("The default can be changed", func(t *testing.T) {
-		file := filepath.Join(t.TempDir(), "use.json")
-		cf := &profile.ConfigFile{
-			Path: file,
-			Profiles: map[string]profile.Profile{
-				"foo": {Default: true},
-				"bar": {},
-			},
-		}
-		err := cf.Save()
+		path := configFilePath(t, "default.json")
+		cf := configFile(t, path)
+		err := cf.AddProfile(profile.Profile{Name: "foo", Default: true})
 		require.NoError(t, err)
-		_ = run(t, []string{"profile", "use", "bar", "--config", file}, nil)
+		err = cf.AddProfile(profile.Profile{Name: "bar"})
+		require.NoError(t, err)
+		err = cf.Save()
+		require.NoError(t, err)
+		_ = run(t, []string{"profile", "use", "bar", "--config", path}, nil)
 		var lst []any
-		runJSON(t, []string{"profile", "list", "--config", file, "-o", "json"}, nil, &lst)
+		runJSON(t, []string{"profile", "list", "--config", path, "-o", "json"}, nil, &lst)
 		require.Len(t, lst, 2)
 		assert.Equal(t, "bar", lst[0].(map[string]any)["name"])
 		assert.Equal(t, true, lst[0].(map[string]any)["default"])
@@ -142,6 +152,7 @@ func TestProfileSetDefault(t *testing.T) {
 }
 
 func TestProfilePriority(t *testing.T) {
+	_, _ = try(t.Context(), []string{"profile", "del", "test_priority"}, nil)
 	_ = run(t, []string{"profile", "add", "test_priority", "--ak", "profile_ak", "--sk", "profile_sk", "--region", "profile_region", "--default"}, nil)
 	defer func() {
 		_ = run(t, []string{"profile", "del", "test_priority"}, nil)
@@ -180,22 +191,20 @@ func TestProfilePriority(t *testing.T) {
 		assert.Equal(t, "profile_region", p.Region)
 	})
 	t.Run("An alternate config file can be used", func(t *testing.T) {
-		cfg := filepath.Join(t.TempDir(), "priority.json")
-		cf := &profile.ConfigFile{
-			Path: cfg,
-			Profiles: map[string]profile.Profile{
-				"foo": {
-					AccessKey: "priority_ak",
-					SecretKey: "priority_sk",
-					Region:    "priority_region",
-					Default:   true,
-				},
-			},
-		}
-		err := cf.Save()
+		path := configFilePath(t, "priority.json")
+		cf := configFile(t, path)
+		err := cf.AddProfile(profile.Profile{
+			Name:      "foo",
+			AccessKey: "priority_ak",
+			SecretKey: "priority_sk",
+			Region:    "priority_region",
+			Default:   true,
+		})
+		require.NoError(t, err)
+		err = cf.Save()
 		require.NoError(t, err)
 		var p profile.Profile
-		runJSON(t, []string{"profile", "current", "-o", "json", "--config", cfg}, nil, &p)
+		runJSON(t, []string{"profile", "current", "-o", "json", "--config", path}, nil, &p)
 		assert.Equal(t, "priority_ak", p.AccessKey)
 		assert.Equal(t, "pr...sk", p.SecretKey)
 		assert.Equal(t, "priority_region", p.Region)

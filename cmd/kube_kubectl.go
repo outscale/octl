@@ -14,7 +14,7 @@ import (
 	"github.com/outscale/octl/pkg/debug"
 	"github.com/outscale/octl/pkg/flags"
 	"github.com/outscale/octl/pkg/messages"
-	"github.com/outscale/osc-sdk-go/v3/pkg/oks"
+	"github.com/outscale/osc-sdk-go/services/oks/v3"
 	"github.com/spf13/cobra"
 	"k8s.io/client-go/tools/clientcmd"
 	kubecmd "k8s.io/kubectl/pkg/cmd"

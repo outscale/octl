@@ -5212,7 +5212,13 @@ api:
     - name: Filters.EffectiveSnapshotModes
       kind: 24
       container: 23
-      help: The snapshot mode in effect (crash-consistent | application-consistent | Not Applicable).
+      help: |-
+        The snapshot mode in effect (crash-consistent | application-consistent | Not Applicable).
+        Possible values: application-consistent, crash-consistent, not-applicable
+      values:
+      - application-consistent
+      - crash-consistent
+      - not-applicable
     - name: Filters.FromCreationDate
       kind: 24
       customValue: osctime

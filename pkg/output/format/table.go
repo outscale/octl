@@ -128,7 +128,6 @@ func (t Tabular) Format(ctx context.Context, w io.Writer, v any) error {
 	// build table
 	rows, err := rows(v)
 	if err != nil {
-		fmt.Printf("%T\n", v)
 		messages.Info("Unable to format as a table, switching to YAML...")
 		return YAML{}.Format(ctx, w, v)
 	}

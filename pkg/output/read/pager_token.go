@@ -36,7 +36,7 @@ func (p TokenPager) NextItem(res reflect.Value, fetch FetchPage, _ int) (FetchPa
 	if nextToken == "" {
 		return fetch, false
 	}
-	for _, arg := range fetch.Args {
+	for _, arg := range fetch.ArgList() {
 		arg = reflect.Indirect(arg)
 		if arg.Kind() != reflect.Struct {
 			continue
