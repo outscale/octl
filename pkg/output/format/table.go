@@ -61,6 +61,7 @@ var (
 			"failed":       style.Red,
 			"terminated":   style.Red,
 			"DOWN":         style.Red,
+			"EXPIRED":      style.Red,
 
 			StateDisappeared: style.Faint,
 		},
