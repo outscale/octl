@@ -12,7 +12,12 @@ entities:
       - title: Tag
         content: .Tag
       - title: State
-        content: .State
+        content: >-
+          if .State == "ACTIVE" and .ExpirationDate != null and
+            ((.ExpirationDate | (fromdate? // (strptime("%Y-%m-%dT%H:%M:%S.%fZ") | mktime))) <= now)
+          then "EXPIRED"
+          else .State
+          end
       - title: ExpirationDate
         content: .ExpirationDate
   apiaccessrule:
