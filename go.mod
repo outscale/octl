@@ -10,7 +10,7 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.39.6
 	github.com/aws/aws-sdk-go-v2/config v1.31.20
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.72.3
-	github.com/aws/smithy-go v1.28.13
+	github.com/aws/smithy-go v1.29.0
 	github.com/charmbracelet/bubbletea v1.3.10
 	github.com/charmbracelet/glamour v0.10.0
 	github.com/charmbracelet/huh v0.8.0
@@ -27,6 +27,7 @@ require (
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/outscale/goutils/oks v0.0.2
 	github.com/outscale/goutils/sdk v0.0.13
+	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0-20261208102208-5d9d05cc8406
 	github.com/outscale/osc-sdk-go/services/oks/v3 v3.0.0-rc.8
 	github.com/outscale/osc-sdk-go/services/oos/v3 v3.0.0-rc.8
 	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.8
@@ -165,7 +166,6 @@ require (
 	github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f // indirect
 	github.com/oklog/ulid v1.3.1 // indirect
 	github.com/opencontainers/go-digest v1.0.0 // indirect
-	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0-20261208102208-5d9d05cc8406 // indirect
 	github.com/peterbourgon/diskv v2.0.1+incompatible // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
