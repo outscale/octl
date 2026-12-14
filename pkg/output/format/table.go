@@ -86,7 +86,7 @@ type TabularFormatter interface {
 }
 
 type Tabular struct {
-	Sort    bool
+	Sort    *config.Sort
 	Columns config.Columns
 
 	Formatter TabularFormatter
@@ -146,16 +146,29 @@ func (t Tabular) Format(ctx context.Context, w io.Writer, v any) error {
 		}
 	}
 	// sort
-	if t.Sort {
+	if t.Sort != nil {
+		scols := t.Sort.Columns
+		if len(scols) == 0 {
+			scols = lo.Range(len(headers))
+		}
+		sorder := t.Sort.Order
+		if len(sorder) < len(scols) {
+			last := 1
+			if len(sorder) > 0 {
+				last = sorder[len(sorder)-1]
+			}
+			sorder = append(sorder, lo.RepeatBy(len(scols)-len(sorder), func(_ int) int { return last })...)
+		}
 		slices.SortFunc(rows, func(a, b []string) int {
-			for i, ai := range a {
+			for i, col := range scols {
+				ai := a[col]
 				var bi string
-				if len(b) >= i+1 {
-					bi = b[i]
+				if len(b) >= col+1 {
+					bi = b[col]
 				}
 				c := cmp.Compare(ai, bi)
 				if c != 0 {
-					return c
+					return c * sorder[i]
 				}
 			}
 			return 0

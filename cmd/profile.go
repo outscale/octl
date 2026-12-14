@@ -113,7 +113,7 @@ func listProfiles(cmd *cobra.Command, _ []string) {
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	_, out, err := output.NewFromFlags(cmd.Flags(), "table", "", profileColumns, false, false)
+	_, out, err := output.NewFromFlags(cmd.Flags(), "table", "", profileColumns, false, nil)
 	if err != nil {
 		messages.ExitErr(err)
 	}
@@ -130,7 +130,7 @@ func listProfiles(cmd *cobra.Command, _ []string) {
 
 func currentProfile(cmd *cobra.Command, _ []string) {
 	p := loadProfile(cmd)
-	_, out, err := output.NewFromFlags(cmd.Flags(), "yaml", "", profileColumns, false, false)
+	_, out, err := output.NewFromFlags(cmd.Flags(), "yaml", "", profileColumns, false, nil)
 	if err != nil {
 		messages.ExitErr(err)
 	}

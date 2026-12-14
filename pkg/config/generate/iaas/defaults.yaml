@@ -6,6 +6,8 @@ entities:
   accesskey:
     aliases:
       - ak
+    sort:
+      columns: [2,3]
     columns:
       - title: ID
         content: .AccessKeyId
@@ -52,7 +54,7 @@ entities:
         content: .QueryUserAgent
   catalog:
     explode: true
-    sort: true
+    sort: {}
     columns:
       - title: Service
         content: ".Entries[].Service"
