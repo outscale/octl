@@ -98,10 +98,19 @@ func ParseColumns(s string) Columns {
 	return cs
 }
 
+type Sort struct {
+	// Columns defines the list of colums indexes to sort by.
+	Columns []int `yaml:"columns,omitempty"`
+	// Order defines the order of colums (1: ascending, -1, descending).
+	// If there are less entries on Order tnan Colums, the last order will be used
+	// for remaining columns.
+	Order []int `yaml:"order,omitempty"`
+}
+
 type Entity struct {
 	Title   string   `yaml:"title,omitempty"`
 	Explode bool     `yaml:"explode,omitempty"`
-	Sort    bool     `yaml:"sort,omitempty"`
+	Sort    *Sort    `yaml:"sort,omitempty"`
 	Aliases []string `yaml:"aliases,omitempty"`
 	Columns Columns  `yaml:"columns,omitempty"`
 	Primary string   `yaml:"primary,omitempty"`

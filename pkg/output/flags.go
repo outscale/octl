@@ -65,7 +65,7 @@ func Styles() []string {
 	return keys
 }
 
-func NewFromFlags(fs *pflag.FlagSet, out, contentField string, cols config.Columns, explode, sort bool) (format.Interface, Outputter, error) {
+func NewFromFlags(fs *pflag.FlagSet, out, contentField string, cols config.Columns, explode bool, sort *config.Sort) (format.Interface, Outputter, error) {
 	fout, _ := fs.GetString("output")
 	if fout != "" {
 		out = fout

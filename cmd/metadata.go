@@ -58,7 +58,7 @@ func runMetadata(fn string) func(cmd *cobra.Command, args []string) {
 		if err != nil {
 			messages.ExitErr(err)
 		}
-		_, out, err := output.NewFromFlags(cmd.Flags(), "yaml", "", nil, false, false)
+		_, out, err := output.NewFromFlags(cmd.Flags(), "yaml", "", nil, false, nil)
 		if err == nil {
 			call := &read.FetchPageCall{
 				Method: reflect.ValueOf(c).MethodByName(fn),

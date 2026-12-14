@@ -7755,6 +7755,10 @@ api:
 entities:
   accesskey:
     title: AccessKey
+    sort:
+      columns:
+      - 2
+      - 3
     aliases:
     - ak
     columns:
@@ -7824,7 +7828,7 @@ entities:
   catalog:
     title: Catalog
     explode: true
-    sort: true
+    sort: {}
     columns:
     - title: Service
       content: .Entries[].Service
