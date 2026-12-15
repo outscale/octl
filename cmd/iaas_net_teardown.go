@@ -35,7 +35,7 @@ func teardownNet(cmd *cobra.Command, args []string) {
 	}
 
 	netID := args[0]
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := osc.NewClient(p, sdkOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)

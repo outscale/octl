@@ -44,7 +44,7 @@ func init() {
 }
 
 func oapi(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := osc.NewClient(p, sdkOptions(cmd)...)
 	if err == nil {
 		err = deviceToVolumeID(cmd, cl)

@@ -48,7 +48,7 @@ func init() {
 }
 
 func buildSecret(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	ns, _ := cmd.Flags().GetString("namespace")
 	name, _ := cmd.Flags().GetString("name")
 	s := corev1.Secret{
