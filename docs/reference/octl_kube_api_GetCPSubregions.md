@@ -1,10 +1,10 @@
 ## octl kube api GetCPSubregions
 
-Retrieves the available subregions for cluster deployment.
+Gets the Subregions where you can deploy control planes for your clusters.
 
 ### Synopsis
 
-Retrieves the available subregions for cluster deployment. Returns a list of supported subregions for cluster creation.
+Gets the Subregions where you can deploy control planes for your clusters.
 
 ```
 octl kube api GetCPSubregions [flags]

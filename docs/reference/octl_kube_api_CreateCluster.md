@@ -1,10 +1,10 @@
 ## octl kube api CreateCluster
 
-Creates a new cluster with the provided configuration.
+Creates a cluster with the provided configuration.
 
 ### Synopsis
 
-Creates a new cluster with the provided configuration. The request must include the cluster details in the request body. all clusters are associated to a project
+Creates a cluster with the provided configuration.
 
 ```
 octl kube api CreateCluster [flags]
@@ -13,47 +13,47 @@ octl kube api CreateCluster [flags]
 ### Options
 
 ```
-      --AdminLbu                                                     Flag to enable admin load balancer for cluster management
-      --AdminWhitelist strings                                       List of CIDR blocks or IP addresses allowed to access the Kubernetes API
-      --AdmissionFlags.DisableAdmissionPlugins strings               List of Kubernetes admission plugins to disable
-      --AdmissionFlags.EnableAdmissionPlugins strings                List of Kubernetes admission plugins to enable
-      --Auth.Oidc.ClientId string                                    The client id that all tokens must be issued for.
-      --Auth.Oidc.GroupsClaim strings                                
-      --Auth.Oidc.GroupsPrefix string                                
-      --Auth.Oidc.IssuerUrl string                                   The URL of the provider that allows the API server to discover public signing keys.
-      --Auth.Oidc.RequiredClaim stringToString                        (default [])
-      --Auth.Oidc.UsernameClaim string                               
-      --Auth.Oidc.UsernamePrefix string                              
-      --AutoMaintenances.MinorUpgradeMaintenance.DurationHours int   Duration of the maintenance window in hours
-      --AutoMaintenances.MinorUpgradeMaintenance.Enabled             Flag to enable or disable the maintenance window
-      --AutoMaintenances.MinorUpgradeMaintenance.StartHour int       Hour of the day when maintenance window starts (0-23)
-      --AutoMaintenances.MinorUpgradeMaintenance.Tz string           Timezone for the maintenance window
-      --AutoMaintenances.MinorUpgradeMaintenance.WeekDay string      Day of the week for the maintenance window
+      --AdminLbu                                                     If true, load balancer administration is enabled for cluster management.
+      --AdminWhitelist strings                                       The list of CIDR blocks or IPs allowed to access the cluster via the Kubernetes API.
+      --AdmissionFlags.DisableAdmissionPlugins strings               The list of Kubernetes admission plugins to disable.
+      --AdmissionFlags.EnableAdmissionPlugins strings                The list of Kubernetes admission plugins to enable.
+      --Auth.Oidc.ClientId string                                    The client ID provided by the OIDC provider.
+      --Auth.Oidc.GroupsClaim strings                                A JSON Web Token (JWT) claim provided by the OIDC provider.
+      --Auth.Oidc.GroupsPrefix string                                A prefix added to the Kubernetes group, to prevent clashing with existing names (for example, oidc:).
+      --Auth.Oidc.IssuerUrl string                                   The server URL of the OIDC provider, using the HTTPS protocol (https://).
+      --Auth.Oidc.UsernameClaim string                               A JSON Web Token (JWT) claim provided by the OIDC provider.
+      --Auth.Oidc.UsernamePrefix string                              A prefix added to the Kubernetes username, to prevent clashing with existing names (for example, oidc:).
+      --AutoMaintenances.MinorUpgradeMaintenance.DurationHours int   The duration of the maintenance window, in hours.
+      --AutoMaintenances.MinorUpgradeMaintenance.Enabled             If true, a maintenance window is enabled.
+      --AutoMaintenances.MinorUpgradeMaintenance.StartHour int       The starting time of the maintenance window, in hours.
+      --AutoMaintenances.MinorUpgradeMaintenance.Tz string           The timezone for the maintenance window.
+      --AutoMaintenances.MinorUpgradeMaintenance.WeekDay string      The weekday on which the maintenance window begins.
                                                                      Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --AutoMaintenances.PatchUpgradeMaintenance.DurationHours int   Duration of the maintenance window in hours
-      --AutoMaintenances.PatchUpgradeMaintenance.Enabled             Flag to enable or disable the maintenance window
-      --AutoMaintenances.PatchUpgradeMaintenance.StartHour int       Hour of the day when maintenance window starts (0-23)
-      --AutoMaintenances.PatchUpgradeMaintenance.Tz string           Timezone for the maintenance window
-      --AutoMaintenances.PatchUpgradeMaintenance.WeekDay string      Day of the week for the maintenance window
+      --AutoMaintenances.PatchUpgradeMaintenance.DurationHours int   The duration of the maintenance window, in hours.
+      --AutoMaintenances.PatchUpgradeMaintenance.Enabled             If true, a maintenance window is enabled.
+      --AutoMaintenances.PatchUpgradeMaintenance.StartHour int       The starting time of the maintenance window, in hours.
+      --AutoMaintenances.PatchUpgradeMaintenance.Tz string           The timezone for the maintenance window.
+      --AutoMaintenances.PatchUpgradeMaintenance.WeekDay string      The weekday on which the maintenance window begins.
                                                                      Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --CidrPods string                                              [REQUIRED] CIDR block for Kubernetes pods network Example: 10.91.0.0/16
-      --CidrService string                                           [REQUIRED] CIDR block for Kubernetes services network Example: 10.92.0.0/16
-      --ClusterDns string                                            IP address for cluster DNS service Example: 10.92.0.10
-      --ControlPlanes string                                         Size of control plane deployment for the cluster
-      --CpMultiAz                                                    Flag to enable multi-availability zone for the control plane
-      --CpSubregions strings                                         List of subregions where control plane components are deployed
-      --Description string                                           
-      --DisableApiTermination                                        Flag to prevent accidental cluster deletion Example: false
-      --MaintenanceWindow.DurationHours int                          Duration of the maintenance window in hours
-      --MaintenanceWindow.StartHour int                              Hour of the day when maintenance window starts (0-23)
-      --MaintenanceWindow.Tz string                                  Timezone for the maintenance window
-      --MaintenanceWindow.WeekDay string                             Day of the week for the maintenance window
+      --CidrPods string                                              [REQUIRED] The CIDR block for Kubernetes pods' network.
+      --CidrService string                                           [REQUIRED] The CIDR block for the Kubernetes services' network.
+      --ClusterDns string                                            The IP for the cluster's DNS service.
+      --Cni string                                                   The Container Network Interface to use in the cluster
+      --ControlPlanes string                                         The size of control plane deployment for the cluster.
+      --CpMultiAz                                                    If true, multi-Subregion deployment is enabled for the control plane.
+      --CpSubregions strings                                         The list of Subregions where control plane components are deployed.
+      --Description string                                           A description of the cluster.
+      --DisableApiTermination                                        If true, cluster deletion through the API is disabled.
+      --MaintenanceWindow.DurationHours int                          The duration of the maintenance window, in hours.
+      --MaintenanceWindow.StartHour int                              The starting time of the maintenance window, in hours.
+      --MaintenanceWindow.Tz string                                  The timezone for the maintenance window.
+      --MaintenanceWindow.WeekDay string                             The weekday on which the maintenance window begins.
                                                                      Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --Name string                                                  [REQUIRED] Unique cluster name per project, must start with a letter and contain only lowercase letters, numbers, or hyphens Example: awesome-cluster
-      --ProjectId string                                             [REQUIRED] Unique identifier of the project this cluster belongs to
-      --Quirks strings                                               
-      --Tags stringToString                                           (default [])
-      --Version string                                               [REQUIRED] Version of Kubernetes to be deployed
+      --Name string                                                  [REQUIRED] A unique name for the cluster within the project.
+      --ProjectId string                                             [REQUIRED] The ID of the project in which you want to create a cluster.
+      --Quirks strings                                               The list of special configurations or behaviors for the cluster.
+      --Tags stringToString                                          The key/value combinations of the tags associated with the cluster's metadata, in the following format&#58; "tags":{"TAGKEY1":"TAGVALUE1","TAGKEY2":"TAGVALUE2"}. (default [])
+      --Version string                                               [REQUIRED] The Kubernetes version to be deployed for the cluster.
   -h, --help                                                         help for CreateCluster
 ```
 

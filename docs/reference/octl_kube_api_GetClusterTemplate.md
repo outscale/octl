@@ -1,10 +1,10 @@
 ## octl kube api GetClusterTemplate
 
-Retrieves the default cluster template, including predefined control plane configurations, networking settings, and maintenance schedules.
+Gets the default cluster template, including the predefined control plane configurations, networking settings, and maintenance schedules.
 
 ### Synopsis
 
-Retrieves the default cluster template, including predefined control plane configurations, networking settings, and maintenance schedules. Returns a JSON response containing the request context and template details, such as control plane type, CIDR ranges for pods and services, admission flags, multi-AZ support, Kubernetes version, subregions, and scheduled automatic maintenance settings.
+Gets the default cluster template, including the predefined control plane configurations, networking settings, and maintenance schedules.
 
 ```
 octl kube api GetClusterTemplate [flags]

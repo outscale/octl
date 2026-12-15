@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/outscale/goutils/sdk/metadata"
 	"github.com/outscale/goutils/sdk/ptr"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/osc-sdk-go/services/metadata/v3"
 	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
@@ -29,7 +29,11 @@ func doDeviceToVolumeID(cmd *cobra.Command, cl *osc.Client) error {
 	if !strings.HasPrefix(dev, "/dev/") {
 		return nil
 	}
-	vols, err := fetchVolumeIDs(cmd.Context(), cl, dev)
+	cm, err := metadata.NewClient(sdkOptions(cmd)...)
+	if err != nil {
+		messages.ExitErr(err)
+	}
+	vols, err := fetchVolumeIDs(cmd.Context(), cm, cl, dev)
 	switch {
 	case err != nil:
 		return err
@@ -54,7 +58,11 @@ func doDevicesToVolumeIDs(cmd *cobra.Command, cl *osc.Client) error {
 	if len(devs) == 0 {
 		return nil
 	}
-	vols, err := fetchVolumeIDs(cmd.Context(), cl, devs...)
+	cm, err := metadata.NewClient(sdkOptions(cmd)...)
+	if err != nil {
+		messages.ExitErr(err)
+	}
+	vols, err := fetchVolumeIDs(cmd.Context(), cm, cl, devs...)
 	switch {
 	case err != nil:
 		return err
@@ -68,8 +76,8 @@ func doDevicesToVolumeIDs(cmd *cobra.Command, cl *osc.Client) error {
 	return nil
 }
 
-func fetchVolumeIDs(ctx context.Context, cl *osc.Client, devs ...string) ([]string, error) {
-	vm, err := metadata.GetInstanceID(ctx)
+func fetchVolumeIDs(ctx context.Context, cm *metadata.Client, cl *osc.Client, devs ...string) ([]string, error) {
+	vm, err := cm.GetInstanceID(ctx)
 	if err != nil {
 		return nil, err
 	}

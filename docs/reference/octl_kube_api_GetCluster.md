@@ -1,10 +1,10 @@
 ## octl kube api GetCluster
 
-Retrieves detailed information about a specific cluster by its ID.
+Gets information about a specific cluster.
 
 ### Synopsis
 
-Retrieves detailed information about a specific cluster by its ID. Returns the cluster details if found.
+Gets information about a specific cluster.
 
 ```
 octl kube api GetCluster id [flags]

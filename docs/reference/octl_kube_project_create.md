@@ -1,10 +1,10 @@
 ## octl kube project create
 
-Creates a new project with the provided details.
+Creates a new project.
 
 ### Synopsis
 
-Creates a new project with the provided details. The request must include the project data in the request body. Returns the details of the created project.
+Creates a new project.
 
 > alias for CreateProject
 
@@ -15,13 +15,13 @@ octl kube project create [flags]
 ### Options
 
 ```
-      --cidr string               [REQUIRED] CIDR block associated with the project's VPC
-      --description string        Optional description of the project
-      --disable-api-termination   Flag to prevent accidental project deletion Example: false
+      --cidr string               [REQUIRED] The CIDR block to associate with the Net of the project.
+      --description string        A description for the project.
+      --disable-api-termination   If true, project deletion through the API is disabled.
   -h, --help                      help for create
-      --name string               [REQUIRED] Unique name for the project, must start with a letter and contain only lowercase letters, numbers, or hyphens Example: awesome-project
-      --quirk strings             
-      --region string             [REQUIRED] Region where the project is deployed
+      --name string               [REQUIRED] A unique name for the project.
+      --quirk strings             A list of special configurations or behaviors for the project.
+      --region string             [REQUIRED] The Region on which the project is deployed.
 ```
 
 ### Options inherited from parent commands

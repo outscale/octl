@@ -9,13 +9,13 @@ octl kube api ListAllClusters [flags]
 ### Options
 
 ```
-      --Cursor string    
-      --Deleted          
-      --Limit int        
-      --Name string      
-      --Page int         
-      --Status string    
-      --Version string   
+      --Cursor string    The token to indicate where the next set of results should start in cursor-based pagination.
+      --Deleted          If true, returns deleted clusters.
+      --Limit int        The maximum number of results to return in the response.
+      --Name string      The name of the clusters.
+      --Page int         The page number of results to retrieve.
+      --Status string    The status of the clusters.
+      --Version string   The version of the clusters.
   -h, --help             help for ListAllClusters
 ```
 

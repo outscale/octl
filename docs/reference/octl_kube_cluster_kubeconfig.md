@@ -15,11 +15,11 @@ octl kube cluster kubeconfig id_or_name [flags]
 ### Options
 
 ```
-      --group string   
+      --group string   The group of the kubeconfig file.
   -h, --help           help for kubeconfig
       --print-path     Print path to saved kubeconfig
       --ttl string     TTL in human readable format (5h, 1d, 1w)
-      --user string    
+      --user string    The user of the kubeconfig file.
 ```
 
 ### Options inherited from parent commands

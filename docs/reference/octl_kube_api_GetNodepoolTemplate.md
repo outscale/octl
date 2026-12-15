@@ -1,10 +1,10 @@
 ## octl kube api GetNodepoolTemplate
 
-Retrieves the default node pool template, including predefined configurations for node scaling, storage, and upgrade strategies.
+Gets the default node pool template, including the predefined configurations for node scaling, storage, and upgrade strategies.
 
 ### Synopsis
 
-Retrieves the default node pool template, including predefined configurations for node scaling, storage, and upgrade strategies. Returns a JSON response containing the request context and template details, such as node count, node type, availability zones, volume specifications, upgrade strategy, and auto-healing settings.
+Gets the default node pool template, including the predefined configurations for node scaling, storage, and upgrade strategies.
 
 ```
 octl kube api GetNodepoolTemplate [flags]

@@ -40,11 +40,11 @@ Manage Cluster resources
 ### SEE ALSO
 
 * [octl kube](octl_kube.md)	 - OUTSCALE Kubernetes as a Service (OKS) management
-* [octl kube cluster create](octl_kube_cluster_create.md)	 - Creates a new cluster with the provided configuration.
-* [octl kube cluster delete](octl_kube_cluster_delete.md)	 - Deletes a specific cluster by its ID.
-* [octl kube cluster describe](octl_kube_cluster_describe.md)	 - Retrieves detailed information about a specific cluster by its ID.
+* [octl kube cluster create](octl_kube_cluster_create.md)	 - Creates a cluster with the provided configuration.
+* [octl kube cluster delete](octl_kube_cluster_delete.md)	 - Deletes a specific cluster.
+* [octl kube cluster describe](octl_kube_cluster_describe.md)	 - Gets information about a specific cluster.
 * [octl kube cluster kubeconfig](octl_kube_cluster_kubeconfig.md)	 - 
 * [octl kube cluster list](octl_kube_cluster_list.md)	 - 
-* [octl kube cluster update](octl_kube_cluster_update.md)	 - Updates the configuration of an existing cluster by its ID.
+* [octl kube cluster update](octl_kube_cluster_update.md)	 - Updates the configuration of an existing cluster.
 * [octl kube cluster use](octl_kube_cluster_use.md)	 - Set a default cluster for cluster commands, reset it without args
 

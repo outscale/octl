@@ -1,21 +1,25 @@
-## octl kube netpeering netpeering list
+## octl kube api GetEimUserTypes
 
-alias for api List
+Gets information about EIM user types.
 
 ### Synopsis
 
-> alias for api List
+Gets information about EIM user types. 
 
 
+
+**[IMPORTANT]**
+
+In the API, the term `user type` corresponds to the `user role` described in the User Guide. For more information, see [Creating an EIM User Using OKS](Managing-EIM-Users-Using-OKS.html).
 
 ```
-octl kube netpeering netpeering list [flags]
+octl kube api GetEimUserTypes id [flags]
 ```
 
 ### Options
 
 ```
-  -h, --help   help for list
+  -h, --help   help for GetEimUserTypes
 ```
 
 ### Options inherited from parent commands
@@ -31,11 +35,13 @@ octl kube netpeering netpeering list [flags]
       --max-pages int              maximum number of pages a command can fetch (default 20)
       --no-upgrade                 do not check for new versions
   -O, --out-file string            redirect output to file
-  -o, --output string              output format (raw, json, yaml, table, csv, none, text)
+  -o, --output string              output format (json, yaml, table, csv, text, none)
       --payload string             JSON content for query body
       --profile string             Profile to use in profile file (by default, "default")
+      --raw                        raw output (disables max-pages), default for api commands
   -s, --silent                     Hides all information messages
       --single                     convert single entry lists to a single object
+      --style string               style to use for syntax-highlighting (doom-one, github, monokai, nord, paraiso, solarized) (default "github")
       --template string            JSON template file for query body
   -v, --verbose                    Verbose output
       --waitfor string             repeatedly call the API until the specified jq expression returns 1/true or a non empty result
@@ -46,5 +52,5 @@ octl kube netpeering netpeering list [flags]
 
 ### SEE ALSO
 
-* [octl kube netpeering netpeering](octl_kube_netpeering_netpeering.md)	 - netpeering commands
+* [octl kube api](octl_kube_api.md)	 - Call kube API
 

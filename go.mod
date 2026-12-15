@@ -26,12 +26,12 @@ require (
 	github.com/minio/selfupdate v0.6.0
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/outscale/goutils/oks v0.0.2
-	github.com/outscale/goutils/sdk v0.0.13
-	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0-20261208102208-5d9d05cc8406
-	github.com/outscale/osc-sdk-go/services/oks/v3 v3.0.0-rc.8
-	github.com/outscale/osc-sdk-go/services/oos/v3 v3.0.0-rc.8
-	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.8
-	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.8
+	github.com/outscale/goutils/sdk v0.0.15
+	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0
+	github.com/outscale/osc-sdk-go/services/oks/v3 v3.0.0
+	github.com/outscale/osc-sdk-go/services/oos/v3 v3.0.0
+	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0
+	github.com/outscale/osc-sdk-go/v3 v3.0.0
 	github.com/samber/lo v1.53.0
 	github.com/sigstore/sigstore-go v1.1.4
 	github.com/spf13/cobra v1.10.2

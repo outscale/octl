@@ -1,10 +1,10 @@
 ## octl kube api GetProject
 
-Retrieves detailed information about a specific project by its ID.
+Gets information about a specific project.
 
 ### Synopsis
 
-Retrieves detailed information about a specific project by its ID. Returns the details of the project if found.
+Gets information about a specific project.
 
 ```
 octl kube api GetProject id [flags]

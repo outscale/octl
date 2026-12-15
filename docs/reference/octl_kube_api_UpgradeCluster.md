@@ -1,10 +1,10 @@
 ## octl kube api UpgradeCluster
 
-Upgrades a specific cluster by its ID to the latest available version.
+Upgrades a specific cluster to the latest available version of Kubernetes.
 
 ### Synopsis
 
-Upgrades a specific cluster by its ID to the latest available version. Returns the updated cluster details after the upgrade process is completed.
+Upgrades a specific cluster to the latest available version of Kubernetes. For more information, see [GetKubernetesVersions](#getkubernetesversions).
 
 ```
 octl kube api UpgradeCluster id [flags]

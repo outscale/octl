@@ -1,10 +1,10 @@
 ## octl kube api GetNetPeeringRequestTemplate
 
-NetPeering Request manifest
+Gets the default request template used to configure a Net peering, including the predefined fields and values required to create the request.
 
 ### Synopsis
 
-NetPeering Request manifest
+Gets the default request template used to configure a Net peering, including the predefined fields and values required to create the request.
 
 ```
 octl kube api GetNetPeeringRequestTemplate [flags]

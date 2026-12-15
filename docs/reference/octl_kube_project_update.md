@@ -1,10 +1,10 @@
 ## octl kube project update
 
-Updates the details of an existing project by its ID.
+Updates the details of an existing project.
 
 ### Synopsis
 
-Updates the details of an existing project by its ID. The request must include the updated project data in the request body. Returns the updated project information.
+Updates the details of an existing project.
 
 > alias for UpdateProject  id_or_name
 
@@ -15,10 +15,10 @@ octl kube project update id_or_name [id_or_name]... [flags]
 ### Options
 
 ```
-      --description string        
-      --disable-api-termination   
+      --description string        The updated description for the project.
+      --disable-api-termination   If true, project deletion through the API is disabled.
   -h, --help                      help for update
-      --quirk strings             
+      --quirk strings             The updated list of special configurations or behaviors for the project.
       --tags stringToString       Tags (key=value,key=value) (default [])
 ```
 

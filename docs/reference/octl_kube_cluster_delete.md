@@ -1,10 +1,10 @@
 ## octl kube cluster delete
 
-Deletes a specific cluster by its ID.
+Deletes a specific cluster.
 
 ### Synopsis
 
-Deletes a specific cluster by its ID. Returns confirmation of the deletion.
+Deletes a specific cluster.
 
 > alias for DeleteCluster  id_or_name
 

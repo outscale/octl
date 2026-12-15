@@ -1,10 +1,10 @@
 ## octl kube cluster create
 
-Creates a new cluster with the provided configuration.
+Creates a cluster with the provided configuration.
 
 ### Synopsis
 
-Creates a new cluster with the provided configuration. The request must include the cluster details in the request body. all clusters are associated to a project
+Creates a cluster with the provided configuration.
 
 > alias for CreateCluster
 
@@ -15,45 +15,45 @@ octl kube cluster create [flags]
 ### Options
 
 ```
-      --admin-whitelist strings             List of CIDR blocks or IP addresses allowed to access the Kubernetes API
-      --cidr-pods string                    [REQUIRED] CIDR block for Kubernetes pods network Example: 10.91.0.0/16
-      --cidr-services string                [REQUIRED] CIDR block for Kubernetes services network Example: 10.92.0.0/16
-      --control-plane string                Size of control plane deployment for the cluster
-      --description string                  
-      --disable-admission-plugins strings   List of Kubernetes admission plugins to disable
-      --disable-api-termination             Flag to prevent accidental cluster deletion Example: false
-      --enable-admission-plugins strings    List of Kubernetes admission plugins to enable
+      --admin-whitelist strings             The list of CIDR blocks or IPs allowed to access the cluster via the Kubernetes API.
+      --cidr-pods string                    [REQUIRED] The CIDR block for Kubernetes pods' network.
+      --cidr-services string                [REQUIRED] The CIDR block for the Kubernetes services' network.
+      --control-plane string                The size of control plane deployment for the cluster.
+      --description string                  A description of the cluster.
+      --disable-admission-plugins strings   The list of Kubernetes admission plugins to disable.
+      --disable-api-termination             If true, cluster deletion through the API is disabled.
+      --enable-admission-plugins strings    The list of Kubernetes admission plugins to enable.
   -h, --help                                help for create
-      --maintenance-duration-hour int       Duration of the maintenance window in hours
-      --maintenance-start-hour int          Hour of the day when maintenance window starts (0-23)
-      --maintenance-tz string               Timezone for the maintenance window
-      --maintenance-week-day string         Day of the week for the maintenance window
+      --maintenance-duration-hour int       The duration of the maintenance window, in hours.
+      --maintenance-start-hour int          The starting time of the maintenance window, in hours.
+      --maintenance-tz string               The timezone for the maintenance window.
+      --maintenance-week-day string         The weekday on which the maintenance window begins.
                                             Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --multi-az                            Flag to enable multi-availability zone for the control plane
-      --name string                         [REQUIRED] Unique cluster name per project, must start with a letter and contain only lowercase letters, numbers, or hyphens Example: awesome-cluster
-      --oidc-client-id string               The client id that all tokens must be issued for.
-      --oidc-group-claim strings            
-      --oidc-group-prefix string            
-      --oidc-issuer-url string              The URL of the provider that allows the API server to discover public signing keys.
-      --oidc-username-claim string          
-      --oidc-username-prefix string         
-      --project string                      [REQUIRED] Unique identifier of the project this cluster belongs to
-      --quirk strings                       
-      --subregions strings                  List of subregions where control plane components are deployed
+      --multi-az                            If true, multi-Subregion deployment is enabled for the control plane.
+      --name string                         [REQUIRED] A unique name for the cluster within the project.
+      --oidc-client-id string               The client ID provided by the OIDC provider.
+      --oidc-group-claim strings            A JSON Web Token (JWT) claim provided by the OIDC provider.
+      --oidc-group-prefix string            A prefix added to the Kubernetes group, to prevent clashing with existing names (for example, oidc:).
+      --oidc-issuer-url string              The server URL of the OIDC provider, using the HTTPS protocol (https://).
+      --oidc-username-claim string          A JSON Web Token (JWT) claim provided by the OIDC provider.
+      --oidc-username-prefix string         A prefix added to the Kubernetes username, to prevent clashing with existing names (for example, oidc:).
+      --project string                      [REQUIRED] The ID of the project in which you want to create a cluster.
+      --quirk strings                       The list of special configurations or behaviors for the cluster.
+      --subregions strings                  The list of Subregions where control plane components are deployed.
       --tags stringToString                 Tags (key=value,key=value) (default [])
-      --upgrade-minor-duration-hour int     Duration of the maintenance window in hours
-      --upgrade-minor-enabled               Flag to enable or disable the maintenance window
-      --upgrade-minor-start-hour int        Hour of the day when maintenance window starts (0-23)
-      --upgrade-minor-tz string             Timezone for the maintenance window
-      --upgrade-minor-week-day string       Day of the week for the maintenance window
+      --upgrade-minor-duration-hour int     The duration of the maintenance window, in hours.
+      --upgrade-minor-enabled               If true, a maintenance window is enabled.
+      --upgrade-minor-start-hour int        The starting time of the maintenance window, in hours.
+      --upgrade-minor-tz string             The timezone for the maintenance window.
+      --upgrade-minor-week-day string       The weekday on which the maintenance window begins.
                                             Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --upgrade-patch-duration-hour int     Duration of the maintenance window in hours
-      --upgrade-patch-enabled               Flag to enable or disable the maintenance window
-      --upgrade-patch-start-hour int        Hour of the day when maintenance window starts (0-23)
-      --upgrade-patch-tz string             Timezone for the maintenance window
-      --upgrade-patch-week-day string       Day of the week for the maintenance window
+      --upgrade-patch-duration-hour int     The duration of the maintenance window, in hours.
+      --upgrade-patch-enabled               If true, a maintenance window is enabled.
+      --upgrade-patch-start-hour int        The starting time of the maintenance window, in hours.
+      --upgrade-patch-tz string             The timezone for the maintenance window.
+      --upgrade-patch-week-day string       The weekday on which the maintenance window begins.
                                             Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --version string                      [REQUIRED] Version of Kubernetes to be deployed
+      --version string                      [REQUIRED] The Kubernetes version to be deployed for the cluster.
 ```
 
 ### Options inherited from parent commands

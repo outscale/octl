@@ -1,10 +1,10 @@
 ## octl kube api GetControlPlanePlans
 
-Retrieves the available control plane plans for cluster deployment.
+Gets the control plane types that you can use to create your clusters.
 
 ### Synopsis
 
-Retrieves the available control plane plans for cluster deployment. Returns a list of supported control plane plans for cluster creation or upgrades.
+Gets the control plane types that you can use to create your clusters.
 
 ```
 octl kube api GetControlPlanePlans [flags]

@@ -1,10 +1,10 @@
 ## octl kube cluster update
 
-Updates the configuration of an existing cluster by its ID.
+Updates the configuration of an existing cluster.
 
 ### Synopsis
 
-Updates the configuration of an existing cluster by its ID. The request must include the updated cluster details in the request body. Returns the updated cluster information
+Updates the configuration of an existing cluster.
 
 > alias for UpdateCluster  id_or_name
 
@@ -15,40 +15,40 @@ octl kube cluster update id_or_name [id_or_name]... [flags]
 ### Options
 
 ```
-      --admin-whitelist strings                                        
-      --admission-flag-disable-admission-plugin strings                List of Kubernetes admission plugins to disable
-      --admission-flag-enable-admission-plugin strings                 List of Kubernetes admission plugins to enable
-      --auth-oidc-client-id string                                     The client id that all tokens must be issued for.
-      --auth-oidc-group-claim strings                                  
-      --auth-oidc-group-prefix string                                  
-      --auth-oidc-issuer-url string                                    The URL of the provider that allows the API server to discover public signing keys.
-      --auth-oidc-required-claim stringToString                         (default [])
-      --auth-oidc-username-claim string                                
-      --auth-oidc-username-prefix string                               
-      --auto-maintenance-minor-upgrade-maintenance-duration-hour int   Duration of the maintenance window in hours
-      --auto-maintenance-minor-upgrade-maintenance-enabled             Flag to enable or disable the maintenance window
-      --auto-maintenance-minor-upgrade-maintenance-start-hour int      Hour of the day when maintenance window starts (0-23)
-      --auto-maintenance-minor-upgrade-maintenance-tz string           Timezone for the maintenance window
-      --auto-maintenance-minor-upgrade-maintenance-week-day string     Day of the week for the maintenance window
+      --admin-whitelist strings                                        The updated list of CIDR blocks or IPs allowed to access the cluster via the Kubernetes API.
+      --admission-flag-disable-admission-plugin strings                The list of Kubernetes admission plugins to disable.
+      --admission-flag-enable-admission-plugin strings                 The list of Kubernetes admission plugins to enable.
+      --auth-oidc-client-id string                                     The client ID provided by the OIDC provider.
+      --auth-oidc-group-claim strings                                  A JSON Web Token (JWT) claim provided by the OIDC provider.
+      --auth-oidc-group-prefix string                                  A prefix added to the Kubernetes group, to prevent clashing with existing names (for example, oidc:).
+      --auth-oidc-issuer-url string                                    The server URL of the OIDC provider, using the HTTPS protocol (https://).
+      --auth-oidc-username-claim string                                A JSON Web Token (JWT) claim provided by the OIDC provider.
+      --auth-oidc-username-prefix string                               A prefix added to the Kubernetes username, to prevent clashing with existing names (for example, oidc:).
+      --auto-maintenance-minor-upgrade-maintenance-duration-hour int   The duration of the maintenance window, in hours.
+      --auto-maintenance-minor-upgrade-maintenance-enabled             If true, a maintenance window is enabled.
+      --auto-maintenance-minor-upgrade-maintenance-start-hour int      The starting time of the maintenance window, in hours.
+      --auto-maintenance-minor-upgrade-maintenance-tz string           The timezone for the maintenance window.
+      --auto-maintenance-minor-upgrade-maintenance-week-day string     The weekday on which the maintenance window begins.
                                                                        Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --auto-maintenance-patch-upgrade-maintenance-duration-hour int   Duration of the maintenance window in hours
-      --auto-maintenance-patch-upgrade-maintenance-enabled             Flag to enable or disable the maintenance window
-      --auto-maintenance-patch-upgrade-maintenance-start-hour int      Hour of the day when maintenance window starts (0-23)
-      --auto-maintenance-patch-upgrade-maintenance-tz string           Timezone for the maintenance window
-      --auto-maintenance-patch-upgrade-maintenance-week-day string     Day of the week for the maintenance window
+      --auto-maintenance-patch-upgrade-maintenance-duration-hour int   The duration of the maintenance window, in hours.
+      --auto-maintenance-patch-upgrade-maintenance-enabled             If true, a maintenance window is enabled.
+      --auto-maintenance-patch-upgrade-maintenance-start-hour int      The starting time of the maintenance window, in hours.
+      --auto-maintenance-patch-upgrade-maintenance-tz string           The timezone for the maintenance window.
+      --auto-maintenance-patch-upgrade-maintenance-week-day string     The weekday on which the maintenance window begins.
                                                                        Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --control-plane string                                           Size of control plane deployment for the cluster
-      --description string                                             
-      --disable-api-termination                                        
+      --cni string                                                     The updated Container Network Interface (CNI) version for the cluster.
+      --control-plane string                                           The size of the control plane deployment for the cluster.
+      --description string                                             The updated description of the cluster.
+      --disable-api-termination                                        If true, cluster deletion through the API is disabled.
   -h, --help                                                           help for update
-      --maintenance-window-duration-hour int                           Duration of the maintenance window in hours
-      --maintenance-window-start-hour int                              Hour of the day when maintenance window starts (0-23)
-      --maintenance-window-tz string                                   Timezone for the maintenance window
-      --maintenance-window-week-day string                             Day of the week for the maintenance window
+      --maintenance-window-duration-hour int                           The duration of the maintenance window, in hours.
+      --maintenance-window-start-hour int                              The starting time of the maintenance window, in hours.
+      --maintenance-window-tz string                                   The timezone for the maintenance window.
+      --maintenance-window-week-day string                             The weekday on which the maintenance window begins.
                                                                        Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
-      --quirk strings                                                  
+      --quirk strings                                                  The updated list of special configurations or behaviors for the cluster.
       --tags stringToString                                            Tags (key=value,key=value) (default [])
-      --version string                                                 
+      --version string                                                 The updated version of Kubernetes for the cluster.
 ```
 
 ### Options inherited from parent commands

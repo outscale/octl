@@ -1,10 +1,10 @@
 ## octl kube cluster describe
 
-Retrieves detailed information about a specific cluster by its ID.
+Gets information about a specific cluster.
 
 ### Synopsis
 
-Retrieves detailed information about a specific cluster by its ID. Returns the cluster details if found.
+Gets information about a specific cluster.
 
 > alias for GetCluster  id_or_name
 

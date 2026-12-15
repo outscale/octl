@@ -1,15 +1,15 @@
-## octl kube ippool ippool describe
+## octl kube eimuser describe
 
-alias for api Get
+Gets information about EIM users.
 
 ### Synopsis
 
-> alias for api Get
+Gets information about EIM users.
 
-
+> alias for GetEimUsers  id_or_name
 
 ```
-octl kube ippool ippool describe id [flags]
+octl kube eimuser describe id_or_name [id_or_name]... [flags]
 ```
 
 ### Options
@@ -31,11 +31,13 @@ octl kube ippool ippool describe id [flags]
       --max-pages int              maximum number of pages a command can fetch (default 20)
       --no-upgrade                 do not check for new versions
   -O, --out-file string            redirect output to file
-  -o, --output string              output format (raw, json, yaml, table, csv, none, text)
+  -o, --output string              output format (json, yaml, table, csv, text, none)
       --payload string             JSON content for query body
       --profile string             Profile to use in profile file (by default, "default")
+      --raw                        raw output (disables max-pages), default for api commands
   -s, --silent                     Hides all information messages
       --single                     convert single entry lists to a single object
+      --style string               style to use for syntax-highlighting (doom-one, github, monokai, nord, paraiso, solarized) (default "github")
       --template string            JSON template file for query body
   -v, --verbose                    Verbose output
       --waitfor string             repeatedly call the API until the specified jq expression returns 1/true or a non empty result
@@ -46,5 +48,5 @@ octl kube ippool ippool describe id [flags]
 
 ### SEE ALSO
 
-* [octl kube ippool ippool](octl_kube_ippool_ippool.md)	 - ippool commands
+* [octl kube eimuser](octl_kube_eimuser.md)	 - Manage EimUser resources
 

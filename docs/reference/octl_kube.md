@@ -39,8 +39,11 @@ OUTSCALE Kubernetes as a Service (OKS) management
 ### SEE ALSO
 
 * [octl](octl.md)	 - A modern CLI for Outscale services
+* [octl kube admissionplugin](octl_kube_admissionplugin.md)	 - Manage AdmissionPlugin resources
 * [octl kube api](octl_kube_api.md)	 - Call kube API
 * [octl kube cluster](octl_kube_cluster.md)	 - Manage Cluster resources
+* [octl kube eimuser](octl_kube_eimuser.md)	 - Manage EimUser resources
+* [octl kube eimusertype](octl_kube_eimusertype.md)	 - Manage EimUserType resources
 * [octl kube ippool](octl_kube_ippool.md)	 - Manage IP pool resources
 * [octl kube kubectl](octl_kube_kubectl.md)	 - Launch kubectl commands on a cluster
 * [octl kube netpeering](octl_kube_netpeering.md)	 - Manage netpeering resources
