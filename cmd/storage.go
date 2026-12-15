@@ -68,7 +68,7 @@ func init() {
 }
 
 func callOOS(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := oos.NewClient(cmd.Context(), p, awsOptions(cmd)...)
 	if err == nil {
 		var hooks []runner.Hook
@@ -88,7 +88,7 @@ func callOOS(cmd *cobra.Command, args []string) {
 }
 
 func presign(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	s3cl, err := oos.NewClient(cmd.Context(), p, awsOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)

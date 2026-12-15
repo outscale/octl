@@ -29,7 +29,7 @@ Example: octl kube kubectl --cluster cluster_name -- get pods -o wide`,
 }
 
 func kubectl(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)

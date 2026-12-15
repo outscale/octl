@@ -61,7 +61,7 @@ func doBucketTeardown(cmd *cobra.Command, args []string) {
 	bucket := args[0]
 	ctx := cmd.Context()
 
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
@@ -192,7 +192,7 @@ func displayBucket(cmd *cobra.Command, args []string) bool {
 
 	ctx := cmd.Context()
 
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)

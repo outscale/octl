@@ -16,7 +16,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func loadProfile(cmd *cobra.Command) *profile.Profile {
+func loadProfile(cmd *cobra.Command, silent bool) *profile.Profile {
 	path, _ := cmd.Flags().GetString("config")
 	prof, _ := cmd.Flags().GetString("profile")
 	var explain profile.Explanation
@@ -34,8 +34,8 @@ func loadProfile(cmd *cobra.Command) *profile.Profile {
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	if akExp, found := explain.Sources["AccessKey"]; found {
-		msg := "Credentials from " + akExp
+	if akExp, found := explain.Sources["AccessKey"]; found && !silent {
+		msg := "Using credentials from " + akExp
 		def, _ := profile.DefaultConfigPath()
 		if explain.File != nil && *explain.File != def {
 			msg += " (in " + *explain.File + ")"

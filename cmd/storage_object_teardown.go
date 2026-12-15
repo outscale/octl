@@ -52,7 +52,7 @@ func displayObject(cmd *cobra.Command, args []string) bool {
 
 	ctx := cmd.Context()
 
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
@@ -127,7 +127,7 @@ func doObjectTeardown(cmd *cobra.Command, args []string) {
 
 	ctx := cmd.Context()
 
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)

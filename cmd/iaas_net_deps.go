@@ -29,7 +29,7 @@ var depsCmd = &cobra.Command{
 func displayNet(cmd *cobra.Command, args []string, failOnVms bool) {
 	netID := args[0]
 
-	p := loadProfile(cmd)
+	p := loadProfile(cmd, false)
 	cl, err := osc.NewClient(p, sdkOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
