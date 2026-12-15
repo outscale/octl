@@ -7,53 +7,54 @@ api:
     flags:
     - name: AdminLbu
       kind: 1
-      help: Flag to enable admin load balancer for cluster management
+      help: If true, load balancer administration is enabled for cluster management.
     - name: AdminWhitelist
       kind: 24
       container: 23
-      help: List of CIDR blocks or IP addresses allowed to access the Kubernetes API
+      help: The list of CIDR blocks or IPs allowed to access the cluster via the Kubernetes API.
     - name: AdmissionFlags.DisableAdmissionPlugins
       kind: 24
       container: 23
-      help: List of Kubernetes admission plugins to disable
+      help: The list of Kubernetes admission plugins to disable.
     - name: AdmissionFlags.EnableAdmissionPlugins
       kind: 24
       container: 23
-      help: List of Kubernetes admission plugins to enable
+      help: The list of Kubernetes admission plugins to enable.
     - name: Auth.Oidc.ClientId
       kind: 24
-      help: The client id that all tokens must be issued for.
+      help: The client ID provided by the OIDC provider.
     - name: Auth.Oidc.GroupsClaim
       kind: 24
       container: 23
+      help: A JSON Web Token (JWT) claim provided by the OIDC provider.
     - name: Auth.Oidc.GroupsPrefix
       kind: 24
+      help: A prefix added to the Kubernetes group, to prevent clashing with existing names (for example, oidc:).
     - name: Auth.Oidc.IssuerUrl
       kind: 24
-      help: The URL of the provider that allows the API server to discover public signing keys.
-    - name: Auth.Oidc.RequiredClaim
-      kind: 24
-      container: 21
+      help: The server URL of the OIDC provider, using the HTTPS protocol (https://).
     - name: Auth.Oidc.UsernameClaim
       kind: 24
+      help: A JSON Web Token (JWT) claim provided by the OIDC provider.
     - name: Auth.Oidc.UsernamePrefix
       kind: 24
+      help: A prefix added to the Kubernetes username, to prevent clashing with existing names (for example, oidc:).
     - name: AutoMaintenances.MinorUpgradeMaintenance.DurationHours
       kind: 2
-      help: Duration of the maintenance window in hours
+      help: The duration of the maintenance window, in hours.
     - name: AutoMaintenances.MinorUpgradeMaintenance.Enabled
       kind: 1
-      help: Flag to enable or disable the maintenance window
+      help: If true, a maintenance window is enabled.
     - name: AutoMaintenances.MinorUpgradeMaintenance.StartHour
       kind: 2
-      help: Hour of the day when maintenance window starts (0-23)
+      help: The starting time of the maintenance window, in hours.
     - name: AutoMaintenances.MinorUpgradeMaintenance.Tz
       kind: 24
-      help: Timezone for the maintenance window
+      help: The timezone for the maintenance window.
     - name: AutoMaintenances.MinorUpgradeMaintenance.WeekDay
       kind: 24
       help: |-
-        Day of the week for the maintenance window
+        The weekday on which the maintenance window begins.
         Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
       values:
       - Fri
@@ -66,20 +67,20 @@ api:
       - Wed
     - name: AutoMaintenances.PatchUpgradeMaintenance.DurationHours
       kind: 2
-      help: Duration of the maintenance window in hours
+      help: The duration of the maintenance window, in hours.
     - name: AutoMaintenances.PatchUpgradeMaintenance.Enabled
       kind: 1
-      help: Flag to enable or disable the maintenance window
+      help: If true, a maintenance window is enabled.
     - name: AutoMaintenances.PatchUpgradeMaintenance.StartHour
       kind: 2
-      help: Hour of the day when maintenance window starts (0-23)
+      help: The starting time of the maintenance window, in hours.
     - name: AutoMaintenances.PatchUpgradeMaintenance.Tz
       kind: 24
-      help: Timezone for the maintenance window
+      help: The timezone for the maintenance window.
     - name: AutoMaintenances.PatchUpgradeMaintenance.WeekDay
       kind: 24
       help: |-
-        Day of the week for the maintenance window
+        The weekday on which the maintenance window begins.
         Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
       values:
       - Fri
@@ -93,42 +94,46 @@ api:
     - name: CidrPods
       required: true
       kind: 24
-      help: '[REQUIRED] CIDR block for Kubernetes pods network Example: 10.91.0.0/16'
+      help: '[REQUIRED] The CIDR block for Kubernetes pods'' network.'
     - name: CidrService
       required: true
       kind: 24
-      help: '[REQUIRED] CIDR block for Kubernetes services network Example: 10.92.0.0/16'
+      help: '[REQUIRED] The CIDR block for the Kubernetes services'' network.'
     - name: ClusterDns
       kind: 24
-      help: 'IP address for cluster DNS service Example: 10.92.0.10'
+      help: The IP for the cluster's DNS service.
+    - name: Cni
+      kind: 24
+      help: The Container Network Interface to use in the cluster
     - name: ControlPlanes
       kind: 24
-      help: Size of control plane deployment for the cluster
+      help: The size of control plane deployment for the cluster.
     - name: CpMultiAz
       kind: 1
-      help: Flag to enable multi-availability zone for the control plane
+      help: If true, multi-Subregion deployment is enabled for the control plane.
     - name: CpSubregions
       kind: 24
       container: 23
-      help: List of subregions where control plane components are deployed
+      help: The list of Subregions where control plane components are deployed.
     - name: Description
       kind: 24
+      help: A description of the cluster.
     - name: DisableApiTermination
       kind: 1
-      help: 'Flag to prevent accidental cluster deletion Example: false'
+      help: If true, cluster deletion through the API is disabled.
     - name: MaintenanceWindow.DurationHours
       kind: 2
-      help: Duration of the maintenance window in hours
+      help: The duration of the maintenance window, in hours.
     - name: MaintenanceWindow.StartHour
       kind: 2
-      help: Hour of the day when maintenance window starts (0-23)
+      help: The starting time of the maintenance window, in hours.
     - name: MaintenanceWindow.Tz
       kind: 24
-      help: Timezone for the maintenance window
+      help: The timezone for the maintenance window.
     - name: MaintenanceWindow.WeekDay
       kind: 24
       help: |-
-        Day of the week for the maintenance window
+        The weekday on which the maintenance window begins.
         Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
       values:
       - Fri
@@ -142,23 +147,42 @@ api:
     - name: Name
       required: true
       kind: 24
-      help: '[REQUIRED] Unique cluster name per project, must start with a letter and contain only lowercase letters, numbers, or hyphens Example: awesome-cluster'
+      help: '[REQUIRED] A unique name for the cluster within the project.'
     - name: ProjectId
       required: true
       kind: 24
-      help: '[REQUIRED] Unique identifier of the project this cluster belongs to'
+      help: '[REQUIRED] The ID of the project in which you want to create a cluster.'
     - name: Quirks
       kind: 24
       container: 23
+      help: The list of special configurations or behaviors for the cluster.
     - name: Tags
       kind: 24
       container: 21
+      help: 'The key/value combinations of the tags associated with the cluster''s metadata, in the following format&#58; "tags":{"TAGKEY1":"TAGVALUE1","TAGKEY2":"TAGVALUE2"}.'
     - name: Version
       required: true
       kind: 24
-      help: '[REQUIRED] Version of Kubernetes to be deployed'
-    help: Creates a new cluster with the provided configuration. The request must include the cluster details in the request body. all clusters are associated to a project
-    short: Creates a new cluster with the provided configuration.
+      help: '[REQUIRED] The Kubernetes version to be deployed for the cluster.'
+    help: Creates a cluster with the provided configuration.
+    short: Creates a cluster with the provided configuration.
+  CreateEimUser:
+    use: CreateEimUser id
+    entity: eimuser
+    group: Projects
+    flags:
+    - name: User
+      required: true
+      kind: 24
+      help: '[REQUIRED] The name of the EIM user.'
+    - name: Ttl
+      kind: 24
+      help: The TTL (time-to-live) for the kubeconfig certificate.
+    - name: XEncryptNacl
+      kind: 24
+      help: The header to encrypt the kubeconfig file.
+    help: Creates an EIM user.
+    short: Creates an EIM user.
   CreateProject:
     use: CreateProject
     content: Project
@@ -168,67 +192,111 @@ api:
     - name: Cidr
       required: true
       kind: 24
-      help: '[REQUIRED] CIDR block associated with the project''s VPC'
+      help: '[REQUIRED] The CIDR block to associate with the Net of the project.'
     - name: Description
       kind: 24
-      help: Optional description of the project
+      help: A description for the project.
     - name: DisableApiTermination
       kind: 1
-      help: 'Flag to prevent accidental project deletion Example: false'
+      help: If true, project deletion through the API is disabled.
     - name: Name
       required: true
       kind: 24
-      help: '[REQUIRED] Unique name for the project, must start with a letter and contain only lowercase letters, numbers, or hyphens Example: awesome-project'
+      help: '[REQUIRED] A unique name for the project.'
+    - name: NetSpecific.DisableLanSecurityGroups
+      kind: 1
+      help: The value used to modify the firewall behavior within the VPC.
     - name: Quirks
       kind: 24
       container: 23
+      help: A list of special configurations or behaviors for the project.
     - name: Region
       required: true
       kind: 24
-      help: '[REQUIRED] Region where the project is deployed'
+      help: '[REQUIRED] The Region on which the project is deployed.'
     - name: Tags
       kind: 24
       container: 21
-    help: Creates a new project with the provided details. The request must include the project data in the request body. Returns the details of the created project.
-    short: Creates a new project with the provided details.
+      help: 'The key/value combinations of the tags associated with the resource, in the following format&#58; "tags":{"TAGKEY1":"TAGVALUE1","TAGKEY2":"TAGVALUE2"}.'
+    help: Creates a new project.
+    short: Creates a new project.
   DeleteCluster:
     use: DeleteCluster id
     entity: cluster
     group: Clusters
-    help: Deletes a specific cluster by its ID. Returns confirmation of the deletion.
-    short: Deletes a specific cluster by its ID.
+    help: Deletes a specific cluster.
+    short: Deletes a specific cluster.
+  DeleteEimUser:
+    use: DeleteEimUser id id
+    entity: eimuser
+    group: Projects
+    help: Deletes a specific EIM user.
+    short: Deletes a specific EIM user.
   DeleteProject:
     use: DeleteProject id
     entity: project
     group: Projects
-    help: Deletes a specific project by its ID. Returns a confirmation of the project deletion.
-    short: Deletes a specific project by its ID.
+    help: Deletes a specific project.
+    short: Deletes a specific project.
+  GetAdmissionPlugins:
+    use: GetAdmissionPlugins
+    content: AdmissionPlugins
+    entity: admissionplugin
+    group: Clusters
+    flags:
+    - name: Version
+      required: true
+      kind: 24
+      help: '[REQUIRED] The Kubernetes version to filter admission plugins (e.g.'
+    help: Gets the list of admission plugins available for cluster configuration.
+    short: Gets the list of admission plugins available for cluster configuration.
   GetCPSubregions:
     use: GetCPSubregions
     entity: cpsubregion
     group: Clusters
-    help: Retrieves the available subregions for cluster deployment. Returns a list of supported subregions for cluster creation.
-    short: Retrieves the available subregions for cluster deployment.
+    help: Gets the Subregions where you can deploy control planes for your clusters.
+    short: Gets the Subregions where you can deploy control planes for your clusters.
   GetCluster:
     use: GetCluster id
     content: Cluster
     entity: cluster
     group: Clusters
-    help: Retrieves detailed information about a specific cluster by its ID. Returns the cluster details if found.
-    short: Retrieves detailed information about a specific cluster by its ID.
+    help: Gets information about a specific cluster.
+    short: Gets information about a specific cluster.
   GetClusterTemplate:
     use: GetClusterTemplate
     content: Template
     entity: clustertemplate
     group: Templates
-    help: Retrieves the default cluster template, including predefined control plane configurations, networking settings, and maintenance schedules. Returns a JSON response containing the request context and template details, such as control plane type, CIDR ranges for pods and services, admission flags, multi-AZ support, Kubernetes version, subregions, and scheduled automatic maintenance settings.
-    short: Retrieves the default cluster template, including predefined control plane configurations, networking settings, and maintenance schedules.
+    help: Gets the default cluster template, including the predefined control plane configurations, networking settings, and maintenance schedules.
+    short: Gets the default cluster template, including the predefined control plane configurations, networking settings, and maintenance schedules.
   GetControlPlanePlans:
     use: GetControlPlanePlans
     entity: controlplaneplan
     group: Clusters
-    help: Retrieves the available control plane plans for cluster deployment. Returns a list of supported control plane plans for cluster creation or upgrades.
-    short: Retrieves the available control plane plans for cluster deployment.
+    help: Gets the control plane types that you can use to create your clusters.
+    short: Gets the control plane types that you can use to create your clusters.
+  GetEimUserTypes:
+    use: GetEimUserTypes id
+    content: EimUserTypes
+    entity: eimusertype
+    group: Projects
+    help: |-
+      Gets information about EIM user types. 
+      
+      
+      
+      **[IMPORTANT]**
+      
+      In the API, the term `user type` corresponds to the `user role` described in the User Guide. For more information, see [Creating an EIM User Using OKS](Managing-EIM-Users-Using-OKS.html).
+    short: Gets information about EIM user types.
+  GetEimUsers:
+    use: GetEimUsers id
+    content: EimUsers
+    entity: eimuser
+    group: Projects
+    help: Gets information about EIM users.
+    short: Gets information about EIM users.
   GetKubeconfig:
     use: GetKubeconfig id
     content: Cluster.Data.Kubeconfig
@@ -237,10 +305,13 @@ api:
     flags:
     - name: User
       kind: 24
+      help: The user of the kubeconfig file.
     - name: Group
       kind: 24
+      help: The group of the kubeconfig file.
     - name: Ttl
       kind: 24
+      help: The time to live (TTL) of the kubeconfig file.
   GetKubeconfigWithPubkeyNACL:
     use: GetKubeconfigWithPubkeyNACL id
     content: Cluster
@@ -249,48 +320,52 @@ api:
     flags:
     - name: User
       kind: 24
+      help: The user of the kubeconfig file.
     - name: Group
       kind: 24
+      help: The group of the kubeconfig file.
     - name: Ttl
       kind: 24
+      help: The time to live (TTL) of the kubeconfig file.
     - name: XEncryptNacl
       kind: 24
-    help: Retrieves the kubeconfig for a specific cluster by its ID with optional NaCl public key encryption. Optionally, you can specify a user, group, and TTL (time-to-live) for the kubeconfig. If the x_encrypt_nacl header is provided, the kubeconfig will be encrypted using the given NaCl public key. Returns the kubeconfig details as a dictionary.
-    short: Retrieves the kubeconfig for a specific cluster by its ID with optional NaCl public key encryption.
+      help: The header to encrypt the kubeconfig file.
+    help: Gets the kubeconfig file for a specific cluster, optionally encrypted with a NaCl public key. For more information, see the [NaCl website](https://nacl.cr.yp.to/). You can specify query parameters for the kubeconfig file.
+    short: Gets the kubeconfig file for a specific cluster, optionally encrypted with a NaCl public key.
   GetKubernetesVersions:
     use: GetKubernetesVersions
     entity: kubernetesversion
     group: Clusters
-    help: Retrieves the available Kubernetes versions for cluster creation or upgrades. Returns a list of supported Kubernetes versions.
-    short: Retrieves the available Kubernetes versions for cluster creation or upgrades.
+    help: Gets the available Kubernetes versions for cluster creation or upgrades.
+    short: Gets the available Kubernetes versions for cluster creation or upgrades.
   GetNetPeeringAcceptanceTemplate:
     use: GetNetPeeringAcceptanceTemplate
     content: Template
     entity: netpeeringacceptancetemplate
     group: Templates
-    help: NetPeering Acceptance manifest
-    short: NetPeering Acceptance manifest
+    help: Gets the default request template used to accept a Net peering, including the predefined fields and values required to process the acceptance.
+    short: Gets the default request template used to accept a Net peering, including the predefined fields and values required to process the acceptance.
   GetNetPeeringRequestTemplate:
     use: GetNetPeeringRequestTemplate
     content: Template
     entity: netpeeringrequesttemplate
     group: Templates
-    help: NetPeering Request manifest
-    short: NetPeering Request manifest
+    help: Gets the default request template used to configure a Net peering, including the predefined fields and values required to create the request.
+    short: Gets the default request template used to configure a Net peering, including the predefined fields and values required to create the request.
   GetNodepoolTemplate:
     use: GetNodepoolTemplate
     content: Template
     entity: nodepooltemplate
     group: Templates
-    help: Retrieves the default node pool template, including predefined configurations for node scaling, storage, and upgrade strategies. Returns a JSON response containing the request context and template details, such as node count, node type, availability zones, volume specifications, upgrade strategy, and auto-healing settings.
-    short: Retrieves the default node pool template, including predefined configurations for node scaling, storage, and upgrade strategies.
+    help: Gets the default node pool template, including the predefined configurations for node scaling, storage, and upgrade strategies.
+    short: Gets the default node pool template, including the predefined configurations for node scaling, storage, and upgrade strategies.
   GetProject:
     use: GetProject id
     content: Project
     entity: project
     group: Projects
-    help: Retrieves detailed information about a specific project by its ID. Returns the details of the project if found.
-    short: Retrieves detailed information about a specific project by its ID.
+    help: Gets information about a specific project.
+    short: Gets information about a specific project.
   GetProjectNets:
     use: GetProjectNets id
     content: Nets
@@ -316,8 +391,8 @@ api:
     content: Template
     entity: projecttemplate
     group: Templates
-    help: Retrieves the default project template, including predefined network configurations, region, and metadata. Returns a JSON response containing the request context and template details, such as CIDR block, project name, region, description, and tags.
-    short: Retrieves the default project template, including predefined network configurations, region, and metadata.
+    help: Gets the default project template, including the predefined network configurations, Region, and metadata.
+    short: Gets the default project template, including the predefined network configurations, Region, and metadata.
   GetQuotas:
     use: GetQuotas
     content: Quotas
@@ -331,18 +406,25 @@ api:
     flags:
     - name: Name
       kind: 24
+      help: The name of the clusters.
     - name: Status
       kind: 24
+      help: The status of the clusters.
     - name: Version
       kind: 24
+      help: The version of the clusters.
     - name: Deleted
       kind: 1
+      help: If true, returns deleted clusters.
     - name: Cursor
       kind: 24
+      help: The token to indicate where the next set of results should start in cursor-based pagination.
     - name: Page
       kind: 2
+      help: The page number of results to retrieve.
     - name: Limit
       kind: 2
+      help: The maximum number of results to return in the response.
   ListClustersByProjectID:
     use: ListClustersByProjectID
     content: Clusters
@@ -351,11 +433,15 @@ api:
     flags:
     - name: ProjectId
       kind: 24
+      help: The ID of the project.
     - name: Name
       kind: 24
+      help: The name of the clusters.
     - name: Status
       kind: 24
-      help: 'Possible values: deleting, deploying, failed, pending, ready, updating, upgrading'
+      help: |-
+        The status of the clusters.
+        Possible values: deleting, deploying, failed, pending, ready, updating, upgrading
       values:
       - deleting
       - deploying
@@ -366,14 +452,19 @@ api:
       - upgrading
     - name: Version
       kind: 24
+      help: The version of the clusters.
     - name: Deleted
       kind: 1
+      help: If true, returns deleted clusters.
     - name: Cursor
       kind: 24
+      help: The token to indicate where the next set of results should start.
     - name: Page
       kind: 2
+      help: The page number of results to retrieve.
     - name: Limit
       kind: 2
+      help: The maximum number of results to return in the response.
   ListProjects:
     use: ListProjects
     content: Projects
@@ -382,9 +473,12 @@ api:
     flags:
     - name: Name
       kind: 24
+      help: The name of the projects.
     - name: Status
       kind: 24
-      help: 'Possible values: deleting, deploying, failed, pending, ready, updating'
+      help: |-
+        The status of the projects.
+        Possible values: deleting, deploying, failed, pending, ready, updating
       values:
       - deleting
       - deploying
@@ -394,16 +488,21 @@ api:
       - updating
     - name: Cidr
       kind: 24
+      help: The IP ranges for the projects, IN CIDR notation (for example, 192.0.2.0/16).
     - name: Deleted
       kind: 1
+      help: If true, returns deleted projects.
     - name: Cursor
       kind: 24
+      help: The token to indicate where the next set of results should start.
     - name: Page
       kind: 2
+      help: The page number of results to retrieve.
     - name: Limit
       kind: 2
-    help: Retrieves a list of all projects with optional filters for name, status, CIDR, and deletion status. Returns a list of matching projects based on the specified filters.
-    short: Retrieves a list of all projects with optional filters for name, status, CIDR, and deletion status.
+      help: The maximum number of results to return in the response.
+    help: Lists one or more of your projects. The response can be filtered using the parameters.
+    short: Lists one or more of your projects.
   UpdateCluster:
     use: UpdateCluster id
     content: Cluster
@@ -413,48 +512,50 @@ api:
     - name: AdminWhitelist
       kind: 24
       container: 23
+      help: The updated list of CIDR blocks or IPs allowed to access the cluster via the Kubernetes API.
     - name: AdmissionFlags.DisableAdmissionPlugins
       kind: 24
       container: 23
-      help: List of Kubernetes admission plugins to disable
+      help: The list of Kubernetes admission plugins to disable.
     - name: AdmissionFlags.EnableAdmissionPlugins
       kind: 24
       container: 23
-      help: List of Kubernetes admission plugins to enable
+      help: The list of Kubernetes admission plugins to enable.
     - name: Auth.Oidc.ClientId
       kind: 24
-      help: The client id that all tokens must be issued for.
+      help: The client ID provided by the OIDC provider.
     - name: Auth.Oidc.GroupsClaim
       kind: 24
       container: 23
+      help: A JSON Web Token (JWT) claim provided by the OIDC provider.
     - name: Auth.Oidc.GroupsPrefix
       kind: 24
+      help: A prefix added to the Kubernetes group, to prevent clashing with existing names (for example, oidc:).
     - name: Auth.Oidc.IssuerUrl
       kind: 24
-      help: The URL of the provider that allows the API server to discover public signing keys.
-    - name: Auth.Oidc.RequiredClaim
-      kind: 24
-      container: 21
+      help: The server URL of the OIDC provider, using the HTTPS protocol (https://).
     - name: Auth.Oidc.UsernameClaim
       kind: 24
+      help: A JSON Web Token (JWT) claim provided by the OIDC provider.
     - name: Auth.Oidc.UsernamePrefix
       kind: 24
+      help: A prefix added to the Kubernetes username, to prevent clashing with existing names (for example, oidc:).
     - name: AutoMaintenances.MinorUpgradeMaintenance.DurationHours
       kind: 2
-      help: Duration of the maintenance window in hours
+      help: The duration of the maintenance window, in hours.
     - name: AutoMaintenances.MinorUpgradeMaintenance.Enabled
       kind: 1
-      help: Flag to enable or disable the maintenance window
+      help: If true, a maintenance window is enabled.
     - name: AutoMaintenances.MinorUpgradeMaintenance.StartHour
       kind: 2
-      help: Hour of the day when maintenance window starts (0-23)
+      help: The starting time of the maintenance window, in hours.
     - name: AutoMaintenances.MinorUpgradeMaintenance.Tz
       kind: 24
-      help: Timezone for the maintenance window
+      help: The timezone for the maintenance window.
     - name: AutoMaintenances.MinorUpgradeMaintenance.WeekDay
       kind: 24
       help: |-
-        Day of the week for the maintenance window
+        The weekday on which the maintenance window begins.
         Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
       values:
       - Fri
@@ -467,20 +568,20 @@ api:
       - Wed
     - name: AutoMaintenances.PatchUpgradeMaintenance.DurationHours
       kind: 2
-      help: Duration of the maintenance window in hours
+      help: The duration of the maintenance window, in hours.
     - name: AutoMaintenances.PatchUpgradeMaintenance.Enabled
       kind: 1
-      help: Flag to enable or disable the maintenance window
+      help: If true, a maintenance window is enabled.
     - name: AutoMaintenances.PatchUpgradeMaintenance.StartHour
       kind: 2
-      help: Hour of the day when maintenance window starts (0-23)
+      help: The starting time of the maintenance window, in hours.
     - name: AutoMaintenances.PatchUpgradeMaintenance.Tz
       kind: 24
-      help: Timezone for the maintenance window
+      help: The timezone for the maintenance window.
     - name: AutoMaintenances.PatchUpgradeMaintenance.WeekDay
       kind: 24
       help: |-
-        Day of the week for the maintenance window
+        The weekday on which the maintenance window begins.
         Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
       values:
       - Fri
@@ -491,26 +592,31 @@ api:
       - Thu
       - Tue
       - Wed
+    - name: Cni
+      kind: 24
+      help: The updated Container Network Interface (CNI) version for the cluster.
     - name: ControlPlanes
       kind: 24
-      help: Size of control plane deployment for the cluster
+      help: The size of the control plane deployment for the cluster.
     - name: Description
       kind: 24
+      help: The updated description of the cluster.
     - name: DisableApiTermination
       kind: 1
+      help: If true, cluster deletion through the API is disabled.
     - name: MaintenanceWindow.DurationHours
       kind: 2
-      help: Duration of the maintenance window in hours
+      help: The duration of the maintenance window, in hours.
     - name: MaintenanceWindow.StartHour
       kind: 2
-      help: Hour of the day when maintenance window starts (0-23)
+      help: The starting time of the maintenance window, in hours.
     - name: MaintenanceWindow.Tz
       kind: 24
-      help: Timezone for the maintenance window
+      help: The timezone for the maintenance window.
     - name: MaintenanceWindow.WeekDay
       kind: 24
       help: |-
-        Day of the week for the maintenance window
+        The weekday on which the maintenance window begins.
         Possible values: Fri, Mon, Sat, string, Sun, Thu, Tue, Wed
       values:
       - Fri
@@ -524,13 +630,16 @@ api:
     - name: Quirks
       kind: 24
       container: 23
+      help: The updated list of special configurations or behaviors for the cluster.
     - name: Tags
       kind: 24
       container: 21
+      help: 'The updated key/value combinations of the tags associated with the cluster''s metadata, in the following format&#58; "tags":{"TAGKEY1":"TAGVALUE1","TAGKEY2":"TAGVALUE2"}.'
     - name: Version
       kind: 24
-    help: Updates the configuration of an existing cluster by its ID. The request must include the updated cluster details in the request body. Returns the updated cluster information
-    short: Updates the configuration of an existing cluster by its ID.
+      help: The updated version of Kubernetes for the cluster.
+    help: Updates the configuration of an existing cluster.
+    short: Updates the configuration of an existing cluster.
   UpdateProject:
     use: UpdateProject id
     content: Project
@@ -539,24 +648,30 @@ api:
     flags:
     - name: Description
       kind: 24
+      help: The updated description for the project.
     - name: DisableApiTermination
       kind: 1
+      help: If true, project deletion through the API is disabled.
     - name: Quirks
       kind: 24
       container: 23
+      help: The updated list of special configurations or behaviors for the project.
     - name: Tags
       kind: 24
       container: 21
-    help: Updates the details of an existing project by its ID. The request must include the updated project data in the request body. Returns the updated project information.
-    short: Updates the details of an existing project by its ID.
+      help: 'The updated key/value combinations of the tags associated with the project''s metadata, in the following format&#58; "tags":{"TAGKEY1":"TAGVALUE1","TAGKEY2":"TAGVALUE2"}.'
+    help: Updates the details of an existing project.
+    short: Updates the details of an existing project.
   UpgradeCluster:
     use: UpgradeCluster id
     content: Cluster
     entity: cluster
     group: Clusters
-    help: Upgrades a specific cluster by its ID to the latest available version. Returns the updated cluster details after the upgrade process is completed.
-    short: Upgrades a specific cluster by its ID to the latest available version.
+    help: 'Upgrades a specific cluster to the latest available version of Kubernetes. For more information, see [GetKubernetesVersions](#getkubernetesversions).'
+    short: Upgrades a specific cluster to the latest available version of Kubernetes.
 entities:
+  admissionplugin:
+    title: AdmissionPlugin
   cluster:
     title: Cluster
     columns:
@@ -580,6 +695,10 @@ entities:
     title: ControlPlanePlan
   cpsubregion:
     title: CPSubregion
+  eimuser:
+    title: EimUser
+  eimusertype:
+    title: EimUserType
   kubeconfig:
     title: Kubeconfig
   kubeconfigwithpubkeynacl:
@@ -853,6 +972,19 @@ aliases:
   - --output
   - yaml
   - --single
+- entity: admissionplugin
+  use: describe id_or_name [id_or_name]...
+  alias_to: GetAdmissionPlugins
+  aliases:
+  - desc
+  alias_help: GetAdmissionPlugins  id_or_name
+  command:
+  - api
+  - GetAdmissionPlugins
+  - '%*'
+  - --output
+  - yaml
+  - --single
 - entity: cluster
   use: describe id_or_name [id_or_name]...
   alias_to: GetCluster
@@ -862,6 +994,32 @@ aliases:
   command:
   - api
   - GetCluster
+  - '%*'
+  - --output
+  - yaml
+  - --single
+- entity: eimusertype
+  use: describe id_or_name [id_or_name]...
+  alias_to: GetEimUserTypes
+  aliases:
+  - desc
+  alias_help: GetEimUserTypes  id_or_name
+  command:
+  - api
+  - GetEimUserTypes
+  - '%*'
+  - --output
+  - yaml
+  - --single
+- entity: eimuser
+  use: describe id_or_name [id_or_name]...
+  alias_to: GetEimUsers
+  aliases:
+  - desc
+  alias_help: GetEimUsers  id_or_name
+  command:
+  - api
+  - GetEimUsers
   - '%*'
   - --output
   - yaml
@@ -944,6 +1102,26 @@ aliases:
     alias_to: Page
   - name: limit
     alias_to: Limit
+- entity: eimuser
+  use: create
+  alias_to: CreateEimUser
+  aliases:
+  - add
+  alias_help: CreateEimUser
+  command:
+  - api
+  - CreateEimUser
+  - --output
+  - yaml
+  - --single
+  flags:
+  - name: user
+    alias_to: User
+    required: true
+  - name: ttl
+    alias_to: Ttl
+  - name: x-encrypt-nacl
+    alias_to: XEncryptNacl
 - entity: cluster
   use: delete id_or_name [id_or_name]...
   alias_to: DeleteCluster
@@ -962,6 +1140,28 @@ aliases:
     display:
     - api
     - GetCluster
+    - '%*'
+    - --output
+    - table
+    - --single
+- entity: eimuser
+  use: delete id_or_name [id_or_name]...
+  alias_to: DeleteEimUser
+  aliases:
+  - del
+  - rm
+  alias_help: DeleteEimUser  id_or_name
+  command:
+  - api
+  - DeleteEimUser
+  - '%0'
+  - --output
+  - success
+  prompt:
+    action: delete
+    display:
+    - api
+    - GetEimUsers
     - '%*'
     - --output
     - table
@@ -1013,8 +1213,6 @@ aliases:
     alias_to: Auth.Oidc.GroupsPrefix
   - name: auth-oidc-issuer-url
     alias_to: Auth.Oidc.IssuerUrl
-  - name: auth-oidc-required-claim
-    alias_to: Auth.Oidc.RequiredClaim
   - name: auth-oidc-username-claim
     alias_to: Auth.Oidc.UsernameClaim
   - name: auth-oidc-username-prefix
@@ -1039,6 +1237,8 @@ aliases:
     alias_to: AutoMaintenances.PatchUpgradeMaintenance.Tz
   - name: auto-maintenance-patch-upgrade-maintenance-week-day
     alias_to: AutoMaintenances.PatchUpgradeMaintenance.WeekDay
+  - name: cni
+    alias_to: Cni
   - name: control-plane
     alias_to: ControlPlanes
   - name: description

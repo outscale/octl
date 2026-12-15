@@ -1,10 +1,10 @@
 ## octl kube api GetKubernetesVersions
 
-Retrieves the available Kubernetes versions for cluster creation or upgrades.
+Gets the available Kubernetes versions for cluster creation or upgrades.
 
 ### Synopsis
 
-Retrieves the available Kubernetes versions for cluster creation or upgrades. Returns a list of supported Kubernetes versions.
+Gets the available Kubernetes versions for cluster creation or upgrades.
 
 ```
 octl kube api GetKubernetesVersions [flags]

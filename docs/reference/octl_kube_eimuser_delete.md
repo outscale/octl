@@ -1,13 +1,21 @@
-## octl kube netpeering netpeering
+## octl kube eimuser delete
 
-netpeering commands
+Deletes a specific EIM user.
+
+### Synopsis
+
+Deletes a specific EIM user.
+
+> alias for DeleteEimUser  id_or_name
+
+```
+octl kube eimuser delete id_or_name [id_or_name]... [flags]
+```
 
 ### Options
 
 ```
-      --cluster string   [REQUIRED] Name or ID of cluster
-  -h, --help             help for netpeering
-      --project string   Name or ID of project
+  -h, --help   help for delete
 ```
 
 ### Options inherited from parent commands
@@ -23,11 +31,13 @@ netpeering commands
       --max-pages int              maximum number of pages a command can fetch (default 20)
       --no-upgrade                 do not check for new versions
   -O, --out-file string            redirect output to file
-  -o, --output string              output format (raw, json, yaml, table, csv, none, text)
+  -o, --output string              output format (json, yaml, table, csv, text, none)
       --payload string             JSON content for query body
       --profile string             Profile to use in profile file (by default, "default")
+      --raw                        raw output (disables max-pages), default for api commands
   -s, --silent                     Hides all information messages
       --single                     convert single entry lists to a single object
+      --style string               style to use for syntax-highlighting (doom-one, github, monokai, nord, paraiso, solarized) (default "github")
       --template string            JSON template file for query body
   -v, --verbose                    Verbose output
       --waitfor string             repeatedly call the API until the specified jq expression returns 1/true or a non empty result
@@ -38,10 +48,5 @@ netpeering commands
 
 ### SEE ALSO
 
-* [octl kube netpeering](octl_kube_netpeering.md)	 - netpeering commands
-* [octl kube netpeering netpeering accept](octl_kube_netpeering_netpeering_accept.md)	 - alias for acceptance api Create
-* [octl kube netpeering netpeering create](octl_kube_netpeering_netpeering_create.md)	 - alias for request api Create
-* [octl kube netpeering netpeering delete](octl_kube_netpeering_netpeering_delete.md)	 - alias for api Delete id
-* [octl kube netpeering netpeering describe](octl_kube_netpeering_netpeering_describe.md)	 - alias for api Get id
-* [octl kube netpeering netpeering list](octl_kube_netpeering_netpeering_list.md)	 - alias for api List
+* [octl kube eimuser](octl_kube_eimuser.md)	 - Manage EimUser resources
 

@@ -1,10 +1,10 @@
 ## octl kube api GetProjectTemplate
 
-Retrieves the default project template, including predefined network configurations, region, and metadata.
+Gets the default project template, including the predefined network configurations, Region, and metadata.
 
 ### Synopsis
 
-Retrieves the default project template, including predefined network configurations, region, and metadata. Returns a JSON response containing the request context and template details, such as CIDR block, project name, region, description, and tags.
+Gets the default project template, including the predefined network configurations, Region, and metadata.
 
 ```
 octl kube api GetProjectTemplate [flags]

@@ -9,14 +9,15 @@ octl kube api ListClustersByProjectID [flags]
 ### Options
 
 ```
-      --Cursor string      
-      --Deleted            
-      --Limit int          
-      --Name string        
-      --Page int           
-      --ProjectId string   
-      --Status string      Possible values: deleting, deploying, failed, pending, ready, updating, upgrading
-      --Version string     
+      --Cursor string      The token to indicate where the next set of results should start.
+      --Deleted            If true, returns deleted clusters.
+      --Limit int          The maximum number of results to return in the response.
+      --Name string        The name of the clusters.
+      --Page int           The page number of results to retrieve.
+      --ProjectId string   The ID of the project.
+      --Status string      The status of the clusters.
+                           Possible values: deleting, deploying, failed, pending, ready, updating, upgrading
+      --Version string     The version of the clusters.
   -h, --help               help for ListClustersByProjectID
 ```
 

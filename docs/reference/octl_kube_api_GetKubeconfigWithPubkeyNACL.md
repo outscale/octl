@@ -1,10 +1,10 @@
 ## octl kube api GetKubeconfigWithPubkeyNACL
 
-Retrieves the kubeconfig for a specific cluster by its ID with optional NaCl public key encryption.
+Gets the kubeconfig file for a specific cluster, optionally encrypted with a NaCl public key.
 
 ### Synopsis
 
-Retrieves the kubeconfig for a specific cluster by its ID with optional NaCl public key encryption. Optionally, you can specify a user, group, and TTL (time-to-live) for the kubeconfig. If the x_encrypt_nacl header is provided, the kubeconfig will be encrypted using the given NaCl public key. Returns the kubeconfig details as a dictionary.
+Gets the kubeconfig file for a specific cluster, optionally encrypted with a NaCl public key. For more information, see the [NaCl website](https://nacl.cr.yp.to/). You can specify query parameters for the kubeconfig file.
 
 ```
 octl kube api GetKubeconfigWithPubkeyNACL id [flags]
@@ -13,10 +13,10 @@ octl kube api GetKubeconfigWithPubkeyNACL id [flags]
 ### Options
 
 ```
-      --Group string          
-      --Ttl string            
-      --User string           
-      --XEncryptNacl string   
+      --Group string          The group of the kubeconfig file.
+      --Ttl string            The time to live (TTL) of the kubeconfig file.
+      --User string           The user of the kubeconfig file.
+      --XEncryptNacl string   The header to encrypt the kubeconfig file.
   -h, --help                  help for GetKubeconfigWithPubkeyNACL
 ```
 

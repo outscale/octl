@@ -15,14 +15,15 @@ octl kube project clusters id_or_name [flags]
 ### Options
 
 ```
-      --cursor string    
-      --deleted          
+      --cursor string    The token to indicate where the next set of results should start.
+      --deleted          If true, returns deleted clusters.
   -h, --help             help for clusters
-      --limit int        
-      --name string      
-      --page int         
-      --status string    Possible values: deleting, deploying, failed, pending, ready, updating, upgrading
-      --version string   
+      --limit int        The maximum number of results to return in the response.
+      --name string      The name of the clusters.
+      --page int         The page number of results to retrieve.
+      --status string    The status of the clusters.
+                         Possible values: deleting, deploying, failed, pending, ready, updating, upgrading
+      --version string   The version of the clusters.
 ```
 
 ### Options inherited from parent commands

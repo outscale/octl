@@ -1,10 +1,10 @@
 ## octl kube api GetNetPeeringAcceptanceTemplate
 
-NetPeering Acceptance manifest
+Gets the default request template used to accept a Net peering, including the predefined fields and values required to process the acceptance.
 
 ### Synopsis
 
-NetPeering Acceptance manifest
+Gets the default request template used to accept a Net peering, including the predefined fields and values required to process the acceptance.
 
 ```
 octl kube api GetNetPeeringAcceptanceTemplate [flags]

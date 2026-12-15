@@ -1,10 +1,10 @@
 ## octl kube project delete
 
-Deletes a specific project by its ID.
+Deletes a specific project.
 
 ### Synopsis
 
-Deletes a specific project by its ID. Returns a confirmation of the project deletion.
+Deletes a specific project.
 
 > alias for DeleteProject  id_or_name
 

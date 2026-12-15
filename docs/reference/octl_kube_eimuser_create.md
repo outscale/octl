@@ -1,22 +1,24 @@
-## octl kube netpeering netpeering accept
+## octl kube eimuser create
 
-alias for acceptance api Create
+Creates an EIM user.
 
 ### Synopsis
 
-> alias for acceptance api Create
+Creates an EIM user.
 
-
+> alias for CreateEimUser
 
 ```
-octl kube netpeering netpeering accept id [flags]
+octl kube eimuser create [flags]
 ```
 
 ### Options
 
 ```
-  -h, --help          help for accept
-      --name string    (default "netpeering-acceptance")
+  -h, --help                    help for create
+      --ttl string              The TTL (time-to-live) for the kubeconfig certificate.
+      --user string             [REQUIRED] The name of the EIM user.
+      --x-encrypt-nacl string   The header to encrypt the kubeconfig file.
 ```
 
 ### Options inherited from parent commands
@@ -32,11 +34,13 @@ octl kube netpeering netpeering accept id [flags]
       --max-pages int              maximum number of pages a command can fetch (default 20)
       --no-upgrade                 do not check for new versions
   -O, --out-file string            redirect output to file
-  -o, --output string              output format (raw, json, yaml, table, csv, none, text)
+  -o, --output string              output format (json, yaml, table, csv, text, none)
       --payload string             JSON content for query body
       --profile string             Profile to use in profile file (by default, "default")
+      --raw                        raw output (disables max-pages), default for api commands
   -s, --silent                     Hides all information messages
       --single                     convert single entry lists to a single object
+      --style string               style to use for syntax-highlighting (doom-one, github, monokai, nord, paraiso, solarized) (default "github")
       --template string            JSON template file for query body
   -v, --verbose                    Verbose output
       --waitfor string             repeatedly call the API until the specified jq expression returns 1/true or a non empty result
@@ -47,5 +51,5 @@ octl kube netpeering netpeering accept id [flags]
 
 ### SEE ALSO
 
-* [octl kube netpeering netpeering](octl_kube_netpeering_netpeering.md)	 - netpeering commands
+* [octl kube eimuser](octl_kube_eimuser.md)	 - Manage EimUser resources
 

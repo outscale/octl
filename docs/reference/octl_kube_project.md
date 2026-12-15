@@ -40,14 +40,14 @@ Manage Project resources
 
 * [octl kube](octl_kube.md)	 - OUTSCALE Kubernetes as a Service (OKS) management
 * [octl kube project clusters](octl_kube_project_clusters.md)	 - 
-* [octl kube project create](octl_kube_project_create.md)	 - Creates a new project with the provided details.
-* [octl kube project delete](octl_kube_project_delete.md)	 - Deletes a specific project by its ID.
-* [octl kube project describe](octl_kube_project_describe.md)	 - Retrieves detailed information about a specific project by its ID.
-* [octl kube project list](octl_kube_project_list.md)	 - Retrieves a list of all projects with optional filters for name, status, CIDR, and deletion status.
+* [octl kube project create](octl_kube_project_create.md)	 - Creates a new project.
+* [octl kube project delete](octl_kube_project_delete.md)	 - Deletes a specific project.
+* [octl kube project describe](octl_kube_project_describe.md)	 - Gets information about a specific project.
+* [octl kube project list](octl_kube_project_list.md)	 - Lists one or more of your projects.
 * [octl kube project nets](octl_kube_project_nets.md)	 - 
 * [octl kube project public-ips](octl_kube_project_public-ips.md)	 - 
 * [octl kube project quotas](octl_kube_project_quotas.md)	 - 
 * [octl kube project snapshots](octl_kube_project_snapshots.md)	 - 
-* [octl kube project update](octl_kube_project_update.md)	 - Updates the details of an existing project by its ID.
+* [octl kube project update](octl_kube_project_update.md)	 - Updates the details of an existing project.
 * [octl kube project use](octl_kube_project_use.md)	 - Set a default project for cluster commands, reset it without args
 

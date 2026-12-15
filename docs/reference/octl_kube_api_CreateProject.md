@@ -1,10 +1,10 @@
 ## octl kube api CreateProject
 
-Creates a new project with the provided details.
+Creates a new project.
 
 ### Synopsis
 
-Creates a new project with the provided details. The request must include the project data in the request body. Returns the details of the created project.
+Creates a new project.
 
 ```
 octl kube api CreateProject [flags]
@@ -13,14 +13,15 @@ octl kube api CreateProject [flags]
 ### Options
 
 ```
-      --Cidr string             [REQUIRED] CIDR block associated with the project's VPC
-      --Description string      Optional description of the project
-      --DisableApiTermination   Flag to prevent accidental project deletion Example: false
-      --Name string             [REQUIRED] Unique name for the project, must start with a letter and contain only lowercase letters, numbers, or hyphens Example: awesome-project
-      --Quirks strings          
-      --Region string           [REQUIRED] Region where the project is deployed
-      --Tags stringToString      (default [])
-  -h, --help                    help for CreateProject
+      --Cidr string                            [REQUIRED] The CIDR block to associate with the Net of the project.
+      --Description string                     A description for the project.
+      --DisableApiTermination                  If true, project deletion through the API is disabled.
+      --Name string                            [REQUIRED] A unique name for the project.
+      --NetSpecific.DisableLanSecurityGroups   The value used to modify the firewall behavior within the VPC.
+      --Quirks strings                         A list of special configurations or behaviors for the project.
+      --Region string                          [REQUIRED] The Region on which the project is deployed.
+      --Tags stringToString                    The key/value combinations of the tags associated with the resource, in the following format&#58; "tags":{"TAGKEY1":"TAGVALUE1","TAGKEY2":"TAGVALUE2"}. (default [])
+  -h, --help                                   help for CreateProject
 ```
 
 ### Options inherited from parent commands

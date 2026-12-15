@@ -3,7 +3,7 @@ package cmd_test
 import (
 	"testing"
 
-	"github.com/outscale/goutils/sdk/metadata"
+	"github.com/outscale/osc-sdk-go/services/metadata/v3"
 	"github.com/stretchr/testify/assert"
 )
 

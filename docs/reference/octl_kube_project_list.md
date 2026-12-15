@@ -1,10 +1,10 @@
 ## octl kube project list
 
-Retrieves a list of all projects with optional filters for name, status, CIDR, and deletion status.
+Lists one or more of your projects.
 
 ### Synopsis
 
-Retrieves a list of all projects with optional filters for name, status, CIDR, and deletion status. Returns a list of matching projects based on the specified filters.
+Lists one or more of your projects. The response can be filtered using the parameters.
 
 > alias for ListProjects
 
@@ -15,14 +15,15 @@ octl kube project list [flags]
 ### Options
 
 ```
-      --cidr string     
-      --cursor string   
-      --deleted         
+      --cidr string     The IP ranges for the projects, IN CIDR notation (for example, 192.0.2.0/16).
+      --cursor string   The token to indicate where the next set of results should start.
+      --deleted         If true, returns deleted projects.
   -h, --help            help for list
-      --limit int       
-      --name string     
-      --page int        
-      --status string   Possible values: deleting, deploying, failed, pending, ready, updating
+      --limit int       The maximum number of results to return in the response.
+      --name string     The name of the projects.
+      --page int        The page number of results to retrieve.
+      --status string   The status of the projects.
+                        Possible values: deleting, deploying, failed, pending, ready, updating
 ```
 
 ### Options inherited from parent commands

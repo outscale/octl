@@ -9,9 +9,9 @@ octl kube api GetKubeconfig id [flags]
 ### Options
 
 ```
-      --Group string   
-      --Ttl string     
-      --User string    
+      --Group string   The group of the kubeconfig file.
+      --Ttl string     The time to live (TTL) of the kubeconfig file.
+      --User string    The user of the kubeconfig file.
   -h, --help           help for GetKubeconfig
 ```
 

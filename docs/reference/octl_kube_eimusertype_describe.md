@@ -1,48 +1,27 @@
-## octl kube nodepool nodepool create
+## octl kube eimusertype describe
 
-alias for api Create
+Gets information about EIM user types.
 
 ### Synopsis
 
-> alias for api Create
+Gets information about EIM user types. 
 
 
+
+**[IMPORTANT]**
+
+In the API, the term `user type` corresponds to the `user role` described in the User Guide. For more information, see [Creating an EIM User Using OKS](Managing-EIM-Users-Using-OKS.html).
+
+> alias for GetEimUserTypes  id_or_name
 
 ```
-octl kube nodepool nodepool create [flags]
+octl kube eimusertype describe id_or_name [id_or_name]... [flags]
 ```
 
 ### Options
 
 ```
-      --auto-healing                       
-      --auto-upgrade-enabled               
-      --autoscaling                        
-      --desired-nodes int                  
-      --fgpu-model string                  
-      --fgpu-operator                      
-      --flavour string                     
-      --helms strings                      
-  -h, --help                               help for create
-      --ip-pool string                     
-      --max-nodes int                      
-      --min-nodes int                      
-      --name string                        
-      --node-annotations stringToString     (default [])
-      --node-labels stringToString          (default [])
-      --node-type string                   
-      --placement-attract-cluster string   
-      --placement-attract-server string    
-      --placement-repulse-cluster string   
-      --placement-repulse-server string    
-      --taint                              
-      --upgrade-duration-hour int          
-      --upgrade-max-surge int              
-      --upgrade-max-unavailable int        
-      --upgrade-rrule string               
-      --upgrade-start-hour int             
-      --upgrade-week-day string            
-      --zones strings                      
+  -h, --help   help for describe
 ```
 
 ### Options inherited from parent commands
@@ -58,11 +37,13 @@ octl kube nodepool nodepool create [flags]
       --max-pages int              maximum number of pages a command can fetch (default 20)
       --no-upgrade                 do not check for new versions
   -O, --out-file string            redirect output to file
-  -o, --output string              output format (raw, json, yaml, table, csv, none, text)
+  -o, --output string              output format (json, yaml, table, csv, text, none)
       --payload string             JSON content for query body
       --profile string             Profile to use in profile file (by default, "default")
+      --raw                        raw output (disables max-pages), default for api commands
   -s, --silent                     Hides all information messages
       --single                     convert single entry lists to a single object
+      --style string               style to use for syntax-highlighting (doom-one, github, monokai, nord, paraiso, solarized) (default "github")
       --template string            JSON template file for query body
   -v, --verbose                    Verbose output
       --waitfor string             repeatedly call the API until the specified jq expression returns 1/true or a non empty result
@@ -73,5 +54,5 @@ octl kube nodepool nodepool create [flags]
 
 ### SEE ALSO
 
-* [octl kube nodepool nodepool](octl_kube_nodepool_nodepool.md)	 - nodepool commands
+* [octl kube eimusertype](octl_kube_eimusertype.md)	 - Manage EimUserType resources
 

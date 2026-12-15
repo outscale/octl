@@ -1,21 +1,20 @@
-## octl kube netpeering netpeering describe
+## octl kube api GetAdmissionPlugins
 
-alias for api Get id
+Gets the list of admission plugins available for cluster configuration.
 
 ### Synopsis
 
-> alias for api Get id
-
-
+Gets the list of admission plugins available for cluster configuration.
 
 ```
-octl kube netpeering netpeering describe id [flags]
+octl kube api GetAdmissionPlugins [flags]
 ```
 
 ### Options
 
 ```
-  -h, --help   help for describe
+      --Version string   [REQUIRED] The Kubernetes version to filter admission plugins (e.g.
+  -h, --help             help for GetAdmissionPlugins
 ```
 
 ### Options inherited from parent commands
@@ -31,11 +30,13 @@ octl kube netpeering netpeering describe id [flags]
       --max-pages int              maximum number of pages a command can fetch (default 20)
       --no-upgrade                 do not check for new versions
   -O, --out-file string            redirect output to file
-  -o, --output string              output format (raw, json, yaml, table, csv, none, text)
+  -o, --output string              output format (json, yaml, table, csv, text, none)
       --payload string             JSON content for query body
       --profile string             Profile to use in profile file (by default, "default")
+      --raw                        raw output (disables max-pages), default for api commands
   -s, --silent                     Hides all information messages
       --single                     convert single entry lists to a single object
+      --style string               style to use for syntax-highlighting (doom-one, github, monokai, nord, paraiso, solarized) (default "github")
       --template string            JSON template file for query body
   -v, --verbose                    Verbose output
       --waitfor string             repeatedly call the API until the specified jq expression returns 1/true or a non empty result
@@ -46,5 +47,5 @@ octl kube netpeering netpeering describe id [flags]
 
 ### SEE ALSO
 
-* [octl kube netpeering netpeering](octl_kube_netpeering_netpeering.md)	 - netpeering commands
+* [octl kube api](octl_kube_api.md)	 - Call kube API
 
