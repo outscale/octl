@@ -46,4 +46,5 @@ OUTSCALE Object Storage (OOS) management
 * [octl storage multipartupload](octl_storage_multipartupload.md)	 - Manage MultipartUpload resources
 * [octl storage object](octl_storage_object.md)	 - Manage Object resources
 * [octl storage part](octl_storage_part.md)	 - Manage Part resources
+* [octl storage sync](octl_storage_sync.md)	 - Synchronize files between local directories and OOS buckets, or between OOS buckets.
 

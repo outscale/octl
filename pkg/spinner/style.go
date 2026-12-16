@@ -9,7 +9,7 @@ type Theme struct{}
 
 func (Theme) Theme(hasDark bool) *spinner.Styles {
 	return &spinner.Styles{
-		Spinner: style.Yellow,
-		Title:   style.Faint,
+		Spinner: style.Default.Yellow,
+		Title:   style.Default.Faint,
 	}
 }

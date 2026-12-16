@@ -5,34 +5,52 @@ SPDX-License-Identifier: BSD-3-Clause
 package style
 
 import (
-	"os"
-
 	"charm.land/huh/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/compat"
+)
+
+const (
+	greenLight, greenDark   = "28", "113"
+	yellowLight, yellowDark = "136", "184"
+	redLight, redDark       = "160", "202"
+	gray                    = "240"
 )
 
 var (
-	Green  = lipgloss.NewStyle().Foreground(lipgloss.Color("113"))
-	Yellow = lipgloss.NewStyle().Foreground(lipgloss.Color("184"))
-	Red    = lipgloss.NewStyle().Foreground(lipgloss.Color("202"))
-
-	Faint = lipgloss.NewStyle().Faint(true)
-	Error = lipgloss.NewStyle().Foreground(lipgloss.Color("202")).Bold(true)
-
-	isDarkMode bool
+	Default Palette
+	IsDark  bool
 )
 
+type Palette struct {
+	Green, Yellow, Red, Gray, Faint, Error lipgloss.Style
+}
+
 func init() {
-	// Workaround for https://github.com/charmbracelet/huh/issues/834
-	isDarkMode = lipgloss.HasDarkBackground(os.Stdin, os.Stderr)
+	IsDark = compat.HasDarkBackground
+	Default = New(IsDark)
+}
+
+func New(isDark bool) Palette {
+	lightDark := lipgloss.LightDark(isDark)
+	red := lightDark(lipgloss.Color(redLight), lipgloss.Color(redDark))
+	return Palette{
+		Green:  lipgloss.NewStyle().Foreground(lightDark(lipgloss.Color(greenLight), lipgloss.Color(greenDark))),
+		Yellow: lipgloss.NewStyle().Foreground(lightDark(lipgloss.Color(yellowLight), lipgloss.Color(yellowDark))),
+		Red:    lipgloss.NewStyle().Foreground(red),
+		Gray:   lipgloss.NewStyle().Foreground(lipgloss.Color(gray)),
+
+		Faint: lipgloss.NewStyle().Faint(true),
+		Error: lipgloss.NewStyle().Foreground(red).Bold(true),
+	}
 }
 
 type Theme struct{}
 
 func (Theme) Theme(_ bool) *huh.Styles {
-	t := huh.ThemeBase(isDarkMode)
-	lightDark := lipgloss.LightDark(isDarkMode)
-	t.Focused.Title = t.Focused.Title.Foreground(lipgloss.Color("184"))
+	t := huh.ThemeBase(IsDark)
+	lightDark := lipgloss.LightDark(IsDark)
+	t.Focused.Title = t.Focused.Title.Foreground(Default.Yellow.GetForeground())
 	t.Focused.FocusedButton = t.Focused.FocusedButton.
 		Border(lipgloss.NormalBorder()).
 		BorderForeground(lightDark(lipgloss.Color("236"), lipgloss.Color("254"))).

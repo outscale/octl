@@ -116,8 +116,8 @@ func (m *Format) View() tea.View {
 	}
 	var b strings.Builder
 	_ = m.fmter.Format(m.ctx, &b, m.v)
-	b.WriteString(style.Yellow.Render(m.spinner.View()))
-	b.WriteString(style.Faint.Render(fmt.Sprintf("Refreshing every %s... Press ctrl+c to exit", m.interval)))
+	b.WriteString(style.Default.Yellow.Render(m.spinner.View()))
+	b.WriteString(style.Default.Faint.Render(fmt.Sprintf("Refreshing every %s... Press ctrl+c to exit", m.interval)))
 	return tea.NewView(b.String())
 }
 
