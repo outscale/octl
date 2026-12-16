@@ -29,7 +29,7 @@ func teardownNet(cmd *cobra.Command, args []string) {
 
 	if yes, _ := cmd.Flags().GetBool("yes"); !yes {
 		displayNet(cmd, args, true)
-		if !messages.Prompt("Are you sure you want to teardown this net ?") {
+		if !messages.Prompt(cmd.Context(), "Are you sure you want to teardown this net ?") {
 			return
 		}
 	}
@@ -81,25 +81,26 @@ func doTeardownType(ctx context.Context, r *Resource, typ ResourceType, tmout ti
 	start := time.Now()
 	ctx, cancel := context.WithTimeout(ctx, tmout)
 	defer cancel()
-	spinCancel := spinner.Run(ctx, "Deleting "+r.String()+" ...", false)
-	err := r.delete(ctx)
-	if err != nil {
-		t := time.NewTicker(20 * time.Second)
-		defer t.Stop()
-	LOOPRETRY:
-		for {
-			select {
-			case <-ctx.Done():
-				break LOOPRETRY
-			case <-t.C:
-				err = r.delete(ctx)
-				if err == nil {
+	err := spinner.Run(ctx, "Deleting "+r.String()+" ...", func(ctx context.Context) error {
+		err := r.delete(ctx)
+		if err != nil {
+			t := time.NewTicker(20 * time.Second)
+			defer t.Stop()
+		LOOPRETRY:
+			for {
+				select {
+				case <-ctx.Done():
 					break LOOPRETRY
+				case <-t.C:
+					err = r.delete(ctx)
+					if err == nil {
+						break LOOPRETRY
+					}
 				}
 			}
 		}
-	}
-	spinCancel()
+		return err
+	})
 	if err != nil {
 		messages.ExitErr(fmt.Errorf("unable to delete %s in %s: %w", r, tmout, err))
 	}

@@ -11,10 +11,11 @@ import (
 	"fmt"
 	"os"
 
+	"charm.land/lipgloss/v2"
 	"github.com/outscale/octl/pkg/style"
 	"github.com/samber/lo"
 )
 
 func Println(s ...any) {
-	_, _ = fmt.Fprintln(os.Stderr, style.Faint.Render(lo.Map(s, func(s any, _ int) string { return fmt.Sprintf("%v", s) })...))
+	_, _ = lipgloss.Fprintln(os.Stderr, style.Faint.Render(lo.Map(s, func(s any, _ int) string { return fmt.Sprintf("%v", s) })...))
 }

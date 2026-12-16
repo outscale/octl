@@ -9,8 +9,6 @@ import (
 	"errors"
 	"io"
 	"reflect"
-
-	"github.com/outscale/octl/pkg/messages"
 )
 
 type Single struct {
@@ -20,7 +18,7 @@ type Single struct {
 func (s Single) Format(ctx context.Context, w io.Writer, v any) error {
 	vv := reflect.ValueOf(v)
 	if vv.Kind() == reflect.Slice && vv.Len() == 0 {
-		messages.ExitErr(errors.New("no result found"))
+		return errors.New("no result found")
 	}
 	if vv.Kind() == reflect.Slice && vv.Len() == 1 {
 		return s.ForFormat.Format(ctx, w, vv.Index(0).Interface())

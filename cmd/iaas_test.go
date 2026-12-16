@@ -215,18 +215,16 @@ func TestIAASCRUD(t *testing.T) {
 		defer cancel()
 	LOOPWAIT:
 		for {
-			select {
-			case <-ctx.Done():
+			if ctx.Err() != nil {
 				t.Error("timeout")
 				t.FailNow()
-			default:
-				var resp osc.Volume
-				runJSON(t, []string{"iaas", "vol", "desc", volID, "-o", "json"}, nil, &resp)
-				if resp.Size == 8 {
-					break LOOPWAIT
-				}
-				time.Sleep(wait)
 			}
+			var resp osc.Volume
+			runJSON(t, []string{"iaas", "vol", "desc", volID, "-o", "json"}, nil, &resp)
+			if resp.Size == 8 {
+				break LOOPWAIT
+			}
+			time.Sleep(wait)
 		}
 
 		_ = run(t, []string{"iaas", "vol", "delete", volID, "-y"}, nil)

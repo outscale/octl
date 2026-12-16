@@ -93,7 +93,7 @@ func runFuncWithPrompt(rootPath string, a config.Alias) func(cmd *cobra.Command,
 				promptArgs := userArgs(cmd, a.Prompt.Flags, true)
 				_ = execAlias(rootPath, a.Prompt.DisplayCommand, promptArgs, cmd, args)
 			}
-			if !messages.Prompt(prompts[a.Prompt.Action]) {
+			if !messages.Prompt(cmd.Context(), prompts[a.Prompt.Action]) {
 				return
 			}
 		}

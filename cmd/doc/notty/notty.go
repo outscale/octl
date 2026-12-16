@@ -3,7 +3,8 @@ package notty
 import (
 	"os"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/colorprofile"
 	"github.com/outscale/octl/pkg/messages"
 )
 
@@ -15,6 +16,5 @@ func init() {
 		messages.ExitErr(err)
 	}
 	os.Stdout = fd
-
-	lipgloss.SetDefaultRenderer(lipgloss.NewRenderer(fd))
+	lipgloss.Writer = colorprofile.NewWriter(fd, os.Environ())
 }

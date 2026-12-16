@@ -4,11 +4,11 @@ package prerun
 
 import (
 	"context"
-	"fmt"
 	"os"
 	"sync"
 	"time"
 
+	"charm.land/lipgloss/v2"
 	"github.com/mattn/go-isatty"
 	"github.com/outscale/octl/pkg/debug"
 	"github.com/outscale/octl/pkg/messages"
@@ -36,6 +36,6 @@ func CheckUpdate(cmd *cobra.Command, args []string) {
 		if latest == "" || semver.Compare(version.Version, latest) >= 0 {
 			return
 		}
-		_, _ = fmt.Fprintln(messages.MsgOut, style.Renderf(style.Yellow, "⬆️ New version %s detected - call octl update to update", latest))
+		_, _ = lipgloss.Fprintln(messages.MsgOut, style.Renderf(style.Yellow, "⬆️ New version %s detected - call octl update to update", latest))
 	})
 }

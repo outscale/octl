@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 	"github.com/outscale/octl/cmd/prerun"
 	"github.com/outscale/octl/pkg/markdown"
 	"github.com/outscale/octl/pkg/output"
@@ -36,7 +36,7 @@ var (
 var rootCmd = &cobra.Command{
 	Use:   "octl",
 	Short: "A modern CLI for Outscale services",
-	Long: "```" + a(`
+	Long: lipgloss.Sprint("```" + a(`
                     __     __
   ____     _____   / /_   / /
  / __ \   / ___/  / __/  / /
@@ -46,7 +46,7 @@ var rootCmd = &cobra.Command{
 ` + c(`one CLI to find them,`) + `
 ` + d(`one CLI to bring them all`) + `
 ` + e(`and in the terminal bind them.`) + `
-` + "```",
+` + "```"),
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {
 		prerun.Silence(cmd)
 		prerun.CheckFalse(cmd, args)

@@ -6,11 +6,8 @@ package read
 
 import (
 	"context"
-	"os"
 	"reflect"
-	"time"
 
-	"github.com/mattn/go-isatty"
 	"github.com/outscale/octl/pkg/spinner"
 )
 
@@ -44,8 +41,9 @@ func (f *static) Call(ctx context.Context) []reflect.Value {
 var _ FetchPage = (*static)(nil)
 
 type FetchPageCall struct {
-	Method reflect.Value
-	Args   []reflect.Value
+	Method  reflect.Value
+	Args    []reflect.Value
+	Spinner bool
 }
 
 func (f *FetchPageCall) ArgList() []reflect.Value {
@@ -73,20 +71,15 @@ func (f *FetchPageCall) Clone() FetchPage {
 }
 
 func (f *FetchPageCall) Call(ctx context.Context) []reflect.Value {
-	// display a spinner if API call lasts more than 200ms
-	stopSpinner := func() {}
-	if isatty.IsTerminal(os.Stderr.Fd()) {
-		t := time.AfterFunc(200*time.Millisecond, func() {
-			stopSpinner = spinner.Run(ctx, "Waiting for server...", false)
-		})
-		defer t.Stop()
+	if !f.Spinner {
+		return f.Method.Call(f.Args)
 	}
-	// call api
-	res := f.Method.Call(f.Args)
-	// stop the spinner
-	stopSpinner()
-
-	return res
+	var val []reflect.Value
+	_ = spinner.Run(ctx, "Waiting for server...", func(ctx context.Context) error {
+		val = f.Method.Call(f.Args)
+		return nil
+	})
+	return val
 }
 
 var _ FetchPage = (*FetchPageCall)(nil)

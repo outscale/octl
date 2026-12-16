@@ -32,15 +32,9 @@ func waitfor[Client any, Error error](cmd *cobra.Command, args []string, cl Clie
 	ctx, cancel := context.WithTimeout(cmd.Context(), tmout)
 	defer cancel()
 	interval, _ := cmd.Flags().GetDuration("interval")
-
-	spinCancel := spinner.Run(cmd.Context(), "Waiting for condition to succeed", false)
-	defer spinCancel()
-
 	for {
-		select {
-		case <-ctx.Done():
+		if ctx.Err() != nil {
 			return errors.New("timeout waiting for condition to succeed")
-		default:
 		}
 		buf := &bytes.Buffer{}
 		output.InjectOutput(buf)
@@ -67,10 +61,15 @@ func waitfor[Client any, Error error](cmd *cobra.Command, args []string, cl Clie
 		switch v {
 		case false, "false", 0, "0", "", nil:
 		default:
-			spinCancel()
 			messages.Success("Condition reached successfully")
 			return nil
 		}
-		time.Sleep(interval)
+		err = spinner.Run(ctx, "Waiting for condition to succeed", func(ctx context.Context) error {
+			time.Sleep(interval)
+			return nil
+		})
+		if err != nil {
+			return err
+		}
 	}
 }

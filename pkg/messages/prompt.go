@@ -6,14 +6,15 @@ SPDX-License-Identifier: BSD-3-Clause
 package messages
 
 import (
+	"context"
 	"os"
 
-	"github.com/charmbracelet/huh"
+	"charm.land/huh/v2"
 	"github.com/mattn/go-isatty"
 	"github.com/outscale/octl/pkg/style"
 )
 
-func Prompt(title string) bool {
+func Prompt(ctx context.Context, title string) bool {
 	if !isatty.IsTerminal(os.Stdout.Fd()) {
 		Exit(1, "unable to confirm action, aborting. Add -y to skip confirmation prompt")
 	}
@@ -26,7 +27,7 @@ func Prompt(title string) bool {
 				Negative("❌ No").
 				Value(&yes),
 		),
-	).WithTheme(style.Theme()).Run()
+	).WithTheme(style.Theme{}).RunWithContext(ctx)
 	if err != nil {
 		ExitErr(err)
 	}
