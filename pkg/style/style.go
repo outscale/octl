@@ -5,8 +5,10 @@ SPDX-License-Identifier: BSD-3-Clause
 package style
 
 import (
-	"github.com/charmbracelet/huh"
-	"github.com/charmbracelet/lipgloss"
+	"os"
+
+	"charm.land/huh/v2"
+	"charm.land/lipgloss/v2"
 )
 
 var (
@@ -16,20 +18,30 @@ var (
 
 	Faint = lipgloss.NewStyle().Faint(true)
 	Error = lipgloss.NewStyle().Foreground(lipgloss.Color("202")).Bold(true)
+
+	isDarkMode bool
 )
 
-func Theme() *huh.Theme {
-	t := huh.ThemeBase()
+func init() {
+	// Workaround for https://github.com/charmbracelet/huh/issues/834
+	isDarkMode = lipgloss.HasDarkBackground(os.Stdin, os.Stderr)
+}
+
+type Theme struct{}
+
+func (Theme) Theme(_ bool) *huh.Styles {
+	t := huh.ThemeBase(isDarkMode)
+	lightDark := lipgloss.LightDark(isDarkMode)
 	t.Focused.Title = t.Focused.Title.Foreground(lipgloss.Color("184"))
 	t.Focused.FocusedButton = t.Focused.FocusedButton.
 		Border(lipgloss.NormalBorder()).
-		BorderForeground(lipgloss.AdaptiveColor{Light: "236", Dark: "254"}).
-		Foreground(lipgloss.AdaptiveColor{Light: "0", Dark: "15"}).
+		BorderForeground(lightDark(lipgloss.Color("236"), lipgloss.Color("254"))).
+		Foreground(lightDark(lipgloss.Color("0"), lipgloss.Color("15"))).
 		Background(lipgloss.NoColor{})
 	t.Focused.BlurredButton = t.Focused.BlurredButton.
 		Border(lipgloss.NormalBorder()).
-		BorderForeground(lipgloss.AdaptiveColor{Light: "254", Dark: "236"}).
-		Foreground(lipgloss.AdaptiveColor{Light: "239", Dark: "248"}).
+		BorderForeground(lightDark(lipgloss.Color("254"), lipgloss.Color("236"))).
+		Foreground(lightDark(lipgloss.Color("239"), lipgloss.Color("248"))).
 		Background(lipgloss.NoColor{})
 	t.Focused.TextInput.Prompt = t.Focused.TextInput.Prompt.PaddingRight(1)
 	return t

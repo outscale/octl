@@ -17,10 +17,11 @@ import (
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/output"
 	"github.com/outscale/octl/pkg/output/read"
-	"github.com/outscale/octl/pkg/style"
 	"github.com/outscale/octl/pkg/watch"
 	"github.com/spf13/cobra"
 )
+
+var ErrFromServer = errors.New("the server returned an error")
 
 func Run[Client any, Error error](cmd *cobra.Command, args []string, cl Client, cfg config.Config, hooks ...Hook) error {
 	if cmd.Flags().Lookup("waitfor").Changed {
@@ -104,24 +105,24 @@ func doRun[Client any, Error error](cmd *cobra.Command, args []string, cl Client
 	if doWatch {
 		interval, _ := cmd.Flags().GetDuration("interval")
 		err = watch.Run[Error](cmd.Context(), fmter, func(ctx context.Context) error {
-			return runSingle[Client, Error](ctx, cl, cmd.Name(), callArgs, out)
+			return runSingle[Client, Error](ctx, cl, cmd.Name(), callArgs, out, false)
 		}, interval)
 	} else {
-		err = runSingle[Client, Error](cmd.Context(), cl, cmd.Name(), callArgs, out)
+		err = runSingle[Client, Error](cmd.Context(), cl, cmd.Name(), callArgs, out, true)
 	}
 
 	if appErr, ok := errors.AsType[Error](err); ok {
-		_, _ = fmt.Fprintln(os.Stderr, style.Error.Render("The server returned an error"))
 		_ = out.Error(ctx, appErr)
-		os.Exit(1)
+		return ErrFromServer
 	}
 	return err
 }
 
-func runSingle[Client any, Error error](ctx context.Context, cl Client, callName string, callArgs []reflect.Value, out output.Outputter) error {
+func runSingle[Client any, Error error](ctx context.Context, cl Client, callName string, callArgs []reflect.Value, out output.Outputter, withSpinner bool) error {
 	call := &read.FetchPageCall{
-		Method: reflect.ValueOf(cl).MethodByName(callName),
-		Args:   callArgs,
+		Method:  reflect.ValueOf(cl).MethodByName(callName),
+		Args:    callArgs,
+		Spinner: withSpinner,
 	}
 	return out.Output(ctx, call)
 }

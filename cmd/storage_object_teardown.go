@@ -6,6 +6,7 @@ SPDX-License-Identifier: BSD-3-Clause
 package cmd
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -38,7 +39,7 @@ func teardownObject(cmd *cobra.Command, args []string) {
 		if !displayed {
 			messages.Info("Too many versions to display, skipping tree rendering...")
 		}
-		if !messages.Prompt("Are you sure you want to teardown this object ?") {
+		if !messages.Prompt(cmd.Context(), "Are you sure you want to teardown this object ?") {
 			return
 		}
 	}
@@ -58,59 +59,63 @@ func displayObject(cmd *cobra.Command, args []string) bool {
 		messages.ExitErr(err)
 	}
 
-	paginator := s3.NewListObjectVersionsPaginator(cl, &s3.ListObjectVersionsInput{
-		Prefix: &objKey,
-		Bucket: &bucket,
-	})
-	objects, err := paginator.NextPage(ctx)
-	if err != nil {
-		messages.ExitErr(fmt.Errorf("list bucket object versions: %w", err))
-	}
-
-	versions := lo.Filter(objects.Versions, func(v s3types.ObjectVersion, _ int) bool {
-		return ptr.From(v.Key) == objKey
-	})
-	markers := lo.Filter(objects.DeleteMarkers, func(m s3types.DeleteMarkerEntry, _ int) bool {
-		return ptr.From(m.Key) == objKey
-	})
-	if len(versions) == 0 && len(markers) == 0 {
-		messages.ExitErr(errors.New("object not found"))
-	}
-
-	cancel := spinner.Run(ctx, "Building dependency tree...", false)
-	defer cancel()
-
 	root := &Resource{
 		Type: Object,
 		ID:   objKey,
 	}
-	var prefix string
-	if ptr.From(objects.IsTruncated) {
-		prefix = "at least "
-	}
 
-	nullVersion := len(versions) == 1 && (versions[0].VersionId == nil || *versions[0].VersionId == "null")
-	if !nullVersion {
-		suffix := ""
-		if len(versions) > 1 {
-			suffix = "s"
+	err = spinner.Run(ctx, "Building dependency tree...", func(ctx context.Context) error {
+		paginator := s3.NewListObjectVersionsPaginator(cl, &s3.ListObjectVersionsInput{
+			Prefix: &objKey,
+			Bucket: &bucket,
+		})
+		objects, err := paginator.NextPage(ctx)
+		if err != nil {
+			messages.ExitErr(fmt.Errorf("list bucket object versions: %w", err))
 		}
 
-		root.children = append(root.children, &Resource{
-			Type: Text,
-			ID:   fmt.Sprintf("%s%d object version%s", prefix, len(versions), suffix),
+		versions := lo.Filter(objects.Versions, func(v s3types.ObjectVersion, _ int) bool {
+			return ptr.From(v.Key) == objKey
 		})
-	}
-	if len(markers) > 0 {
-		suffix := ""
-		if len(markers) > 1 {
-			suffix = "s"
+		markers := lo.Filter(objects.DeleteMarkers, func(m s3types.DeleteMarkerEntry, _ int) bool {
+			return ptr.From(m.Key) == objKey
+		})
+		if len(versions) == 0 && len(markers) == 0 {
+			messages.ExitErr(errors.New("object not found"))
 		}
 
-		root.children = append(root.children, &Resource{
-			Type: Text,
-			ID:   fmt.Sprintf("%s%d delete marker%s", prefix, len(markers), suffix),
-		})
+		var prefix string
+		if ptr.From(objects.IsTruncated) {
+			prefix = "at least "
+		}
+
+		nullVersion := len(versions) == 1 && (versions[0].VersionId == nil || *versions[0].VersionId == "null")
+		if !nullVersion {
+			suffix := ""
+			if len(versions) > 1 {
+				suffix = "s"
+			}
+
+			root.children = append(root.children, &Resource{
+				Type: Text,
+				ID:   fmt.Sprintf("%s%d object version%s", prefix, len(versions), suffix),
+			})
+		}
+		if len(markers) > 0 {
+			suffix := ""
+			if len(markers) > 1 {
+				suffix = "s"
+			}
+
+			root.children = append(root.children, &Resource{
+				Type: Text,
+				ID:   fmt.Sprintf("%s%d delete marker%s", prefix, len(markers), suffix),
+			})
+		}
+		return nil
+	})
+	if err != nil {
+		messages.ExitErr(err)
 	}
 
 	err = tree.WriteTo(root, os.Stdout)

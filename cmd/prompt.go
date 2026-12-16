@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"github.com/charmbracelet/huh"
+	"charm.land/huh/v2"
 	"github.com/outscale/octl/pkg/style"
 )
 
@@ -16,7 +16,7 @@ func Prompt(question string, mode ...huh.EchoMode) (string, error) {
 		Prompt(">").
 		EchoMode(echo).
 		Value(&resp).
-		WithTheme(style.Theme()).
+		WithTheme(style.Theme{}).
 		Run()
 	return resp, err
 }

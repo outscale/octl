@@ -66,8 +66,19 @@ const (
 )
 
 func listNetResources(ctx context.Context, cl *osc.Client, netID string) (*Resource, bool, error) {
-	cancel := spinner.Run(ctx, "Building dependency tree...", false)
-	defer cancel()
+	var (
+		res   *Resource
+		hasVM bool
+		err   error
+	)
+	_ = spinner.Run(ctx, "Building dependency tree...", func(ctx context.Context) error {
+		res, hasVM, err = doListNetResources(ctx, cl, netID)
+		return nil
+	})
+	return res, hasVM, err
+}
+
+func doListNetResources(ctx context.Context, cl *osc.Client, netID string) (*Resource, bool, error) {
 	var securityGroups []string
 	nets, err := cl.ReadNets(ctx, osc.ReadNetsRequest{Filters: &osc.FiltersNet{NetIds: &[]string{netID}}})
 	if err != nil {

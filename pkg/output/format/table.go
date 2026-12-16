@@ -9,13 +9,12 @@ import (
 	"context"
 	"encoding/csv"
 	"errors"
-	"fmt"
 	"io"
 	"os"
 	"slices"
 
-	"github.com/charmbracelet/lipgloss"
-	"github.com/charmbracelet/lipgloss/table"
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
 	"github.com/charmbracelet/x/term"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/debug"
@@ -227,7 +226,7 @@ func (f TableFormatter) Format(ctx context.Context, w io.Writer, headers []strin
 	// render !
 	ot.Rows(data...)
 
-	_, err := fmt.Fprintln(w, ot)
+	_, err := lipgloss.Fprintln(w, ot)
 	return err
 }
 

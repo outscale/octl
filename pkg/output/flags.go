@@ -6,10 +6,11 @@ package output
 
 import (
 	"fmt"
+	"os"
 	"slices"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/output/filter"
@@ -53,7 +54,7 @@ func getStyle(style string) string {
 	if _, found := styles[style]; !found {
 		style = DefaultStyle
 	}
-	if lipgloss.HasDarkBackground() {
+	if lipgloss.HasDarkBackground(os.Stdin, os.Stdout) {
 		return styles[style][Dark]
 	}
 	return styles[style][Light]

@@ -6,7 +6,10 @@ SPDX-License-Identifier: BSD-3-Clause
 package messages
 
 import (
+	"errors"
 	"os"
+
+	tea "charm.land/bubbletea/v2"
 )
 
 func Exit(code int, format string, a ...any) {
@@ -15,5 +18,8 @@ func Exit(code int, format string, a ...any) {
 }
 
 func ExitErr(err error) {
-	Exit(1, "an error occurred: %v", err)
+	if errors.Is(err, tea.ErrProgramKilled) {
+		os.Exit(1)
+	}
+	Exit(1, "failure: %v", err)
 }

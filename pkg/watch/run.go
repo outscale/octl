@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"time"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
 	"github.com/outscale/octl/pkg/output/format"
 	"github.com/outscale/octl/pkg/spinner"
 )
@@ -24,51 +24,31 @@ func Run[Error error](ctx context.Context, fmter format.Interface, fn func(ctx c
 	model, tui := fmter.(*Format)
 	var prog *tea.Program
 	if tui {
+		model.SetRefresh(interval, func() error {
+			return fn(ctx)
+		})
 		prog = tea.NewProgram(model)
-		cancel = spinner.Run(ctx, fmt.Sprintf("Refreshing every %s... Press ctrl+c to exit", interval), false)
-		defer cancel()
-	}
-
-	// Start the API calling loop
-	exitErr := make(chan error, 1)
-	go func() {
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			default:
-				err := fn(ctx)
-				if err != nil {
-					exitErr <- err
-					if prog != nil {
-						prog.Quit()
-					}
-					return
-				}
-				if prog != nil {
-					// prog.Send(RefreshMsg{})
-					// The cursor sometimes reappears... This also forces a refresh.
-					prog.Send(tea.HideCursor())
-				}
-				time.Sleep(interval)
-			}
-		}
-	}()
-
-	if tui {
-		// Start Bubbletea
 		if _, err := prog.Run(); err != nil {
 			return fmt.Errorf("watch: %w", err)
 		}
+		// Forward the error from the API loop
+		return model.err
 	} else {
-		_ = spinner.Run(ctx, fmt.Sprintf("Refreshing every %s... Press ctrl+c to exit", interval), true)
-	}
-
-	// Forward the error from the API loop
-	select {
-	case err := <-exitErr:
-		return err
-	default:
-		return nil
+		for {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			err := fn(ctx)
+			if err != nil {
+				return err
+			}
+			err = spinner.Run(ctx, fmt.Sprintf("Refreshing every %s... Press ctrl+c to exit", interval), func(ctx context.Context) error {
+				time.Sleep(interval)
+				return nil
+			})
+			if err != nil {
+				return err
+			}
+		}
 	}
 }

@@ -36,6 +36,6 @@ func CheckUpdate(cmd *cobra.Command, args []string) {
 		if latest == "" || semver.Compare(version.Version, latest) >= 0 {
 			return
 		}
-		_, _ = fmt.Fprintln(messages.MsgOut, style.Renderf(style.Yellow, `⬆️ New version %s detected - call "brew install octl" to update`, latest))
+		_, _ = lipgloss.Fprintln(messages.MsgOut, style.Renderf(style.Yellow, `⬆️ New version %s detected - call "brew install octl" to update`, latest))
 	})
 }

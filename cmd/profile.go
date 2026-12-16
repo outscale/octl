@@ -10,7 +10,7 @@ import (
 	"io/fs"
 	"os"
 
-	"github.com/charmbracelet/huh"
+	"charm.land/huh/v2"
 	"github.com/outscale/goutils/sdk/sanitize"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/messages"

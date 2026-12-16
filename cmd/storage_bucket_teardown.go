@@ -49,7 +49,7 @@ func teardownBucket(cmd *cobra.Command, args []string) {
 		if truncated {
 			messages.Info("Too many objects in the bucket, partial tree displayed...")
 		}
-		if !messages.Prompt("Are you sure you want to teardown this bucket ?") {
+		if !messages.Prompt(cmd.Context(), "Are you sure you want to teardown this bucket ?") {
 			return
 		}
 	}
@@ -155,34 +155,36 @@ func deleteObjects(ctx context.Context, cl *oos.Client, ch <-chan []s3types.Obje
 				continue
 			}
 
-			spinCancel := spinner.Run(ctx, "Deleting batch of "+strconv.Itoa(len(batch))+" objects/versions/markers...", false)
-			output, err := cl.DeleteObjects(ctx, &s3.DeleteObjectsInput{
-				Bucket: &bucket,
-				Delete: &s3types.Delete{
-					Objects: batch,
-				},
-			})
-			spinCancel()
-			if err != nil {
-				return fmt.Errorf("unable to delete bucket objects: %w", err)
-			}
-			if output == nil {
-				return errors.New("unable to delete bucket objects: empty response")
-			}
+			err := spinner.Run(ctx, "Deleting batch of "+strconv.Itoa(len(batch))+" objects/versions/markers...", func(ctx context.Context) error {
+				output, err := cl.DeleteObjects(ctx, &s3.DeleteObjectsInput{
+					Bucket: &bucket,
+					Delete: &s3types.Delete{
+						Objects: batch,
+					},
+				})
+				if err != nil {
+					return fmt.Errorf("unable to delete bucket objects: %w", err)
+				}
+				if output == nil {
+					return errors.New("unable to delete bucket objects: empty response")
+				}
 
-			deleteErrors := lo.Map(output.Errors, func(objectErr s3types.Error, _ int) error {
-				return fmt.Errorf(
-					"unable to delete object %q version %q: %s: %s",
-					ptr.From(objectErr.Key),
-					ptr.From(objectErr.VersionId),
-					ptr.From(objectErr.Code),
-					ptr.From(objectErr.Message),
-				)
-			})
-			err = errors.Join(deleteErrors...)
-			if err != nil {
+				deleteErrors := lo.Map(output.Errors, func(objectErr s3types.Error, _ int) error {
+					return fmt.Errorf(
+						"unable to delete object %q version %q: %s: %s",
+						ptr.From(objectErr.Key),
+						ptr.From(objectErr.VersionId),
+						ptr.From(objectErr.Code),
+						ptr.From(objectErr.Message),
+					)
+				})
+				err = errors.Join(deleteErrors...)
 				return err
+			})
+			if err == nil {
+				messages.Success("%d objects/versions/markers deleted", len(batch))
 			}
+			return err
 		}
 	}
 }
@@ -203,66 +205,69 @@ func displayBucket(cmd *cobra.Command, args []string) bool {
 	// one line for bucket, one for ellipsis, and 2 lines for each object (object + versions)
 	objectLimit := max(10, (displayLimit-2)/2)
 
-	paginator := s3.NewListObjectVersionsPaginator(cl, &s3.ListObjectVersionsInput{
-		Bucket: &bucketName,
-	})
-	objects, err := paginator.NextPage(ctx)
-	if err != nil {
-		messages.ExitErr(fmt.Errorf("list bucket object versions: %w", err))
-	}
-
-	cancel := spinner.Run(ctx, "Building dependency tree...", false)
-	defer cancel()
-
+	var truncated bool
 	root := &Resource{
 		Type: Bucket,
 		ID:   bucketName,
 	}
 
-	groups := lo.PartitionBy(objects.Versions, func(obj s3types.ObjectVersion) string {
-		return ptr.From(obj.Key)
-	})
-	pageTruncated := ptr.From(objects.IsTruncated)
-	truncated := pageTruncated || len(groups) > objectLimit
-
-	for i, versions := range groups[:min(len(groups), objectLimit)] {
-		var prefix, suffix string
-		if pageTruncated && i == len(groups)-1 {
-			prefix = "at least "
-		}
-		if len(versions) > 1 {
-			suffix = "s"
-		}
-
-		obj := &Resource{
-			Type: Object,
-			ID:   ptr.From(versions[0].Key),
-		}
-
-		nullVersion := len(versions) == 1 && (versions[0].VersionId == nil || *versions[0].VersionId == "null")
-		if !nullVersion {
-			obj.children = []*Resource{
-				{
-					Type: Text,
-					ID:   fmt.Sprintf("%s%d object version%s", prefix, len(versions), suffix),
-				},
-			}
-		}
-
-		root.children = append(root.children, obj)
-	}
-
-	if truncated {
-		root.children = append(root.children, &Resource{
-			Type: Text,
-			ID:   "...",
+	err = spinner.Run(ctx, "Building dependency tree...", func(ctx context.Context) error {
+		paginator := s3.NewListObjectVersionsPaginator(cl, &s3.ListObjectVersionsInput{
+			Bucket: &bucketName,
 		})
+		objects, err := paginator.NextPage(ctx)
+		if err != nil {
+			messages.ExitErr(fmt.Errorf("list bucket object versions: %w", err))
+		}
+
+		groups := lo.PartitionBy(objects.Versions, func(obj s3types.ObjectVersion) string {
+			return ptr.From(obj.Key)
+		})
+		pageTruncated := ptr.From(objects.IsTruncated)
+		truncated = pageTruncated || len(groups) > objectLimit
+
+		for i, versions := range groups[:min(len(groups), objectLimit)] {
+			var prefix, suffix string
+			if pageTruncated && i == len(groups)-1 {
+				prefix = "at least "
+			}
+			if len(versions) > 1 {
+				suffix = "s"
+			}
+
+			obj := &Resource{
+				Type: Object,
+				ID:   ptr.From(versions[0].Key),
+			}
+
+			nullVersion := len(versions) == 1 && (versions[0].VersionId == nil || *versions[0].VersionId == "null")
+			if !nullVersion {
+				obj.children = []*Resource{
+					{
+						Type: Text,
+						ID:   fmt.Sprintf("%s%d object version%s", prefix, len(versions), suffix),
+					},
+				}
+			}
+
+			root.children = append(root.children, obj)
+		}
+
+		if truncated {
+			root.children = append(root.children, &Resource{
+				Type: Text,
+				ID:   "...",
+			})
+		}
+		return nil
+	})
+	if err != nil {
+		messages.ExitErr(err)
 	}
 
 	err = tree.WriteTo(root, os.Stdout)
 	if err != nil {
 		messages.ExitErr(err)
 	}
-
 	return truncated
 }
