@@ -64,6 +64,12 @@ func init() {
 	_ = objectTeardownCmd.MarkFlagRequired("bucket")
 	objectCmd.AddCommand(objectTeardownCmd)
 
+	syncCmd.Flags().Bool("size-only", false, "Makes the size of each key the only criteria used to decide whether to sync from source to destination.")
+	syncCmd.Flags().Bool("delete", false, "Removes files from the destination bucket that do not have counterparts in the source directory, ensuring that the destination exactly mirrors the source.")
+	syncCmd.Flags().Bool("follow-symlinks", true, "Follows symbolic links in the source directory, uploading the target content to the bucket under the symlink’s name, as S3 does not support symlinks.")
+	syncCmd.Flags().Int32("page-size", 1000, "Number of requests made in a call to retrieve all objects")
+	storageCmd.AddCommand(syncCmd)
+
 	storageCmd.PersistentFlags().Bool("no-auto-content-type", false, "Disable automatic content-type detection")
 }
 
