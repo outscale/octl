@@ -1,5 +1,19 @@
 # 📜 Changelog
 
+## [v0.0.38](https://github.com/outscale/octl/releases/tag/v0.0.38) - 2026-12-16
+
+### ✨ Added
+* 🚸 ux(iaas): sort access keys by state and expiration date by @jfbus in https://github.com/outscale/octl/pull/426
+### 🛠️ Changed / Refactoring
+* 🚸 ux(iaas): show expired state for unusable ak in table output by @ryohkhn in https://github.com/outscale/octl/pull/424
+* 🔇 logs: only display 'Credentials from' once by @jfbus in https://github.com/outscale/octl/pull/430
+### 📦 Dependency updates
+* ⬆️ deps: SDK v3.0.0-rc.8 by @jfbus in https://github.com/outscale/octl/pull/421
+* ⬆️ deps(gomod): update go toolchain directive to v1.27.5 by @Open-Source-Bot in https://github.com/outscale/octl/pull/429
+* ⬆️ SDK v3.0.0 by @jfbus in https://github.com/outscale/octl/pull/427
+* ⬆️ deps(gomod): update module github.com/gabriel-vasile/mimetype to v1.4.16 by @Open-Source-Bot in https://github.com/outscale/octl/pull/389
+
+
 ## [v0.0.37](https://github.com/outscale/octl/releases/tag/v0.0.37) - 2026-12-01
 
 ### ✨ Added
