@@ -158,30 +158,7 @@ func deleteObjects(ctx context.Context, cl *oos.Client, ch <-chan []s3types.Obje
 			}
 
 			err := spinner.Run(ctx, "Deleting batch of "+strconv.Itoa(len(batch))+" objects/versions/markers...", func(ctx context.Context) error {
-				output, err := cl.DeleteObjects(ctx, &s3.DeleteObjectsInput{
-					Bucket: &bucket,
-					Delete: &s3types.Delete{
-						Objects: batch,
-					},
-				})
-				if err != nil {
-					return fmt.Errorf("unable to delete bucket objects: %w", err)
-				}
-				if output == nil {
-					return errors.New("unable to delete bucket objects: empty response")
-				}
-
-				deleteErrors := lo.Map(output.Errors, func(objectErr s3types.Error, _ int) error {
-					return fmt.Errorf(
-						"unable to delete object %q version %q: %s: %s",
-						ptr.From(objectErr.Key),
-						ptr.From(objectErr.VersionId),
-						ptr.From(objectErr.Code),
-						ptr.From(objectErr.Message),
-					)
-				})
-				err = errors.Join(deleteErrors...)
-				return err
+				return deleteObjectsBatch(ctx, cl, bucket, batch)
 			})
 			if err == nil {
 				messages.Success("%d objects/versions/markers deleted", len(batch))
@@ -189,6 +166,34 @@ func deleteObjects(ctx context.Context, cl *oos.Client, ch <-chan []s3types.Obje
 			return err
 		}
 	}
+}
+
+func deleteObjectsBatch(ctx context.Context, cl *oos.Client, bucket string, batch []s3types.ObjectIdentifier) error {
+	output, err := cl.DeleteObjects(ctx, &s3.DeleteObjectsInput{
+		Bucket: &bucket,
+		Delete: &s3types.Delete{
+			Objects: batch,
+		},
+	})
+	if err != nil {
+		return fmt.Errorf("unable to delete bucket objects: %w", err)
+	}
+	if output == nil {
+		return errors.New("unable to delete bucket objects: empty response")
+	}
+
+	deleteErrors := lo.Map(output.Errors, func(objectErr s3types.Error, _ int) error {
+		return fmt.Errorf(
+			"unable to delete object %q version %q: %s: %s",
+			ptr.From(objectErr.Key),
+			ptr.From(objectErr.VersionId),
+			ptr.From(objectErr.Code),
+			ptr.From(objectErr.Message),
+		)
+	})
+	err = errors.Join(deleteErrors...)
+
+	return err
 }
 
 func displayBucket(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) bool {
