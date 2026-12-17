@@ -21,9 +21,12 @@ import (
 	"github.com/outscale/goutils/sdk/ptr"
 	"github.com/outscale/octl/pkg/debug"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/octl/pkg/spinner"
 	"github.com/outscale/octl/pkg/tree"
 	"github.com/outscale/osc-sdk-go/services/oos/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/spf13/cobra"
 )
 
@@ -31,7 +34,7 @@ var bucketTeardownCmd = &cobra.Command{
 	Use:   "teardown bucket_name",
 	Short: "Tears down a bucket and its objects",
 	Args:  cobra.ExactArgs(1),
-	Run:   teardownBucket,
+	Run:   runner.WithSingleProfile(teardownBucket),
 }
 
 const (
@@ -41,30 +44,28 @@ const (
 	objectDeleteBatchSize int32 = 1000
 )
 
-func teardownBucket(cmd *cobra.Command, args []string) {
+func teardownBucket(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	debug.Println(cmd.Name() + " called")
 
 	if yes, _ := cmd.Flags().GetBool("yes"); !yes {
-		truncated := displayBucket(cmd, args)
+		truncated := displayBucket(ctx, cmd, args, p)
 		if truncated {
 			messages.Info("Too many objects in the bucket, partial tree displayed...")
 		}
-		if !messages.Prompt(cmd.Context(), "Are you sure you want to teardown this bucket ?") {
-			return
+		if !messages.Prompt(ctx, "Are you sure you want to teardown this bucket ?") {
+			return nil
 		}
 	}
 
-	doBucketTeardown(cmd, args)
+	return doBucketTeardown(ctx, cmd, args, p)
 }
 
-func doBucketTeardown(cmd *cobra.Command, args []string) {
+func doBucketTeardown(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	bucket := args[0]
-	ctx := cmd.Context()
 
-	p := loadProfile(cmd, false)
-	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
+	cl, err := oos.NewClient(ctx, p, sdk.AWSOptions(cmd)...)
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 
 	ch := make(chan []s3types.ObjectIdentifier)
@@ -77,15 +78,16 @@ func doBucketTeardown(cmd *cobra.Command, args []string) {
 	})
 	err = group.Wait()
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 
 	_, err = cl.DeleteBucket(ctx, &s3.DeleteBucketInput{Bucket: &bucket})
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 
 	messages.Success("Bucket teardown complete")
+	return nil
 }
 
 func getObjects(ctx context.Context, cl *oos.Client, batches chan<- []s3types.ObjectIdentifier, bucket string, key ...string) error {
@@ -189,13 +191,10 @@ func deleteObjects(ctx context.Context, cl *oos.Client, ch <-chan []s3types.Obje
 	}
 }
 
-func displayBucket(cmd *cobra.Command, args []string) bool {
+func displayBucket(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) bool {
 	bucketName := args[0]
 
-	ctx := cmd.Context()
-
-	p := loadProfile(cmd, false)
-	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
+	cl, err := oos.NewClient(ctx, p, sdk.AWSOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
 	}

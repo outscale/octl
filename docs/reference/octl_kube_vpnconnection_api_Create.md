@@ -40,6 +40,7 @@ octl kube vpnconnection api Create [flags]
 ### Options inherited from parent commands
 
 ```
+  -A, --all-profiles               Run command on all profiles
       --cluster string             [REQUIRED] ID of cluster
   -c, --columns string             columns to display - [+]<title>:<jq query for content>||<title>:<jq query for content>
       --config string              Path of profile file (by default, ~/.osc/config.json)
@@ -53,7 +54,7 @@ octl kube vpnconnection api Create [flags]
   -O, --out-file string            redirect output to file
   -o, --output string              output format (json, yaml, table, csv, text, none)
       --payload string             JSON content for query body
-      --profile string             Profile to use in profile file (by default, "default")
+      --profile strings            Profile(s) to use in profile file (by default, "default")
       --raw                        raw output (disables max-pages), default for api commands
   -s, --silent                     Hides all information messages
       --single                     convert single entry lists to a single object

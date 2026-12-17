@@ -14,7 +14,10 @@ import (
 	"github.com/outscale/octl/pkg/debug"
 	"github.com/outscale/octl/pkg/flags"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/osc-sdk-go/services/oks/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/spf13/cobra"
 	"k8s.io/client-go/tools/clientcmd"
 	kubecmd "k8s.io/kubectl/pkg/cmd"
@@ -25,19 +28,18 @@ var kubectlCmd = &cobra.Command{
 	Short: "Launch kubectl commands on a cluster",
 	Long: `Launch kubectl commands on a cluster.
 Example: octl kube kubectl --cluster cluster_name -- get pods -o wide`,
-	Run: kubectl,
+	Run: runner.WithMultipleProfiles(kubectl),
 }
 
-func kubectl(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd, false)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+func kubectl(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 	cluster, _ := cmd.Flags().GetString("cluster")
-	kubeconfig, err := getKubeconfig(cmd.Context(), cluster, cl)
+	kubeconfig, err := getKubeconfig(ctx, cluster, cl)
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 	newArgs := make([]string, 1, len(args)+3)
 	newArgs[0] = "kubectl"
@@ -46,10 +48,7 @@ func kubectl(cmd *cobra.Command, args []string) {
 	os.Args = newArgs
 	debug.Println("new args", newArgs)
 	kubectlCmd := kubecmd.NewDefaultKubectlCommand()
-	err = kubectlCmd.ExecuteContext(cmd.Context())
-	if err != nil {
-		messages.ExitErr(err)
-	}
+	return kubectlCmd.ExecuteContext(ctx)
 }
 
 func getKubeconfig(ctx context.Context, cluster string, cl *oks.Client) (string, error) {

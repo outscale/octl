@@ -6,6 +6,7 @@ SPDX-License-Identifier: BSD-3-Clause
 package cmd
 
 import (
+	"context"
 	"errors"
 	"io/fs"
 	"os"
@@ -16,6 +17,7 @@ import (
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/output"
 	"github.com/outscale/octl/pkg/output/read"
+	"github.com/outscale/octl/pkg/runner"
 	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
@@ -41,7 +43,7 @@ var profileListCmd = &cobra.Command{
 var profileCurrentCmd = &cobra.Command{
 	Use:   "current",
 	Short: "Display the profile used based on flags/env",
-	Run:   currentProfile,
+	Run:   runner.WithMultipleProfiles(currentProfile),
 }
 
 var profileAddCmd = &cobra.Command{
@@ -128,16 +130,12 @@ func listProfiles(cmd *cobra.Command, _ []string) {
 	}
 }
 
-func currentProfile(cmd *cobra.Command, _ []string) {
-	p := loadProfile(cmd, false)
+func currentProfile(ctx context.Context, cmd *cobra.Command, _ []string, p *profile.Profile) error {
 	_, out, err := output.NewFromFlags(cmd.Flags(), "yaml", "", profileColumns, false, nil)
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
-	err = out.Output(cmd.Context(), read.Static(sanitizer.Sanitize(profileEntry(*p))))
-	if err != nil {
-		messages.ExitErr(err)
-	}
+	return out.Output(ctx, read.Static(sanitizer.Sanitize(profileEntry(*p))))
 }
 
 func addProfile(cmd *cobra.Command, args []string) {

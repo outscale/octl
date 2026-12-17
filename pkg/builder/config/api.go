@@ -71,6 +71,7 @@ func (b *APIBuilder) buildBase(spec Spec) error {
 	if b.call.Group == "" {
 		b.call.Group = spec.ForCall(b.m.Name).Group
 	}
+	b.call.AllowMultipleProfiles = isReadMethod(b.m.Name)
 	return nil
 }
 

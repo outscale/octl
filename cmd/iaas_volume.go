@@ -6,6 +6,7 @@ import (
 
 	"github.com/outscale/goutils/sdk/ptr"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/osc-sdk-go/services/metadata/v3"
 	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/samber/lo"
@@ -13,14 +14,14 @@ import (
 	"github.com/spf13/pflag"
 )
 
-func deviceToVolumeID(cmd *cobra.Command, cl *osc.Client) error {
-	if err := doDeviceToVolumeID(cmd, cl); err != nil {
+func deviceToVolumeID(ctx context.Context, cmd *cobra.Command, cl *osc.Client) error {
+	if err := doDeviceToVolumeID(ctx, cmd, cl); err != nil {
 		return err
 	}
-	return doDevicesToVolumeIDs(cmd, cl)
+	return doDevicesToVolumeIDs(ctx, cmd, cl)
 }
 
-func doDeviceToVolumeID(cmd *cobra.Command, cl *osc.Client) error {
+func doDeviceToVolumeID(ctx context.Context, cmd *cobra.Command, cl *osc.Client) error {
 	f := cmd.Flag("VolumeId")
 	if f == nil {
 		return nil
@@ -29,11 +30,11 @@ func doDeviceToVolumeID(cmd *cobra.Command, cl *osc.Client) error {
 	if !strings.HasPrefix(dev, "/dev/") {
 		return nil
 	}
-	cm, err := metadata.NewClient(sdkOptions(cmd)...)
+	cm, err := metadata.NewClient(sdk.SDKOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	vols, err := fetchVolumeIDs(cmd.Context(), cm, cl, dev)
+	vols, err := fetchVolumeIDs(ctx, cm, cl, dev)
 	switch {
 	case err != nil:
 		return err
@@ -43,7 +44,7 @@ func doDeviceToVolumeID(cmd *cobra.Command, cl *osc.Client) error {
 	return nil
 }
 
-func doDevicesToVolumeIDs(cmd *cobra.Command, cl *osc.Client) error {
+func doDevicesToVolumeIDs(ctx context.Context, cmd *cobra.Command, cl *osc.Client) error {
 	f := cmd.Flag("Filters.VolumeIds")
 	if f == nil {
 		return nil
@@ -58,11 +59,11 @@ func doDevicesToVolumeIDs(cmd *cobra.Command, cl *osc.Client) error {
 	if len(devs) == 0 {
 		return nil
 	}
-	cm, err := metadata.NewClient(sdkOptions(cmd)...)
+	cm, err := metadata.NewClient(sdk.SDKOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	vols, err := fetchVolumeIDs(cmd.Context(), cm, cl, devs...)
+	vols, err := fetchVolumeIDs(ctx, cm, cl, devs...)
 	switch {
 	case err != nil:
 		return err

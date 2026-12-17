@@ -6,6 +6,7 @@ SPDX-License-Identifier: BSD-3-Clause
 package cmd
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"net/http"
@@ -17,10 +18,11 @@ import (
 	"github.com/gabriel-vasile/mimetype"
 	commandbuilder "github.com/outscale/octl/pkg/builder/command"
 	"github.com/outscale/octl/pkg/config"
-	"github.com/outscale/octl/pkg/flags"
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/osc-sdk-go/services/oos/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 )
@@ -38,7 +40,7 @@ var presignCmd = &cobra.Command{
 	Use:   "presign key",
 	Short: "Create a pre-signed URL",
 	Args:  cobra.ExactArgs(1),
-	Run:   presign,
+	Run:   runner.WithMultipleProfiles(presign),
 }
 
 func init() {
@@ -67,29 +69,20 @@ func init() {
 	storageCmd.PersistentFlags().Bool("no-auto-content-type", false, "Disable automatic content-type detection")
 }
 
-func callOOS(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd, false)
-	cl, err := oos.NewClient(cmd.Context(), p, awsOptions(cmd)...)
-	if err == nil {
-		var hooks []runner.Hook
-		if noAuto, _ := cmd.Flags().GetBool("no-auto-content-type"); !noAuto {
-			hooks = []runner.Hook{guessContentType}
-		}
-		err = runner.Run[*oos.Client, oos.Error](cmd, args, cl, config.For("storage"), hooks...)
-	}
+func callOOS(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+	cl, err := oos.NewClient(ctx, p, sdk.AWSOptions(cmd)...)
 	if err != nil {
-		_ = flags.CloseAll(cmd.Flags())
-		messages.ExitErr(err)
+		return err
 	}
-	err = flags.CloseAll(cmd.Flags())
-	if err != nil {
-		messages.ExitErr(err)
+	var hooks []runner.Hook
+	if noAuto, _ := cmd.Flags().GetBool("no-auto-content-type"); !noAuto {
+		hooks = []runner.Hook{guessContentType}
 	}
+	return runner.Run[*oos.Client, oos.Error](ctx, cmd, args, cl, config.For("storage"), hooks...)
 }
 
-func presign(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd, false)
-	s3cl, err := oos.NewClient(cmd.Context(), p, awsOptions(cmd)...)
+func presign(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+	s3cl, err := oos.NewClient(ctx, p, sdk.AWSOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
 	}
@@ -108,25 +101,26 @@ func presign(cmd *cobra.Command, args []string) {
 	var req *v4.PresignedHTTPRequest
 	switch method {
 	case http.MethodGet:
-		req, err = cl.PresignGetObject(cmd.Context(), &s3.GetObjectInput{
+		req, err = cl.PresignGetObject(ctx, &s3.GetObjectInput{
 			Key:    new(key),
 			Bucket: new(bucket),
 		}, opts...)
 	case http.MethodPut:
-		req, err = cl.PresignPutObject(cmd.Context(), &s3.PutObjectInput{
+		req, err = cl.PresignPutObject(ctx, &s3.PutObjectInput{
 			Key:    new(key),
 			Bucket: new(bucket),
 		}, opts...)
 	case http.MethodDelete:
-		req, err = cl.PresignDeleteObject(cmd.Context(), &s3.DeleteObjectInput{
+		req, err = cl.PresignDeleteObject(ctx, &s3.DeleteObjectInput{
 			Key:    new(key),
 			Bucket: new(bucket),
 		}, opts...)
 	}
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
-	_, _ = fmt.Fprint(os.Stdout, req.URL)
+	_, err = fmt.Fprint(os.Stdout, req.URL)
+	return err
 }
 
 const detectionBufferSize = 32 * 1024

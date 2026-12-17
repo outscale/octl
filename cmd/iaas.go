@@ -6,6 +6,7 @@ SPDX-License-Identifier: BSD-3-Clause
 package cmd
 
 import (
+	"context"
 	"fmt"
 	"regexp"
 	"strings"
@@ -14,9 +15,10 @@ import (
 	commandbuilder "github.com/outscale/octl/pkg/builder/command"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/debug"
-	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/osc-sdk-go/services/osc/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/spf13/cobra"
 )
 
@@ -43,18 +45,15 @@ func init() {
 	cmd.AddCommand(depsCmd)
 }
 
-func oapi(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd, false)
-	cl, err := osc.NewClient(p, sdkOptions(cmd)...)
+func oapi(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+	cl, err := osc.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err == nil {
-		err = deviceToVolumeID(cmd, cl)
+		err = deviceToVolumeID(ctx, cmd, cl)
 	}
 	if err == nil {
-		err = runner.Run[*osc.Client, *osc.ErrorResponse](cmd, args, cl, config.For("iaas"))
+		err = runner.Run[*osc.Client, *osc.ErrorResponse](ctx, cmd, args, cl, config.For("iaas"))
 	}
-	if err != nil {
-		messages.ExitErr(err)
-	}
+	return err
 }
 
 var rePorts = regexp.MustCompile("([a-z0-9-]+)(/(-?[0-9]+)(-([0-9]+))?)?")

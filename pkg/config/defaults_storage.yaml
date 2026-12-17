@@ -468,6 +468,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetBucketCors:
     use: GetBucketCors
     content: CORSRules
@@ -481,6 +482,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetBucketEncryption:
     use: GetBucketEncryption
     content: ServerSideEncryptionConfiguration
@@ -494,6 +496,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetBucketLifecycleConfiguration:
     use: GetBucketLifecycleConfiguration
     content: .
@@ -507,6 +510,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetBucketLocation:
     use: GetBucketLocation
     content: .
@@ -520,6 +524,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetBucketPolicy:
     use: GetBucketPolicy
     content: Policy
@@ -533,6 +538,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetBucketVersioning:
     use: GetBucketVersioning
     entity: versioning
@@ -545,6 +551,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetBucketWebsite:
     use: GetBucketWebsite
     content: .
@@ -558,6 +565,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetObject:
     use: GetObject
     content: .
@@ -617,6 +625,7 @@ api:
     - name: VersionId
       kind: 24
       help: Version ID used to reference a specific version of the object.
+    allow_profiles: true
   GetObjectAcl:
     use: GetObjectAcl
     content: .
@@ -637,6 +646,7 @@ api:
     - name: VersionId
       kind: 24
       help: Version ID used to reference a specific version of the object.
+    allow_profiles: true
   GetObjectLockConfiguration:
     use: GetObjectLockConfiguration
     content: ObjectLockConfiguration
@@ -650,6 +660,7 @@ api:
     - name: ExpectedBucketOwner
       kind: 24
       help: The account ID of the expected bucket owner.
+    allow_profiles: true
   GetObjectRetention:
     use: GetObjectRetention
     content: Retention
@@ -670,6 +681,7 @@ api:
     - name: VersionId
       kind: 24
       help: The version ID for the object whose retention settings you want to retrieve.
+    allow_profiles: true
   GetObjectTagging:
     use: GetObjectTagging
     content: .
@@ -690,6 +702,7 @@ api:
     - name: VersionId
       kind: 24
       help: The versionId of the object for which to get the tagging information.
+    allow_profiles: true
   HeadBucket:
     use: HeadBucket
     content: .
@@ -774,6 +787,7 @@ api:
     - name: Prefix
       kind: 24
       help: Limits the response to bucket names that begin with the specified bucket name prefix.
+    allow_profiles: true
   ListMultipartUploads:
     use: ListMultipartUploads
     content: CommonPrefixes
@@ -805,6 +819,7 @@ api:
     - name: UploadIdMarker
       kind: 24
       help: Together with key-marker, specifies the multipart upload after which listing should begin.
+    allow_profiles: true
   ListObjectVersions:
     use: ListObjectVersions
     content: Versions
@@ -837,6 +852,7 @@ api:
     - name: VersionIdMarker
       kind: 24
       help: Specifies the object version you want to start listing from.
+    allow_profiles: true
   ListObjectsV2:
     use: ListObjectsV2
     content: Contents
@@ -869,6 +885,7 @@ api:
     - name: StartAfter
       kind: 24
       help: is where you want Amazon S3 to start listing from.
+    allow_profiles: true
   ListParts:
     use: ListParts
     content: AbortDate
@@ -896,6 +913,7 @@ api:
     - name: PartNumberMarker
       kind: 24
       help: Specifies the part after which listing should begin.
+    allow_profiles: true
   PutBucketAcl:
     use: PutBucketAcl
     entity: bucketacl

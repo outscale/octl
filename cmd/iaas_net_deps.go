@@ -9,9 +9,12 @@ import (
 
 	"github.com/outscale/goutils/sdk/tags"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/octl/pkg/spinner"
 	"github.com/outscale/octl/pkg/tree"
 	"github.com/outscale/osc-sdk-go/services/osc/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 )
@@ -21,30 +24,26 @@ var depsCmd = &cobra.Command{
 	Aliases: []string{"deps"},
 	Short:   "Shows all dependencies of a net",
 	Args:    cobra.ExactArgs(1),
-	Run: func(cmd *cobra.Command, args []string) {
-		displayNet(cmd, args, false)
-	},
+	Run:     runner.WithSingleProfile(displayNet(false)),
 }
 
-func displayNet(cmd *cobra.Command, args []string, failOnVms bool) {
-	netID := args[0]
+func displayNet(failOnVms bool) runner.CobraRunFunc {
+	return func(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+		netID := args[0]
 
-	p := loadProfile(cmd, false)
-	cl, err := osc.NewClient(p, sdkOptions(cmd)...)
-	if err != nil {
-		messages.ExitErr(err)
-	}
-	r, hasVM, err := listNetResources(cmd.Context(), cl, netID)
-	if err == nil {
-		err = tree.WriteTo(r, os.Stdout)
-	}
-	if err != nil {
-		messages.ExitErr(err)
-	}
-
-	teardownVMs, _ := cmd.Flags().GetBool("teardown-vms")
-	if failOnVms && hasVM && !teardownVMs {
-		messages.ExitErr(errors.New("cannot teardown a net having VMs unless --teardown-vms is set"))
+		cl, err := osc.NewClient(p, sdk.SDKOptions(cmd)...)
+		if err != nil {
+			messages.ExitErr(err)
+		}
+		r, hasVM, err := listNetResources(ctx, cl, netID)
+		if err == nil {
+			err = tree.WriteTo(r, os.Stdout)
+			teardownVMs, _ := cmd.Flags().GetBool("teardown-vms")
+			if failOnVms && hasVM && !teardownVMs {
+				messages.ExitErr(errors.New("cannot teardown a net having VMs unless --teardown-vms is set"))
+			}
+		}
+		return err
 	}
 }
 
@@ -71,9 +70,9 @@ func listNetResources(ctx context.Context, cl *osc.Client, netID string) (*Resou
 		hasVM bool
 		err   error
 	)
-	_ = spinner.Run(ctx, "Building dependency tree...", func(ctx context.Context) error {
+	err = spinner.Run(ctx, "Building dependency tree...", func(ctx context.Context) error {
 		res, hasVM, err = doListNetResources(ctx, cl, netID)
-		return nil
+		return err
 	})
 	return res, hasVM, err
 }

@@ -51,7 +51,9 @@ var rootCmd = &cobra.Command{
 		prerun.Silence(cmd)
 		prerun.CheckFalse(cmd, args)
 		prerun.CheckUpdate(cmd, args)
-		prerun.LoadPreferences(cmd)
+	},
+	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
+		return prerun.NoWatchMultiprofile(cmd)
 	},
 	Run:               root,
 	SilenceErrors:     true, // do not display errors when an error occurred, we do it
@@ -78,7 +80,8 @@ func init() {
 	rootCmd.PersistentFlags().BoolP("silent", "s", false, "Hides all information messages")
 
 	rootCmd.PersistentFlags().String("config", "", "Path of profile file (by default, ~/.osc/config.json)")
-	rootCmd.PersistentFlags().String("profile", "", fmt.Sprintf("Profile to use in profile file (by default, %q)", profile.DefaultProfile))
+	rootCmd.PersistentFlags().StringSlice("profile", nil, fmt.Sprintf("Profile(s) to use in profile file (by default, %q)", profile.DefaultProfile))
+	rootCmd.PersistentFlags().BoolP("all-profiles", "A", false, "Run command on all profiles")
 
 	rootCmd.PersistentFlags().String("template", "", "JSON template file for query body")
 	rootCmd.PersistentFlags().String("payload", "", "JSON content for query body")

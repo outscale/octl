@@ -178,14 +178,15 @@ func (a *Alias) HasRequiredFlag() bool {
 }
 
 type APICall struct {
-	Use     string  `yaml:"use,omitempty"`
-	Content string  `yaml:"content,omitempty"`
-	Entity  string  `yaml:"entity,omitempty"`
-	Group   string  `yaml:"group,omitempty"`
-	AliasTo string  `yaml:"alias_to,omitempty"`
-	Flags   FlagSet `yaml:"flags,omitempty"`
-	Help    string  `yaml:"help,omitempty"`
-	Short   string  `yaml:"short,omitempty"`
+	Use                   string  `yaml:"use,omitempty"`
+	Content               string  `yaml:"content,omitempty"`
+	Entity                string  `yaml:"entity,omitempty"`
+	Group                 string  `yaml:"group,omitempty"`
+	AliasTo               string  `yaml:"alias_to,omitempty"`
+	Flags                 FlagSet `yaml:"flags,omitempty"`
+	Help                  string  `yaml:"help,omitempty"`
+	Short                 string  `yaml:"short,omitempty"`
+	AllowMultipleProfiles bool    `yaml:"allow_profiles,omitempty"`
 }
 
 type Config struct {

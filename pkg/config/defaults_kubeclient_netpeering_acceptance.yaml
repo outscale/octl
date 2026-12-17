@@ -62,6 +62,7 @@ api:
     flags:
     - name: ResourceVersion
       kind: 24
+    allow_profiles: true
   List:
     use: List
     content: Items
@@ -81,6 +82,7 @@ api:
       kind: 6
     - name: ShardSelector
       kind: 24
+    allow_profiles: true
   Update:
     use: Update
     content: Spec
