@@ -8,7 +8,7 @@ package filter
 import (
 	"context"
 	"crypto/sha1" //nolint: gosec
-	"encoding/json"
+	"encoding/json/v2"
 	"iter"
 	"slices"
 
@@ -42,7 +42,7 @@ func (j *Dedup) Filter(ctx context.Context, seq iter.Seq[result.Result]) iter.Se
 				j.current, j.last = j.last, j.current
 				j.current = j.current[:0]
 			}
-			js, err := json.Marshal(v.Ok)
+			js, err := json.Marshal(v.Ok, json.Deterministic(true))
 			if err == nil {
 				hash := sha1.Sum(js) //nolint: gosec
 				j.current = append(j.current, hash)

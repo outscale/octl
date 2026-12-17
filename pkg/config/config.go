@@ -14,7 +14,6 @@ import (
 
 	"github.com/itchyny/gojq"
 	"github.com/outscale/goutils/sdk/ptr"
-	"github.com/outscale/octl/pkg/debug"
 	"github.com/samber/lo"
 )
 
@@ -57,7 +56,6 @@ func (c *Column) Get(v any, isJSON bool) (any, error) {
 		}
 		v = vv
 	}
-	debug.Println(fmt.Sprintf("%+v", v))
 	iter := c.query.Run(v)
 	var vv []any
 	for {

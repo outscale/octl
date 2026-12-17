@@ -17,5 +17,5 @@ import (
 )
 
 func Println(s ...any) {
-	_, _ = lipgloss.Fprintln(os.Stderr, style.Faint.Render(lo.Map(s, func(s any, _ int) string { return fmt.Sprintf("%v", s) })...))
+	_, _ = lipgloss.Fprintln(os.Stderr, style.Faint.Render(lo.Map(s, func(s any, _ int) string { return fmt.Sprintf("\r%v", s) })...))
 }

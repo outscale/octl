@@ -184,15 +184,24 @@ func NewFromFlags(fs *pflag.FlagSet, out, contentField string, cols config.Colum
 		return nil, nil, fmt.Errorf("unknown format %q", out)
 	}
 
+	byTime, _ := fs.GetBool("dedup-by-time")
 	switch {
 	case doWatch && out == "table":
-		filters = append(filters, filter.NewDedup(false))
+		if byTime {
+			filters = append(filters, filter.NewDedupByTime())
+		} else {
+			filters = append(filters, filter.NewDedup(false))
+		}
 		if elapsed {
 			filters = append(filters, filter.NewElapsed())
 		}
 		fmter = watch.NewFormat(fmter)
 	case doWatch:
-		filters = append(filters, filter.NewDedup(true))
+		if byTime {
+			filters = append(filters, filter.NewDedupByTime())
+		} else {
+			filters = append(filters, filter.NewDedup(true))
+		}
 		if elapsed {
 			filters = append(filters, filter.NewElapsed())
 		}
