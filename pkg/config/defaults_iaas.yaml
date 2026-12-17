@@ -3458,6 +3458,7 @@ api:
       help: The name of the EIM user.
     help: Lists the access key IDs of either your root user or an EIM user.
     short: Lists the access key IDs of either your root user or an EIM user.
+    allow_profiles: true
   ReadAccounts:
     use: ReadAccounts
     content: Accounts
@@ -3469,6 +3470,7 @@ api:
       help: If true, checks whether you have the required permissions to perform the action.
     help: Gets information about the account that sent the request.
     short: Gets information about the account that sent the request.
+    allow_profiles: true
   ReadAdminPassword:
     use: ReadAdminPassword
     entity: adminpassword
@@ -3494,6 +3496,7 @@ api:
       
       * The administrator password is generated only on the first boot of the Windows VM. It is not returned after the first boot.
     short: Gets the administrator password for a Windows running virtual machine (VM).
+    allow_profiles: true
   ReadApiAccessPolicy:
     use: ReadApiAccessPolicy
     content: ApiAccessPolicy
@@ -3509,6 +3512,7 @@ api:
       
       For more information, see [About Your API Access Policy](https://docs.outscale.com/en/userguide/About-Your-API-Access-Policy.html).
     short: Gets information about the API access policy of your OUTSCALE account.
+    allow_profiles: true
   ReadApiAccessRules:
     use: ReadApiAccessRules
     content: ApiAccessRules
@@ -3540,6 +3544,7 @@ api:
       help: One or more IPs or CIDR blocks (for example, 192.0.2.0/16).
     help: Lists one or more API access rules.
     short: Lists one or more API access rules.
+    allow_profiles: true
   ReadApiLogs:
     use: ReadApiLogs
     content: Logs
@@ -3645,6 +3650,7 @@ api:
       
       For more information, see [About OMS](https://docs.outscale.com/en/userguide/About-OMS.html).
     short: Lists the logs of the API calls you have performed with this OUTSCALE account.
+    allow_profiles: true
   ReadCO2EmissionAccount:
     use: ReadCO2EmissionAccount
     content: CO2EmissionEntries
@@ -3666,6 +3672,7 @@ api:
       help: '[REQUIRED] The end of the time period, in ISO 8601 date format (for example, 2020-06-14).'
     help: Gets information about the estimated carbon footprint of your account for the current Region within the specified time period.
     short: Gets information about the estimated carbon footprint of your account for the current Region within the specified time period.
+    allow_profiles: true
   ReadCas:
     use: ReadCas
     content: Cas
@@ -3692,6 +3699,7 @@ api:
       
       > Deprecated: This call is deprecated and will be removed.
     short: Gets information about one or more of your Client Certificate Authorities (CAs).
+    allow_profiles: true
   ReadCatalog:
     use: ReadCatalog
     content: Catalog
@@ -3703,6 +3711,7 @@ api:
       help: If true, checks whether you have the required permissions to perform the action.
     help: Returns the price list of OUTSCALE services for the current Region.
     short: Returns the price list of OUTSCALE services for the current Region.
+    allow_profiles: true
   ReadCatalogs:
     use: ReadCatalogs
     content: Catalogs
@@ -3725,6 +3734,7 @@ api:
       help: The end of the time period, in ISO 8601 date format (for example, 2020-06-30).
     help: Returns the price list of OUTSCALE services for the current Region within a specific time period.
     short: Returns the price list of OUTSCALE services for the current Region within a specific time period.
+    allow_profiles: true
   ReadClientGateways:
     use: ReadClientGateways
     content: ClientGateways
@@ -3775,6 +3785,7 @@ api:
       help: 'The key/value combination of the tags associated with the client gateways, in the following format: "Filters":{"Tags":["TAGKEY=TAGVALUE"]}.'
     help: Lists one or more of your client gateways.
     short: Lists one or more of your client gateways.
+    allow_profiles: true
   ReadConsoleOutput:
     use: ReadConsoleOutput
     content: ConsoleOutput
@@ -3788,6 +3799,7 @@ api:
       required: true
       kind: 24
       help: '[REQUIRED] The ID of the VM.'
+    allow_profiles: true
   ReadConsumptionAccount:
     use: ReadConsumptionAccount
     content: ConsumptionEntries
@@ -3818,6 +3830,7 @@ api:
       help: '[REQUIRED] The end of the time period, in ISO 8601 date format (for example, 2020-06-30).'
     help: Gets information about the consumption of your OUTSCALE account for each billable resource within the specified time period.
     short: Gets information about the consumption of your OUTSCALE account for each billable resource within the specified time period.
+    allow_profiles: true
   ReadDedicatedGroups:
     use: ReadDedicatedGroups
     content: DedicatedGroups
@@ -3845,6 +3858,7 @@ api:
       help: The names of the Subregions in which the dedicated groups are located.
     help: Lists one or more dedicated groups of virtual machines (VMs).
     short: Lists one or more dedicated groups of virtual machines (VMs).
+    allow_profiles: true
   ReadDhcpOptions:
     use: ReadDhcpOptions
     content: DhcpOptionsSets
@@ -3891,6 +3905,7 @@ api:
       help: 'The key/value combination of the tags associated with the DHCP options sets, in the following format: "Filters":{"Tags":["TAGKEY=TAGVALUE"]}.'
     help: Gets information about the content of one or more DHCP options sets.
     short: Gets information about the content of one or more DHCP options sets.
+    allow_profiles: true
   ReadDirectLinkInterfaces:
     use: ReadDirectLinkInterfaces
     content: DirectLinkInterfaces
@@ -3908,6 +3923,7 @@ api:
       container: 23
     help: Lists one or more of your DirectLink interfaces.
     short: Lists one or more of your DirectLink interfaces.
+    allow_profiles: true
   ReadDirectLinks:
     use: ReadDirectLinks
     content: DirectLinks
@@ -3923,6 +3939,7 @@ api:
       help: The IDs of the DirectLinks.
     help: Lists all DirectLinks in the Region.
     short: Lists all DirectLinks in the Region.
+    allow_profiles: true
   ReadEntitiesLinkedToPolicy:
     use: ReadEntitiesLinkedToPolicy
     content: PolicyEntities
@@ -3948,6 +3965,7 @@ api:
       help: '[REQUIRED] The OUTSCALE Resource Name (ORN) of the policy.'
     help: Lists all entities (account, users, or user groups) linked to a specific managed policy.
     short: Lists all entities (account, users, or user groups) linked to a specific managed policy.
+    allow_profiles: true
   ReadFlexibleGpuCatalog:
     use: ReadFlexibleGpuCatalog
     content: FlexibleGpuCatalog
@@ -3959,6 +3977,7 @@ api:
       help: If true, checks whether you have the required permissions to perform the action.
     help: Lists all flexible GPUs available in the public catalog.
     short: Lists all flexible GPUs available in the public catalog.
+    allow_profiles: true
   ReadFlexibleGpus:
     use: ReadFlexibleGpus
     content: FlexibleGpus
@@ -4039,6 +4058,7 @@ api:
       help: One or more IDs of VMs.
     help: Lists one or more flexible GPUs (fGPUs) allocated to your OUTSCALE account.
     short: Lists one or more flexible GPUs (fGPUs) allocated to your OUTSCALE account.
+    allow_profiles: true
   ReadImageExportTasks:
     use: ReadImageExportTasks
     content: ImageExportTasks
@@ -4058,6 +4078,7 @@ api:
       help: The IDs of the snapshot export tasks.
     help: Lists one or more image export tasks.
     short: Lists one or more image export tasks.
+    allow_profiles: true
   ReadImages:
     use: ReadImages
     content: Images
@@ -4190,6 +4211,7 @@ api:
       help: The virtualization types (always hvm).
     help: Lists one or more OUTSCALE machine images (OMIs) you can use.
     short: Lists one or more OUTSCALE machine images (OMIs) you can use.
+    allow_profiles: true
   ReadInternetServices:
     use: ReadInternetServices
     content: InternetServices
@@ -4228,6 +4250,7 @@ api:
       
       An internet service enables virtual machines (VMs) launched in a Net to connect to the Internet. It allows the routing of incoming and outgoing Internet traffic and management of public IPs.
     short: Lists one or more of your internet services.
+    allow_profiles: true
   ReadKeypairs:
     use: ReadKeypairs
     content: Keypairs
@@ -4267,6 +4290,7 @@ api:
       help: 'The key/value combination of the tags associated with the keypairs, in the following format: "Filters":{"Tags":["TAGKEY=TAGVALUE"]}.'
     help: Lists one or more of your keypairs.
     short: Lists one or more of your keypairs.
+    allow_profiles: true
   ReadLinkedPolicies:
     use: ReadLinkedPolicies
     content: Policies
@@ -4288,6 +4312,7 @@ api:
       help: '[REQUIRED] The name of the user the policies are linked to.'
     help: Lists the managed policies linked to a specified user.
     short: Lists the managed policies linked to a specified user.
+    allow_profiles: true
   ReadListenerRules:
     use: ReadListenerRules
     content: ListenerRules
@@ -4303,6 +4328,7 @@ api:
       help: The names of the listener rules.
     help: Lists one or more listener rules. By default, this action returns the full list of listener rules for the OUTSCALE account.
     short: Lists one or more listener rules.
+    allow_profiles: true
   ReadLoadBalancerTags:
     use: ReadLoadBalancerTags
     content: Tags
@@ -4318,6 +4344,7 @@ api:
       help: One or more load balancer names.
     help: Lists the tags associated with one or more specified load balancers.
     short: Lists the tags associated with one or more specified load balancers.
+    allow_profiles: true
   ReadLoadBalancers:
     use: ReadLoadBalancers
     content: LoadBalancers
@@ -4347,6 +4374,7 @@ api:
       - starting
     help: Lists one or more load balancers and their attributes.
     short: Lists one or more load balancers and their attributes.
+    allow_profiles: true
   ReadLocations:
     use: ReadLocations
     content: Locations
@@ -4362,6 +4390,7 @@ api:
       
       For more information, see [About DirectLink](https://docs.outscale.com/en/userguide/About-DirectLink.html).
     short: Lists the locations, corresponding to datacenters, where you can set up a DirectLink.
+    allow_profiles: true
   ReadManagedPoliciesLinkedToUserGroup:
     use: ReadManagedPoliciesLinkedToUserGroup
     content: Policies
@@ -4387,6 +4416,7 @@ api:
       help: '[REQUIRED] The name of the group.'
     help: Lists the managed policies linked to a specified group.
     short: Lists the managed policies linked to a specified group.
+    allow_profiles: true
   ReadNatServices:
     use: ReadNatServices
     content: NatServices
@@ -4437,6 +4467,7 @@ api:
       help: 'The key/value combination of the tags associated with the NAT services, in the following format: "Filters":{"Tags":["TAGKEY=TAGVALUE"]}.'
     help: Lists one or more network address translation (NAT) services.
     short: Lists one or more network address translation (NAT) services.
+    allow_profiles: true
   ReadNetAccessPointServices:
     use: ReadNetAccessPointServices
     content: Services
@@ -4459,6 +4490,7 @@ api:
       
       For more information, see [CreateNetAccessPoint](#createnetaccesspoint).
     short: Lists OUTSCALE services available to create Net access points.
+    allow_profiles: true
   ReadNetAccessPoints:
     use: ReadNetAccessPoints
     content: NetAccessPoints
@@ -4505,6 +4537,7 @@ api:
       help: 'The key/value combination of the tags associated with the Net access points, in the following format: "Filters":{"Tags":["TAGKEY=TAGVALUE"]}.'
     help: Lists one or more Net access points.
     short: Lists one or more Net access points.
+    allow_profiles: true
   ReadNetPeerings:
     use: ReadNetPeerings
     content: NetPeerings
@@ -4578,6 +4611,7 @@ api:
       help: 'The key/value combination of the tags associated with the Net peerings, in the following format: "Filters":{"Tags":["TAGKEY=TAGVALUE"]}.'
     help: Lists one or more peering connections between two Nets.
     short: Lists one or more peering connections between two Nets.
+    allow_profiles: true
   ReadNets:
     use: ReadNets
     content: Nets
@@ -4626,6 +4660,7 @@ api:
       help: 'The key/value combination of the tags associated with the Nets, in the following format: "Filters":{"Tags":["TAGKEY=TAGVALUE"]}.'
     help: Lists one or more Nets.
     short: Lists one or more Nets.
+    allow_profiles: true
   ReadNics:
     use: ReadNics
     content: Nics
@@ -4760,6 +4795,7 @@ api:
       
       A NIC is a virtual network interface that you can attach to a virtual machine (VM) in a Net.
     short: Lists one or more network interface cards (NICs).
+    allow_profiles: true
   ReadPolicies:
     use: ReadPolicies
     content: Policies
@@ -4788,6 +4824,7 @@ api:
       help: The item starting the list of policies requested.
     help: Lists all the managed policies available for your OUTSCALE account.
     short: Lists all the managed policies available for your OUTSCALE account.
+    allow_profiles: true
   ReadPolicy:
     use: ReadPolicy
     content: Policy
@@ -4800,6 +4837,7 @@ api:
       help: '[REQUIRED] The OUTSCALE Resource Name (ORN) of the policy.'
     help: Lists information about a specified managed policy.
     short: Lists information about a specified managed policy.
+    allow_profiles: true
   ReadPolicyVersion:
     use: ReadPolicyVersion
     content: PolicyVersion
@@ -4816,6 +4854,7 @@ api:
       help: '[REQUIRED] The ID of the policy version.'
     help: Lists information about a specified version of a managed policy.
     short: Lists information about a specified version of a managed policy.
+    allow_profiles: true
   ReadPolicyVersions:
     use: ReadPolicyVersions
     content: PolicyVersions
@@ -4831,6 +4870,7 @@ api:
       help: '[REQUIRED] The OUTSCALE Resource Name (ORN) of the policy.'
     help: Lists information about all the policy versions of a specified managed policy.
     short: Lists information about all the policy versions of a specified managed policy.
+    allow_profiles: true
   ReadProductTypes:
     use: ReadProductTypes
     content: ProductTypes
@@ -4846,6 +4886,7 @@ api:
       help: The IDs of the product types.
     help: Lists one or more product types.
     short: Lists one or more product types.
+    allow_profiles: true
   ReadPublicCatalog:
     use: ReadPublicCatalog
     content: Catalog
@@ -4857,6 +4898,7 @@ api:
       help: If true, checks whether you have the required permissions to perform the action.
     help: Returns the price list of OUTSCALE products and services for the Region specified in the endpoint of the request. For more information, see [About Regions and Subregions](https://docs.outscale.com/en/userguide/About-Regions-and-Subregions.html).
     short: Returns the price list of OUTSCALE products and services for the Region specified in the endpoint of the request.
+    allow_profiles: true
   ReadPublicIpRanges:
     use: ReadPublicIpRanges
     entity: publiciprange
@@ -4867,6 +4909,7 @@ api:
       help: If true, checks whether you have the required permissions to perform the action.
     help: Gets the public IPv4 addresses in CIDR notation for the Region specified in the endpoint of the request. For more information, see [About Regions and Subregions](https://docs.outscale.com/en/userguide/About-Regions-and-Subregions.html).
     short: Gets the public IPv4 addresses in CIDR notation for the Region specified in the endpoint of the request.
+    allow_profiles: true
   ReadPublicIps:
     use: ReadPublicIps
     content: PublicIps
@@ -4925,6 +4968,7 @@ api:
       
       By default, this action returns information about all your public IPs: available or associated with a virtual machine (VM), a network interface card (NIC) or a NAT service.
     short: Lists one or more public IPs allocated to your OUTSCALE account.
+    allow_profiles: true
   ReadQuotas:
     use: ReadQuotas
     content: QuotaTypes
@@ -4956,6 +5000,7 @@ api:
       
       For more information, see [About Your Account](https://docs.outscale.com/en/userguide/About-Your-OUTSCALE-Account.html).
     short: Lists one or more of your quotas.
+    allow_profiles: true
   ReadRegions:
     use: ReadRegions
     content: Regions
@@ -4971,6 +5016,7 @@ api:
       
       For more information, see [About Regions and Subregions](https://docs.outscale.com/en/userguide/About-Regions-and-Subregions.html).
     short: Lists one or more Regions of the OUTSCALE Cloud.
+    allow_profiles: true
   ReadRouteTables:
     use: ReadRouteTables
     content: RouteTables
@@ -5052,6 +5098,7 @@ api:
       
       In your Net, each Subnet must be associated with a route table. If a Subnet is not explicitly associated with a route table, it is implicitly associated with the main route table of the Net.
     short: Lists one or more of your route tables.
+    allow_profiles: true
   ReadSecurityGroups:
     use: ReadSecurityGroups
     content: SecurityGroups
@@ -5150,6 +5197,7 @@ api:
       
       You can specify either the name of the security groups or their IDs.
     short: Lists one or more security groups.
+    allow_profiles: true
   ReadServerCertificates:
     use: ReadServerCertificates
     content: ServerCertificates
@@ -5165,6 +5213,7 @@ api:
       help: The paths to the server certificates.
     help: Lists your server certificates.
     short: Lists your server certificates.
+    allow_profiles: true
   ReadSnapshotExportTasks:
     use: ReadSnapshotExportTasks
     content: SnapshotExportTasks
@@ -5184,6 +5233,7 @@ api:
       help: The IDs of the snapshot export tasks.
     help: Lists one or more snapshot export tasks.
     short: Lists one or more snapshot export tasks.
+    allow_profiles: true
   ReadSnapshots:
     use: ReadSnapshots
     content: Snapshots
@@ -5276,6 +5326,7 @@ api:
       help: The sizes of the volumes used to create the snapshots, in gibibytes (GiB).
     help: Lists one or more snapshots that are available to you and the permissions to create volumes from them.
     short: Lists one or more snapshots that are available to you and the permissions to create volumes from them.
+    allow_profiles: true
   ReadSubnets:
     use: ReadSubnets
     content: Subnets
@@ -5332,6 +5383,7 @@ api:
       
       If you do not specify any Subnet ID, this action describes all of your Subnets.
     short: Lists one or more of your Subnets.
+    allow_profiles: true
   ReadSubregions:
     use: ReadSubregions
     content: Subregions
@@ -5360,6 +5412,7 @@ api:
       
       For more information, see [About Regions and Subregions](https://docs.outscale.com/en/userguide/About-Regions-and-Subregions.html).
     short: Lists one or more of the enabled Subregions that you can access in the current Region.
+    allow_profiles: true
   ReadTags:
     use: ReadTags
     content: Tags
@@ -5387,6 +5440,7 @@ api:
       help: The values of the tags that are assigned to the resources.
     help: Lists one or more tags for your resources.
     short: Lists one or more tags for your resources.
+    allow_profiles: true
   ReadUnitPrice:
     use: ReadUnitPrice
     content: UnitPriceEntry
@@ -5407,6 +5461,7 @@ api:
       help: '[REQUIRED] The type associated with the catalog entry (for example, BSU:VolumeIOPS:io1 or BoxUsage:tinav6.c6r16p3).'
     help: Gets unit price information for the specified parameters.
     short: Gets unit price information for the specified parameters.
+    allow_profiles: true
   ReadUserGroup:
     use: ReadUserGroup
     content: UserGroup
@@ -5425,6 +5480,7 @@ api:
       help: '[REQUIRED] The name of the group.'
     help: Lists information about a specified user group, including its users.
     short: Lists information about a specified user group, including its users.
+    allow_profiles: true
   ReadUserGroupPolicies:
     use: ReadUserGroupPolicies
     content: Policies
@@ -5446,6 +5502,7 @@ api:
       help: The path to the group.
     help: Lists the names of the inline policies embedded in a specific group.
     short: Lists the names of the inline policies embedded in a specific group.
+    allow_profiles: true
   ReadUserGroupPolicy:
     use: ReadUserGroupPolicy
     content: Policy
@@ -5468,6 +5525,7 @@ api:
       help: The path to the group.
     help: Returns information about an inline policy included in a specified group.
     short: Returns information about an inline policy included in a specified group.
+    allow_profiles: true
   ReadUserGroups:
     use: ReadUserGroups
     content: UserGroups
@@ -5492,6 +5550,7 @@ api:
       
       The response can be filtered using either the PathPrefix or the UserGroupIds.
     short: Lists all the user groups of the OUTSCALE account.
+    allow_profiles: true
   ReadUserGroupsPerUser:
     use: ReadUserGroupsPerUser
     content: UserGroups
@@ -5510,6 +5569,7 @@ api:
       help: The path to the user (by default, /).
     help: Lists the groups a specified user belongs to.
     short: Lists the groups a specified user belongs to.
+    allow_profiles: true
   ReadUserPolicies:
     use: ReadUserPolicies
     entity: userpolicy
@@ -5524,6 +5584,7 @@ api:
       help: '[REQUIRED] The name of the user.'
     help: Lists the names of inline policies included in a specified user.
     short: Lists the names of inline policies included in a specified user.
+    allow_profiles: true
   ReadUserPolicy:
     use: ReadUserPolicy
     entity: userpolicy
@@ -5542,6 +5603,7 @@ api:
       help: '[REQUIRED] The name of the user.'
     help: Returns information about an inline policy included in a specified user.
     short: Returns information about an inline policy included in a specified user.
+    allow_profiles: true
   ReadUsers:
     use: ReadUsers
     content: Users
@@ -5563,6 +5625,7 @@ api:
       
       The response can be filtered using the UserIds.
     short: Lists all EIM users in the OUTSCALE account.
+    allow_profiles: true
   ReadVirtualGateways:
     use: ReadVirtualGateways
     content: VirtualGateways
@@ -5620,6 +5683,7 @@ api:
       help: The IDs of the virtual gateways.
     help: Lists one or more virtual gateways.
     short: Lists one or more virtual gateways.
+    allow_profiles: true
   ReadVmGroups:
     use: ReadVmGroups
     content: VmGroups
@@ -5677,6 +5741,7 @@ api:
       
       Lists one or more group of virtual machines (VMs).
     short: '> [WARNING] > This feature is currently under development and may not function properly.'
+    allow_profiles: true
   ReadVmTemplates:
     use: ReadVmTemplates
     content: VmTemplates
@@ -5742,6 +5807,7 @@ api:
       
       Lists one or more virtual machine (VM) templates.
     short: '> [WARNING] > This feature is currently under development and may not function properly.'
+    allow_profiles: true
   ReadVmTypes:
     use: ReadVmTypes
     content: VmTypes
@@ -5788,6 +5854,7 @@ api:
       help: The size of one ephemeral storage disk, in gibibytes (GiB).
     help: Lists one or more predefined VM types.
     short: Lists one or more predefined VM types.
+    allow_profiles: true
   ReadVms:
     use: ReadVms
     content: Vms
@@ -6078,6 +6145,7 @@ api:
       
       If you provide one or more VM IDs, this action returns a description for all of these VMs. If you do not provide any VM ID, this action returns a description for all of the VMs that belong to you. If you provide an invalid VM ID, an error is returned. If you provide the ID of a VM that does not belong to you, the description of this VM is not included in the response. The refresh interval for data returned by this action is one hour, meaning that a terminated VM may appear in the response.
     short: Lists one or more of your virtual machines (VMs).
+    allow_profiles: true
   ReadVmsHealth:
     use: ReadVmsHealth
     content: BackendVmHealth
@@ -6097,6 +6165,7 @@ api:
       help: '[REQUIRED] The name of the load balancer.'
     help: Lists the state of one or more backend virtual machines (VMs) registered with a specified load balancer.
     short: Lists the state of one or more backend virtual machines (VMs) registered with a specified load balancer.
+    allow_profiles: true
   ReadVmsState:
     use: ReadVmsState
     content: VmStates
@@ -6151,6 +6220,7 @@ api:
       - terminated
     help: Lists the status of one or more virtual machines (VMs).
     short: Lists the status of one or more virtual machines (VMs).
+    allow_profiles: true
   ReadVmsStopHistory:
     use: ReadVmsStopHistory
     content: VmsStopHistory
@@ -6175,6 +6245,7 @@ api:
       help: The IDs of the stopped VM(s).
     help: Lists the stop history of one or more VMs.
     short: Lists the stop history of one or more VMs.
+    allow_profiles: true
   ReadVolumeUpdateTasks:
     use: ReadVolumeUpdateTasks
     content: VolumeUpdateTasks
@@ -6194,6 +6265,7 @@ api:
       help: The IDs of the volumes used for the snapshot export tasks.
     help: Lists one or more specified tasks of volume update.
     short: Lists one or more specified tasks of volume update.
+    allow_profiles: true
   ReadVolumes:
     use: ReadVolumes
     content: Volumes
@@ -6291,6 +6363,7 @@ api:
       - standard
     help: Lists one or more specified Block Storage Unit (BSU) volumes.
     short: Lists one or more specified Block Storage Unit (BSU) volumes.
+    allow_profiles: true
   ReadVpnConnections:
     use: ReadVpnConnections
     content: VpnConnections
@@ -6352,6 +6425,7 @@ api:
       help: The IDs of the VPN connections.
     help: Lists one or more VPN connections.
     short: Lists one or more VPN connections.
+    allow_profiles: true
   RebootVms:
     use: RebootVms
     entity: vm

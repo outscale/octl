@@ -130,6 +130,78 @@ func TestProfileList(t *testing.T) {
 	})
 }
 
+func TestMultiprofile(t *testing.T) {
+	path := configFilePath(t, "multi.json")
+	cf := configFile(t, path)
+	err := cf.AddProfile(profile.Profile{Name: "foo"})
+	require.NoError(t, err)
+	err = cf.AddProfile(profile.Profile{Name: "bar"})
+	require.NoError(t, err)
+	err = cf.Save()
+	require.NoError(t, err)
+
+	t.Run("Multiple profiles can be queried by name", func(t *testing.T) {
+		buf := run(t, []string{"profile", "current", "--config", path, "-o", "yaml", "--profile", "foo,bar"}, nil)
+		assert.Equal(t, `endpoints:
+  api: https://api.eu-west-2.outscale.com/api/v1
+  direct_link: https://directlink.eu-west-2.outscale.com
+  eim: https://eim.eu-west-2.outscale.com
+  fcu: https://fcu.eu-west-2.outscale.com
+  lbu: https://lbu.eu-west-2.outscale.com
+  oks: https://api.eu-west-2.oks.outscale.com/api/v2
+  oos: https://oos.eu-west-2.outscale.com
+name: foo
+protocol: https
+region: eu-west-2
+tls_skip_verify: false
+
+endpoints:
+  api: https://api.eu-west-2.outscale.com/api/v1
+  direct_link: https://directlink.eu-west-2.outscale.com
+  eim: https://eim.eu-west-2.outscale.com
+  fcu: https://fcu.eu-west-2.outscale.com
+  lbu: https://lbu.eu-west-2.outscale.com
+  oks: https://api.eu-west-2.oks.outscale.com/api/v2
+  oos: https://oos.eu-west-2.outscale.com
+name: bar
+protocol: https
+region: eu-west-2
+tls_skip_verify: false
+
+`, string(buf))
+	})
+	t.Run("Multiple profiles can be queried with -A", func(t *testing.T) {
+		buf := run(t, []string{"profile", "current", "--config", path, "-o", "yaml", "-A"}, nil)
+		assert.Equal(t, `endpoints:
+  api: https://api.eu-west-2.outscale.com/api/v1
+  direct_link: https://directlink.eu-west-2.outscale.com
+  eim: https://eim.eu-west-2.outscale.com
+  fcu: https://fcu.eu-west-2.outscale.com
+  lbu: https://lbu.eu-west-2.outscale.com
+  oks: https://api.eu-west-2.oks.outscale.com/api/v2
+  oos: https://oos.eu-west-2.outscale.com
+name: bar
+protocol: https
+region: eu-west-2
+tls_skip_verify: false
+
+endpoints:
+  api: https://api.eu-west-2.outscale.com/api/v1
+  direct_link: https://directlink.eu-west-2.outscale.com
+  eim: https://eim.eu-west-2.outscale.com
+  fcu: https://fcu.eu-west-2.outscale.com
+  lbu: https://lbu.eu-west-2.outscale.com
+  oks: https://api.eu-west-2.oks.outscale.com/api/v2
+  oos: https://oos.eu-west-2.outscale.com
+name: foo
+protocol: https
+region: eu-west-2
+tls_skip_verify: false
+
+`, string(buf))
+	})
+}
+
 func TestProfileSetDefault(t *testing.T) {
 	t.Run("The default can be changed", func(t *testing.T) {
 		path := configFilePath(t, "default.json")

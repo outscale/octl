@@ -10,7 +10,6 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"github.com/outscale/octl/cmd/prerun"
 	commandbuilder "github.com/outscale/octl/pkg/builder/command"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/debug"
@@ -18,6 +17,7 @@ import (
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/preferences"
 	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/osc-sdk-go/services/oks/v3"
 	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
@@ -30,7 +30,7 @@ var oksCmd = &cobra.Command{
 	Use:               "kube",
 	Short:             "OUTSCALE Kubernetes as a Service (OKS) management",
 	Aliases:           []string{"oks"},
-	PersistentPreRunE: flagNamesToID,
+	PersistentPreRunE: runner.PrerunWithProfile(flagNamesToID),
 }
 
 var projectUseCmd = &cobra.Command{
@@ -56,13 +56,13 @@ func init() {
 	clusterCmd, _ := lo.Find(oksCmd.Commands(), func(c *cobra.Command) bool { return c.Name() == "cluster" })
 	clusterCmd.PersistentFlags().String("project", "", "Name or ID of project")
 	_ = flags.MarkAsNoForward(clusterCmd.PersistentFlags(), "project")
-	clusterCmd.PersistentPreRunE = clusterArgToID
+	clusterCmd.PersistentPreRunE = runner.PrerunWithProfile(clusterArgToID)
 	clusterCreateCmd, _ := lo.Find(clusterCmd.Commands(), func(c *cobra.Command) bool { return c.Name() == "create" })
 	_ = flags.SetDefault(clusterCreateCmd.Flags(), "project", "")
 
 	// Remap <cluster ls --project name> to <project clusters name>
 	projectCmd, _ := lo.Find(oksCmd.Commands(), func(c *cobra.Command) bool { return c.Name() == "project" })
-	projectCmd.PersistentPreRunE = projectArgToID
+	projectCmd.PersistentPreRunE = runner.PrerunWithProfile(projectArgToID)
 	projectClustersCmd, _ := lo.Find(projectCmd.Commands(), func(c *cobra.Command) bool { return c.Name() == "clusters" })
 	clusterListCmd, _ := lo.Find(clusterCmd.Commands(), func(c *cobra.Command) bool { return c.Name() == "list" })
 	runClusterListCmd := clusterListCmd.Run
@@ -82,33 +82,23 @@ func init() {
 	clusterCmd.AddCommand(clusterUseCmd)
 
 	// control-plane autocompletion
-	walkCommandTreeWithFlag(oksCmd, "control-plane", func(cmd *cobra.Command) {
-		_ = cmd.RegisterFlagCompletionFunc("control-plane", autoCompleteControlPlane)
-	})
+	registerAutoCompletion(oksCmd, "control-plane", autoCompleteControlPlane)
 	// subregion autocompletion
-	walkCommandTreeWithFlag(oksCmd, "subregions", func(cmd *cobra.Command) {
-		_ = cmd.RegisterFlagCompletionFunc("subregions", autoCompleteSubregion)
-	})
+	registerAutoCompletion(oksCmd, "subregions", autoCompleteSubregion)
 	// version autocompletion
-	walkCommandTreeWithFlag(oksCmd, "version", func(cmd *cobra.Command) {
-		_ = cmd.RegisterFlagCompletionFunc("version", autoCompleteVersion)
-	})
+	registerAutoCompletion(oksCmd, "version", autoCompleteVersion)
 }
 
-func kube(cmd *cobra.Command, args []string) {
-	p := loadProfile(cmd, false)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+func kube(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err == nil {
-		err = runner.Run[*oks.Client, *oks.ErrorResponse](cmd, args, cl, config.For("kube"))
+		err = runner.Run[*oks.Client, *oks.ErrorResponse](ctx, cmd, args, cl, config.For("kube"))
 	}
-	if err != nil {
-		messages.ExitErr(err)
-	}
+	return err
 }
 
-func autoCompleteControlPlane(cmd *cobra.Command, _ []string, _ string) ([]cobra.Completion, cobra.ShellCompDirective) {
-	p := loadProfile(cmd, true)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+func autoCompleteControlPlane(cmd *cobra.Command, p *profile.Profile) ([]cobra.Completion, cobra.ShellCompDirective) {
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
 		return nil, cobra.ShellCompDirectiveDefault
 	}
@@ -119,9 +109,8 @@ func autoCompleteControlPlane(cmd *cobra.Command, _ []string, _ string) ([]cobra
 	return lo.Map(resp.ControlPlanes, func(plan string, _ int) cobra.Completion { return cobra.Completion(plan) }), cobra.ShellCompDirectiveDefault
 }
 
-func autoCompleteSubregion(cmd *cobra.Command, _ []string, _ string) ([]cobra.Completion, cobra.ShellCompDirective) {
-	p := loadProfile(cmd, true)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+func autoCompleteSubregion(cmd *cobra.Command, p *profile.Profile) ([]cobra.Completion, cobra.ShellCompDirective) {
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
 		return nil, cobra.ShellCompDirectiveDefault
 	}
@@ -132,9 +121,8 @@ func autoCompleteSubregion(cmd *cobra.Command, _ []string, _ string) ([]cobra.Co
 	return lo.Map(resp.CPSubregions, func(plan string, _ int) cobra.Completion { return cobra.Completion(plan) }), cobra.ShellCompDirectiveDefault
 }
 
-func autoCompleteVersion(cmd *cobra.Command, _ []string, _ string) ([]cobra.Completion, cobra.ShellCompDirective) {
-	p := loadProfile(cmd, true)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+func autoCompleteVersion(cmd *cobra.Command, p *profile.Profile) ([]cobra.Completion, cobra.ShellCompDirective) {
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
 		return nil, cobra.ShellCompDirectiveDefault
 	}
@@ -145,14 +133,12 @@ func autoCompleteVersion(cmd *cobra.Command, _ []string, _ string) ([]cobra.Comp
 	return lo.Map(resp.Versions, func(v string, _ int) cobra.Completion { return cobra.Completion(v) }), cobra.ShellCompDirectiveDefault
 }
 
-func clusterArgToID(cmd *cobra.Command, args []string) error {
+func clusterArgToID(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	// cluster use should store the name, not the ID
 	if cmd.Name() == "use" {
 		return nil
 	}
-	debug.Println("clusterArgToID")
-	p := loadProfile(cmd, true)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
 		return err
 	}
@@ -166,19 +152,16 @@ func clusterArgToID(cmd *cobra.Command, args []string) error {
 		return nil
 	}
 	project, _ := cmd.Flags().GetString("project")
-	args[0], err = clusterNameToID(cmd.Context(), args[0], project, cl)
+	args[0], err = clusterNameToID(ctx, args[0], project, cl)
 	return err
 }
 
-func projectArgToID(cmd *cobra.Command, args []string) error {
-	// project use should store the name, not the ID
+func projectArgToID(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	if cmd.Name() == "use" {
 		return nil
 	}
 
-	debug.Println("projectArgToID")
-	p := loadProfile(cmd, true)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
 		return err
 	}
@@ -191,14 +174,12 @@ func projectArgToID(cmd *cobra.Command, args []string) error {
 		debug.Println("arg is an uuid")
 		return nil
 	}
-	args[0], err = projectNameToID(cmd.Context(), args[0], cl)
+	args[0], err = projectNameToID(ctx, args[0], cl)
 	return err
 }
 
-func flagNamesToID(cmd *cobra.Command, args []string) error {
-	debug.Println("flagNamesToID")
-	p := loadProfile(cmd, true)
-	cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+func flagNamesToID(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+	cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
 		return err
 	}
@@ -208,7 +189,7 @@ func flagNamesToID(cmd *cobra.Command, args []string) error {
 		debug.Println("no project flag to replace")
 		return nil
 	}
-	pid, err := projectNameToID(cmd.Context(), pf.Value.String(), cl)
+	pid, err := projectNameToID(ctx, pf.Value.String(), cl)
 	if err != nil {
 		return err
 	}
@@ -221,7 +202,7 @@ func flagNamesToID(cmd *cobra.Command, args []string) error {
 		debug.Println("no cluster flag to replace")
 		return nil
 	}
-	cid, err := clusterNameToID(cmd.Context(), cf.Value.String(), pid, cl)
+	cid, err := clusterNameToID(ctx, cf.Value.String(), pid, cl)
 	if err != nil {
 		return err
 	}
@@ -234,7 +215,7 @@ func flagNamesToID(cmd *cobra.Command, args []string) error {
 
 func projectNameToID(ctx context.Context, name string, cl *oks.Client) (string, error) {
 	if name == "" {
-		name = prerun.PreferencesFrom(ctx).Kube.DefaultProject
+		name = preferences.FromContext(ctx).Kube.DefaultProject
 	}
 	if name == "" {
 		return "", nil
@@ -254,7 +235,7 @@ func projectNameToID(ctx context.Context, name string, cl *oks.Client) (string, 
 
 func clusterNameToID(ctx context.Context, name, project string, cl *oks.Client) (string, error) {
 	if name == "" {
-		name = prerun.PreferencesFrom(ctx).Kube.DefaultCluster
+		name = preferences.FromContext(ctx).Kube.DefaultCluster
 	}
 	if name == "" {
 		return "", nil

@@ -23,18 +23,17 @@ import (
 
 var ErrFromServer = errors.New("the server returned an error")
 
-func Run[Client any, Error error](cmd *cobra.Command, args []string, cl Client, cfg config.Config, hooks ...Hook) error {
+func Run[Client any, Error error](ctx context.Context, cmd *cobra.Command, args []string, cl Client, cfg config.Config, hooks ...Hook) error {
 	if cmd.Flags().Lookup("waitfor").Changed {
-		return waitfor[Client, Error](cmd, args, cl, cfg, hooks...)
+		return waitfor[Client, Error](ctx, cmd, args, cl, cfg, hooks...)
 	}
-	return doRun[Client, Error](cmd, args, cl, cfg, hooks...)
+	return doRun[Client, Error](ctx, cmd, args, cl, cfg, hooks...)
 }
 
-func doRun[Client any, Error error](cmd *cobra.Command, args []string, cl Client, cfg config.Config, hooks ...Hook) error {
+func doRun[Client any, Error error](ctx context.Context, cmd *cobra.Command, args []string, cl Client, cfg config.Config, hooks ...Hook) error {
 	clt := reflect.TypeFor[Client]()
 	m, _ := clt.MethodByName(cmd.Name())
 
-	ctx := cmd.Context()
 	callArgs := []reflect.Value{
 		reflect.ValueOf(ctx),
 	}
@@ -98,17 +97,17 @@ func doRun[Client any, Error error](cmd *cobra.Command, args []string, cl Client
 		if !arg.CanInterface() {
 			messages.ExitErr(errors.New("payload cannot be displayed"))
 		}
-		return fmter.Format(cmd.Context(), os.Stdout, arg.Interface())
+		return fmter.Format(ctx, os.Stdout, arg.Interface())
 	}
 
 	doWatch, _ := cmd.Flags().GetBool("watch")
 	if doWatch {
 		interval, _ := cmd.Flags().GetDuration("interval")
-		err = watch.Run[Error](cmd.Context(), fmter, func(ctx context.Context) error {
+		err = watch.Run[Error](ctx, fmter, func(ctx context.Context) error {
 			return runSingle[Client, Error](ctx, cl, cmd.Name(), callArgs, out, false)
 		}, interval)
 	} else {
-		err = runSingle[Client, Error](cmd.Context(), cl, cmd.Name(), callArgs, out, true)
+		err = runSingle[Client, Error](ctx, cl, cmd.Name(), callArgs, out, true)
 	}
 
 	if appErr, ok := errors.AsType[Error](err); ok {

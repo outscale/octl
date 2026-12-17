@@ -250,12 +250,14 @@ api:
       help: '[REQUIRED] The Kubernetes version to filter admission plugins (e.g.'
     help: Gets the list of admission plugins available for cluster configuration.
     short: Gets the list of admission plugins available for cluster configuration.
+    allow_profiles: true
   GetCPSubregions:
     use: GetCPSubregions
     entity: cpsubregion
     group: Clusters
     help: Gets the Subregions where you can deploy control planes for your clusters.
     short: Gets the Subregions where you can deploy control planes for your clusters.
+    allow_profiles: true
   GetCluster:
     use: GetCluster id
     content: Cluster
@@ -263,6 +265,7 @@ api:
     group: Clusters
     help: Gets information about a specific cluster.
     short: Gets information about a specific cluster.
+    allow_profiles: true
   GetClusterTemplate:
     use: GetClusterTemplate
     content: Template
@@ -270,12 +273,14 @@ api:
     group: Templates
     help: Gets the default cluster template, including the predefined control plane configurations, networking settings, and maintenance schedules.
     short: Gets the default cluster template, including the predefined control plane configurations, networking settings, and maintenance schedules.
+    allow_profiles: true
   GetControlPlanePlans:
     use: GetControlPlanePlans
     entity: controlplaneplan
     group: Clusters
     help: Gets the control plane types that you can use to create your clusters.
     short: Gets the control plane types that you can use to create your clusters.
+    allow_profiles: true
   GetEimUserTypes:
     use: GetEimUserTypes id
     content: EimUserTypes
@@ -290,6 +295,7 @@ api:
       
       In the API, the term `user type` corresponds to the `user role` described in the User Guide. For more information, see [Creating an EIM User Using OKS](Managing-EIM-Users-Using-OKS.html).
     short: Gets information about EIM user types.
+    allow_profiles: true
   GetEimUsers:
     use: GetEimUsers id
     content: EimUsers
@@ -297,6 +303,7 @@ api:
     group: Projects
     help: Gets information about EIM users.
     short: Gets information about EIM users.
+    allow_profiles: true
   GetKubeconfig:
     use: GetKubeconfig id
     content: Cluster.Data.Kubeconfig
@@ -312,6 +319,7 @@ api:
     - name: Ttl
       kind: 24
       help: The time to live (TTL) of the kubeconfig file.
+    allow_profiles: true
   GetKubeconfigWithPubkeyNACL:
     use: GetKubeconfigWithPubkeyNACL id
     content: Cluster
@@ -332,12 +340,14 @@ api:
       help: The header to encrypt the kubeconfig file.
     help: Gets the kubeconfig file for a specific cluster, optionally encrypted with a NaCl public key. For more information, see the [NaCl website](https://nacl.cr.yp.to/). You can specify query parameters for the kubeconfig file.
     short: Gets the kubeconfig file for a specific cluster, optionally encrypted with a NaCl public key.
+    allow_profiles: true
   GetKubernetesVersions:
     use: GetKubernetesVersions
     entity: kubernetesversion
     group: Clusters
     help: Gets the available Kubernetes versions for cluster creation or upgrades.
     short: Gets the available Kubernetes versions for cluster creation or upgrades.
+    allow_profiles: true
   GetNetPeeringAcceptanceTemplate:
     use: GetNetPeeringAcceptanceTemplate
     content: Template
@@ -345,6 +355,7 @@ api:
     group: Templates
     help: Gets the default request template used to accept a Net peering, including the predefined fields and values required to process the acceptance.
     short: Gets the default request template used to accept a Net peering, including the predefined fields and values required to process the acceptance.
+    allow_profiles: true
   GetNetPeeringRequestTemplate:
     use: GetNetPeeringRequestTemplate
     content: Template
@@ -352,6 +363,7 @@ api:
     group: Templates
     help: Gets the default request template used to configure a Net peering, including the predefined fields and values required to create the request.
     short: Gets the default request template used to configure a Net peering, including the predefined fields and values required to create the request.
+    allow_profiles: true
   GetNodepoolTemplate:
     use: GetNodepoolTemplate
     content: Template
@@ -359,6 +371,7 @@ api:
     group: Templates
     help: Gets the default node pool template, including the predefined configurations for node scaling, storage, and upgrade strategies.
     short: Gets the default node pool template, including the predefined configurations for node scaling, storage, and upgrade strategies.
+    allow_profiles: true
   GetProject:
     use: GetProject id
     content: Project
@@ -366,26 +379,31 @@ api:
     group: Projects
     help: Gets information about a specific project.
     short: Gets information about a specific project.
+    allow_profiles: true
   GetProjectNets:
     use: GetProjectNets id
     content: Nets
     entity: net
     group: Projects
+    allow_profiles: true
   GetProjectPublicIps:
     use: GetProjectPublicIps id
     content: PublicIps
     entity: publicip
     group: Projects
+    allow_profiles: true
   GetProjectQuotas:
     use: GetProjectQuotas id
     content: Project
     entity: quota
     group: Projects
+    allow_profiles: true
   GetProjectSnapshots:
     use: GetProjectSnapshots id
     content: Snapshots
     entity: publicip
     group: Projects
+    allow_profiles: true
   GetProjectTemplate:
     use: GetProjectTemplate
     content: Template
@@ -393,11 +411,13 @@ api:
     group: Templates
     help: Gets the default project template, including the predefined network configurations, Region, and metadata.
     short: Gets the default project template, including the predefined network configurations, Region, and metadata.
+    allow_profiles: true
   GetQuotas:
     use: GetQuotas
     content: Quotas
     entity: quota
     group: Quotas
+    allow_profiles: true
   ListAllClusters:
     use: ListAllClusters
     content: Clusters
@@ -425,6 +445,7 @@ api:
     - name: Limit
       kind: 2
       help: The maximum number of results to return in the response.
+    allow_profiles: true
   ListClustersByProjectID:
     use: ListClustersByProjectID
     content: Clusters
@@ -465,6 +486,7 @@ api:
     - name: Limit
       kind: 2
       help: The maximum number of results to return in the response.
+    allow_profiles: true
   ListProjects:
     use: ListProjects
     content: Projects
@@ -503,6 +525,7 @@ api:
       help: The maximum number of results to return in the response.
     help: Lists one or more of your projects. The response can be filtered using the parameters.
     short: Lists one or more of your projects.
+    allow_profiles: true
   UpdateCluster:
     use: UpdateCluster id
     content: Cluster

@@ -7,6 +7,7 @@ package commandbuilder
 
 import (
 	"github.com/outscale/octl/pkg/config"
+	"github.com/outscale/octl/pkg/runner"
 	"github.com/spf13/cobra"
 )
 
@@ -24,7 +25,7 @@ func NewBuilder(provider string, helpURL string) *Builder {
 	}
 }
 
-func (b *Builder) Build(rootCmd *cobra.Command, runAPI func(cmd *cobra.Command, args []string)) {
+func (b *Builder) Build(rootCmd *cobra.Command, runAPI runner.CobraRunFunc) {
 	apiCmd := b.BuildAPI(rootCmd, runAPI)
 	b.BuildAliases(rootCmd, apiCmd)
 }

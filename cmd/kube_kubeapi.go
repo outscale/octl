@@ -1,14 +1,17 @@
 package cmd
 
 import (
+	"context"
+
 	"github.com/outscale/goutils/oks/clientset"
 	commandbuilder "github.com/outscale/octl/pkg/builder/command"
 	"github.com/outscale/octl/pkg/config"
 	"github.com/outscale/octl/pkg/flags"
-	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/osc-sdk-go/services/oks/v3"
 	"github.com/outscale/osc-sdk-go/services/osc/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 	"k8s.io/client-go/tools/clientcmd"
@@ -17,8 +20,8 @@ import (
 func buildKubeAPI[Client any](provider string, cmd, parent *cobra.Command, getclient func(client *clientset.Clientset) Client) {
 	parent.AddCommand(cmd)
 	b := commandbuilder.NewBuilder(provider, "https://docs.outscale.com/api.html")
-	b.Build(cmd, runKubeAPI(func(cmd *cobra.Command, args []string, client *clientset.Clientset) error {
-		return runner.Run[Client, *osc.ErrorResponse](cmd, args, getclient(client), config.For(provider))
+	b.Build(cmd, runKubeAPI(func(ctx context.Context, cmd *cobra.Command, args []string, client *clientset.Clientset) error {
+		return runner.Run[Client, *osc.ErrorResponse](ctx, cmd, args, getclient(client), config.For(provider))
 	}))
 	// Add --cluster flag to api commands (no --project as there is no name to id conversion here)
 	apiCmd, _ := lo.Find(cmd.Commands(), func(c *cobra.Command) bool { return c.Name() == "api" })
@@ -35,31 +38,27 @@ func buildKubeAPI[Client any](provider string, cmd, parent *cobra.Command, getcl
 	}
 }
 
-func runKubeAPI(fn func(cmd *cobra.Command, args []string, client *clientset.Clientset) error) func(cmd *cobra.Command, args []string) {
-	return func(cmd *cobra.Command, args []string) {
-		p := loadProfile(cmd, false)
-		cl, err := oks.NewClient(p, sdkOptions(cmd)...)
+func runKubeAPI(fn func(ctx context.Context, cmd *cobra.Command, args []string, client *clientset.Clientset) error) runner.CobraRunFunc {
+	return func(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
+		cl, err := oks.NewClient(p, sdk.SDKOptions(cmd)...)
 		if err != nil {
-			messages.ExitErr(err)
+			return err
 		}
 		cluster, _ := cmd.Flags().GetString("cluster")
-		kubeconfig, err := getKubeconfig(cmd.Context(), cluster, cl)
+		kubeconfig, err := getKubeconfig(ctx, cluster, cl)
 		if err != nil {
-			messages.ExitErr(err)
+			return err
 		}
 
 		cfg, err := clientcmd.BuildConfigFromFlags("", kubeconfig)
 		if err != nil {
-			messages.ExitErr(err)
+			return err
 		}
 		client, err := clientset.NewForConfig(cfg)
 		if err != nil {
-			messages.ExitErr(err)
+			return err
 		}
 
-		err = fn(cmd, args, client)
-		if err != nil {
-			messages.ExitErr(err)
-		}
+		return fn(ctx, cmd, args, client)
 	}
 }

@@ -2,11 +2,12 @@ package commandbuilder
 
 import (
 	"github.com/outscale/octl/pkg/debug"
+	"github.com/outscale/octl/pkg/runner"
 	"github.com/spf13/cobra"
 )
 
 // BuildAPI builds the low-level API.
-func (b *Builder) BuildAPI(rootCmd *cobra.Command, run func(cmd *cobra.Command, args []string)) *cobra.Command {
+func (b *Builder) BuildAPI(rootCmd *cobra.Command, runAPI runner.CobraRunFunc) *cobra.Command {
 	rootCmd.AddGroup(&cobra.Group{
 		ID:    "api",
 		Title: "API",
@@ -24,6 +25,12 @@ func (b *Builder) BuildAPI(rootCmd *cobra.Command, run func(cmd *cobra.Command, 
 		}
 		if call.Group != "" && !apiCmd.ContainsGroup(call.Group) {
 			apiCmd.AddGroup(&cobra.Group{ID: call.Group, Title: call.Group})
+		}
+		var run func(*cobra.Command, []string)
+		if call.AllowMultipleProfiles {
+			run = runner.WithMultipleProfiles(runAPI)
+		} else {
+			run = runner.WithSingleProfile(runAPI)
 		}
 		cmd := &cobra.Command{
 			// we need to disable flag parsing, an alias might generate flags

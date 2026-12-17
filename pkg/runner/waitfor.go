@@ -16,7 +16,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func waitfor[Client any, Error error](cmd *cobra.Command, args []string, cl Client, cfg config.Config, hooks ...Hook) error {
+func waitfor[Client any, Error error](ctx context.Context, cmd *cobra.Command, args []string, cl Client, cfg config.Config, hooks ...Hook) error {
 	expr, _ := cmd.Flags().GetString("waitfor")
 
 	// force JSON output
@@ -29,7 +29,7 @@ func waitfor[Client any, Error error](cmd *cobra.Command, args []string, cl Clie
 	}
 
 	tmout, _ := cmd.Flags().GetDuration("waitfor-timeout")
-	ctx, cancel := context.WithTimeout(cmd.Context(), tmout)
+	ctx, cancel := context.WithTimeout(ctx, tmout)
 	defer cancel()
 	interval, _ := cmd.Flags().GetDuration("interval")
 	for {
@@ -38,7 +38,7 @@ func waitfor[Client any, Error error](cmd *cobra.Command, args []string, cl Clie
 		}
 		buf := &bytes.Buffer{}
 		output.InjectOutput(buf)
-		err := doRun[Client, Error](cmd, args, cl, cfg, hooks...)
+		err := doRun[Client, Error](ctx, cmd, args, cl, cfg, hooks...)
 		if err != nil {
 			return err
 		}

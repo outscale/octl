@@ -12,8 +12,11 @@ import (
 
 	"github.com/outscale/octl/pkg/debug"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/octl/pkg/spinner"
 	"github.com/outscale/osc-sdk-go/services/osc/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/spf13/cobra"
 )
 
@@ -21,31 +24,34 @@ var teardownCmd = &cobra.Command{
 	Use:   "teardown net_id",
 	Short: "Tears down a net and its subresources",
 	Args:  cobra.ExactArgs(1),
-	Run:   teardownNet,
+	Run:   runner.WithSingleProfile(teardownNet),
 }
 
-func teardownNet(cmd *cobra.Command, args []string) {
+func teardownNet(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	debug.Println(cmd.Name() + " called")
 
 	if yes, _ := cmd.Flags().GetBool("yes"); !yes {
-		displayNet(cmd, args, true)
-		if !messages.Prompt(cmd.Context(), "Are you sure you want to teardown this net ?") {
-			return
+		err := displayNet(true)(ctx, cmd, args, p)
+		if err != nil {
+			return err
+		}
+		if !messages.Prompt(ctx, "Are you sure you want to teardown this net ?") {
+			return nil
 		}
 	}
 
 	netID := args[0]
-	p := loadProfile(cmd, false)
-	cl, err := osc.NewClient(p, sdkOptions(cmd)...)
+
+	cl, err := osc.NewClient(p, sdk.SDKOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
 	}
-	r, _, err := listNetResources(cmd.Context(), cl, netID)
+	r, _, err := listNetResources(ctx, cl, netID)
 	if err != nil {
 		messages.ExitErr(err)
 	}
 	tmout, _ := cmd.Flags().GetDuration("timeout")
-	doTeardown(cmd.Context(), r, tmout)
+	return doTeardown(ctx, r, tmout)
 }
 
 var deletionOrder = []ResourceType{
@@ -65,18 +71,25 @@ var deletionOrder = []ResourceType{
 	Net,
 }
 
-func doTeardown(ctx context.Context, r *Resource, tmout time.Duration) {
+func doTeardown(ctx context.Context, r *Resource, tmout time.Duration) error {
 	for _, typ := range deletionOrder {
-		doTeardownType(ctx, r, typ, tmout)
+		err := doTeardownType(ctx, r, typ, tmout)
+		if err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
-func doTeardownType(ctx context.Context, r *Resource, typ ResourceType, tmout time.Duration) {
+func doTeardownType(ctx context.Context, r *Resource, typ ResourceType, tmout time.Duration) error {
 	for _, c := range r.children {
-		doTeardownType(ctx, c, typ, tmout)
+		err := doTeardownType(ctx, c, typ, tmout)
+		if err != nil {
+			return err
+		}
 	}
 	if r.delete == nil || r.Type != typ {
-		return
+		return nil
 	}
 	start := time.Now()
 	ctx, cancel := context.WithTimeout(ctx, tmout)
@@ -102,9 +115,10 @@ func doTeardownType(ctx context.Context, r *Resource, typ ResourceType, tmout ti
 		return err
 	})
 	if err != nil {
-		messages.ExitErr(fmt.Errorf("unable to delete %s in %s: %w", r, tmout, err))
+		return fmt.Errorf("unable to delete %s in %s: %w", r, tmout, err)
 	}
 	messages.Success("%s was deleted in %s.", r, time.Since(start))
+	return nil
 }
 
 func onlyError[T any](_ T, err error) error {

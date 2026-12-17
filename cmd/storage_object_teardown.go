@@ -16,9 +16,12 @@ import (
 	"github.com/outscale/goutils/sdk/ptr"
 	"github.com/outscale/octl/pkg/debug"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/runner"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/octl/pkg/spinner"
 	"github.com/outscale/octl/pkg/tree"
 	"github.com/outscale/osc-sdk-go/services/oos/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 	"golang.org/x/sync/errgroup"
@@ -28,33 +31,30 @@ var objectTeardownCmd = &cobra.Command{
 	Use:   "teardown object_key",
 	Short: "Tears down an object",
 	Args:  cobra.ExactArgs(1),
-	Run:   teardownObject,
+	Run:   runner.WithSingleProfile(teardownObject),
 }
 
-func teardownObject(cmd *cobra.Command, args []string) {
+func teardownObject(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	debug.Println(cmd.Name() + " called")
 
 	if yes, _ := cmd.Flags().GetBool("yes"); !yes {
-		displayed := displayObject(cmd, args)
+		displayed := displayObject(ctx, cmd, args, p)
 		if !displayed {
 			messages.Info("Too many versions to display, skipping tree rendering...")
 		}
-		if !messages.Prompt(cmd.Context(), "Are you sure you want to teardown this object ?") {
-			return
+		if !messages.Prompt(ctx, "Are you sure you want to teardown this object ?") {
+			return nil
 		}
 	}
 
-	doObjectTeardown(cmd, args)
+	return doObjectTeardown(ctx, cmd, args, p)
 }
 
-func displayObject(cmd *cobra.Command, args []string) bool {
+func displayObject(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) bool {
 	objKey := args[0]
 	bucket, _ := cmd.Flags().GetString("bucket")
 
-	ctx := cmd.Context()
-
-	p := loadProfile(cmd, false)
-	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
+	cl, err := oos.NewClient(ctx, p, sdk.AWSOptions(cmd)...)
 	if err != nil {
 		messages.ExitErr(err)
 	}
@@ -126,16 +126,13 @@ func displayObject(cmd *cobra.Command, args []string) bool {
 	return true
 }
 
-func doObjectTeardown(cmd *cobra.Command, args []string) {
+func doObjectTeardown(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	objKey := args[0]
 	bucket, _ := cmd.Flags().GetString("bucket")
 
-	ctx := cmd.Context()
-
-	p := loadProfile(cmd, false)
-	cl, err := oos.NewClient(ctx, p, awsOptions(cmd)...)
+	cl, err := oos.NewClient(ctx, p, sdk.AWSOptions(cmd)...)
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 
 	ch := make(chan []s3types.ObjectIdentifier)
@@ -148,8 +145,9 @@ func doObjectTeardown(cmd *cobra.Command, args []string) {
 	})
 	err = group.Wait()
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 
 	messages.Success("Object teardown complete")
+	return nil
 }

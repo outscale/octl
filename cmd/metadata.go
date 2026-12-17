@@ -11,6 +11,7 @@ import (
 	"github.com/outscale/octl/pkg/messages"
 	"github.com/outscale/octl/pkg/output"
 	"github.com/outscale/octl/pkg/output/read"
+	"github.com/outscale/octl/pkg/sdk"
 	"github.com/outscale/osc-sdk-go/services/metadata/v3"
 	"github.com/spf13/cobra"
 )
@@ -54,7 +55,7 @@ func init() {
 
 func runMetadata(fn string) func(cmd *cobra.Command, args []string) {
 	return func(cmd *cobra.Command, args []string) {
-		c, err := metadata.NewClient(sdkOptions(cmd)...)
+		c, err := metadata.NewClient(sdk.SDKOptions(cmd)...)
 		if err != nil {
 			messages.ExitErr(err)
 		}
