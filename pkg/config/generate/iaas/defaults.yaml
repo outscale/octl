@@ -934,6 +934,10 @@ aliases:
     - ReadApiLogs
     - --output
     - table
+    - --max-pages
+    - "1"
+    - --reverse
+    - --dedup-by-time
     flags:
     - name: access-key
       alias_to: Filters.QueryAccessKeys

@@ -102,6 +102,8 @@ func init() {
 	rootCmd.PersistentFlags().String("waitfor", "", "repeatedly call the API until the specified jq expression returns 1/true or a non empty result")
 	rootCmd.PersistentFlags().Duration("interval", 5*time.Second, "interval between two watch/waitfor iterations")
 	rootCmd.PersistentFlags().Duration("waitfor-timeout", 10*time.Minute, "maximum duration of a wait")
+	rootCmd.PersistentFlags().Bool("dedup-by-time", false, "dedup by time")
+	_ = rootCmd.PersistentFlags().MarkHidden("dedup-by-time")
 
 	rootCmd.PersistentFlags().Int("max-pages", 20, "maximum number of pages a command can fetch")
 
