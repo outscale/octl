@@ -47,12 +47,10 @@ var rootCmd = &cobra.Command{
 ` + d(`one CLI to bring them all`) + `
 ` + e(`and in the terminal bind them.`) + `
 ` + "```"),
-	PersistentPreRun: func(cmd *cobra.Command, args []string) {
+	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		prerun.Silence(cmd)
 		prerun.CheckFalse(cmd, args)
 		prerun.CheckUpdate(cmd, args)
-	},
-	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		return prerun.NoWatchMultiprofile(cmd)
 	},
 	Run:               root,
