@@ -22,7 +22,7 @@ require (
 	github.com/gobuffalo/flect v1.0.3
 	github.com/goccy/go-yaml v1.19.3-0.20260226144344-f167b933f7d0
 	github.com/google/uuid v1.6.0
-	github.com/itchyny/gojq v0.12.20
+	github.com/itchyny/gojq v0.12.21
 	github.com/mattn/go-isatty v0.0.24
 	github.com/minio/selfupdate v0.6.0
 	github.com/oapi-codegen/runtime v1.9.1
