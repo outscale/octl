@@ -18,8 +18,13 @@ type Kube struct {
 	DefaultCluster string `yaml:"default_cluster,omitempty"`
 }
 
+type Update struct {
+	AllowPrereleases bool `yaml:"allow_prereleases,omitempty"`
+}
+
 type Preferences struct {
-	Kube Kube `yaml:"kube,omitzero"`
+	Kube   Kube   `yaml:"kube,omitzero"`
+	Update Update `yaml:"update,omitzero"`
 }
 
 type File struct {
@@ -52,6 +57,7 @@ func Load() (File, error) {
 	return pf, nil
 }
 
+// Get returns a preference (merge from global and per profile).
 func Get(profile string) (Preferences, error) {
 	pf, err := Load()
 	if err != nil {
@@ -68,6 +74,7 @@ func Get(profile string) (Preferences, error) {
 	return prefs, nil
 }
 
+// Set sets a preference.
 func Set(profile string, fn func(prefs *Preferences)) error {
 	pf, err := Load()
 	if err != nil {

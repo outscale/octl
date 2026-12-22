@@ -21,9 +21,11 @@ import (
 	"time"
 
 	"github.com/minio/selfupdate"
+	"github.com/outscale/goutils/sdk/ptr"
 	"github.com/outscale/octl/pkg/debug"
 	"github.com/outscale/octl/pkg/markdown"
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/preferences"
 	"github.com/outscale/octl/pkg/version"
 	"github.com/sigstore/sigstore-go/pkg/bundle"
 	"github.com/sigstore/sigstore-go/pkg/root"
@@ -36,6 +38,7 @@ import (
 type RepositoryRelease struct {
 	TagName string         `json:"tag_name,omitempty"`
 	Body    string         `json:"body,omitempty"`
+	Draft   bool           `json:"draft,omitempty"`
 	Assets  []ReleaseAsset `json:"assets,omitempty"`
 }
 
@@ -46,12 +49,15 @@ type ReleaseAsset struct {
 	Digest             string `json:"digest,omitempty"`
 }
 
-var GhURL = "https://api.github.com/repos/outscale/octl/releases/latest"
+var (
+	GhLatestURL   = "https://api.github.com/repos/outscale/octl/releases/latest"
+	GhReleasesURL = "https://api.github.com/repos/outscale/octl/releases"
+)
 
-func latestRelease(ctx context.Context) *RepositoryRelease {
+func latestPublishedRelease(ctx context.Context) *RepositoryRelease {
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
-	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, GhURL, nil)
+	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, GhLatestURL, nil)
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		debug.Println("github error", err)
@@ -70,6 +76,52 @@ func latestRelease(ctx context.Context) *RepositoryRelease {
 	}
 	if rel.TagName == "" {
 		return nil
+	}
+	return rel
+}
+
+func latestPrerelease(ctx context.Context) *RepositoryRelease {
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, GhReleasesURL, nil)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		debug.Println("github error", err)
+		return nil
+	}
+	defer resp.Body.Close() //nolint
+	if resp.StatusCode != http.StatusOK {
+		debug.Println("github error", resp.Status)
+		return nil
+	}
+	rels := []RepositoryRelease{}
+	err = json.NewDecoder(resp.Body).Decode(&rels)
+	if err != nil {
+		debug.Println("github decoding error", err)
+		return nil
+	}
+	if len(rels) == 0 {
+		debug.Println("no release found", err)
+		return nil
+	}
+	for _, rel := range rels {
+		if rel.TagName == "" || rel.Draft {
+			continue
+		}
+		return &rel
+	}
+	return nil
+}
+
+func latestRelease(ctx context.Context) *RepositoryRelease {
+	prefs, _ := preferences.Get("")
+	var rel *RepositoryRelease
+	if prefs.Update.AllowPrereleases {
+		rel = latestPrerelease(ctx)
+		debug.Println("** update - latest preview release", ptr.From(rel).TagName)
+	} else {
+		rel = latestPublishedRelease(ctx)
+		debug.Println("** update - latest official release", ptr.From(rel).TagName)
 	}
 	return rel
 }
