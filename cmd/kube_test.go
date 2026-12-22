@@ -109,7 +109,7 @@ func TestKube(t *testing.T) {
 	})
 	t.Run("A default project is ignored when set on another profile", func(t *testing.T) {
 		_, _ = try(t.Context(), []string{"profile", "add", "foo", "--ak", "foo", "--sk", "foo"}, nil)
-		_ = run(t, []string{"kube", "project", "use", emptyProject, "--profile", "foo"}, nil)
+		_ = run(t, []string{"kube", "project", "use", "foobarbaz", "--profile", "foo"}, nil)
 		defer func() {
 			_ = run(t, []string{"kube", "project", "use", "--profile", "foo"}, nil)
 		}()
