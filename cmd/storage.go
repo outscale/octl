@@ -66,6 +66,13 @@ func init() {
 	_ = objectTeardownCmd.MarkFlagRequired("bucket")
 	objectCmd.AddCommand(objectTeardownCmd)
 
+	syncCmd.Flags().Bool("size-only", false, "Directs the command to only use file size, not last-modified time, to determine if a file should be copied")
+	syncCmd.Flags().Bool("delete", false, "Removes files from the destination bucket that do not have counterparts in the source directory, ensuring that the destination exactly mirrors the source")
+	syncCmd.Flags().Bool("follow-symlinks", true, "Follows symbolic links in the source directory, uploading the target content to the bucket under the symlink’s name, as OOS does not support symlinks")
+	syncCmd.Flags().Int32("page-size", 1000, "Determines the number of requests made in a call to retrieve all objects")
+	syncCmd.Flags().IntP("parallel", "p", 5, "Sets the maximum number of concurrent transfer operations during synchronization")
+	storageCmd.AddCommand(syncCmd)
+
 	storageCmd.PersistentFlags().Bool("no-auto-content-type", false, "Disable automatic content-type detection")
 }
 

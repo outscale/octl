@@ -15,6 +15,7 @@ var (
 	Green  = lipgloss.NewStyle().Foreground(lipgloss.Color("113"))
 	Yellow = lipgloss.NewStyle().Foreground(lipgloss.Color("184"))
 	Red    = lipgloss.NewStyle().Foreground(lipgloss.Color("202"))
+	Gray   = lipgloss.NewStyle().Foreground(lipgloss.Color("240"))
 
 	Faint = lipgloss.NewStyle().Faint(true)
 	Error = lipgloss.NewStyle().Foreground(lipgloss.Color("202")).Bold(true)
