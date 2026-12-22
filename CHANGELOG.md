@@ -1,5 +1,17 @@
 # 📜 Changelog
 
+## [v0.0.39-preview.1](https://github.com/outscale/octl/releases/tag/v0.0.39-preview.1) - 2026-12-22
+
+### ✨ Added
+* ✨ feat: allow multiple profiles by @jfbus in https://github.com/outscale/octl/pull/440
+### 🛠️ Changed / Refactoring
+* 🧑‍💻 dx: disable spinner in debug mode by @jfbus in https://github.com/outscale/octl/pull/443
+### 🐛 Fixed
+* 🐛 fix(iaas): duplicate lines in apilog ls --watch by @jfbus in https://github.com/outscale/octl/pull/439
+### 📦 Dependency updates
+* ⬆️ deps: upgrade to charm v2 by @jfbus in https://github.com/outscale/octl/pull/436
+
+
 ## [v0.0.38](https://github.com/outscale/octl/releases/tag/v0.0.38) - 2026-12-16
 
 ### ✨ Added
