@@ -22,6 +22,7 @@ import (
 var once sync.Once
 
 func CheckUpdate(cmd *cobra.Command, args []string) {
+	debug.Println("check update ?")
 	once.Do(func() {
 		if !isatty.IsTerminal(os.Stdout.Fd()) {
 			return
