@@ -36,14 +36,14 @@ var oksCmd = &cobra.Command{
 var projectUseCmd = &cobra.Command{
 	Use:   "use [id_or_name]",
 	Short: "Set a default project for cluster commands, reset it without args",
-	Run:   useProject,
+	Run:   runner.WithSingleProfile(useProject),
 	Args:  cobra.MaximumNArgs(1),
 }
 
 var clusterUseCmd = &cobra.Command{
 	Use:   "use [id_or_name]",
 	Short: "Set a default cluster for cluster commands, reset it without args",
-	Run:   useCluster,
+	Run:   runner.WithSingleProfile(useCluster),
 	Args:  cobra.MaximumNArgs(1),
 }
 
@@ -274,45 +274,40 @@ func clusterNameToID(ctx context.Context, name, project string, cl *oks.Client) 
 	}
 }
 
-func useProject(cmd *cobra.Command, args []string) {
+func useProject(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	var def string
 	if len(args) > 0 {
 		def = args[0]
-	}
-	prof, _ := cmd.Flags().GetString("profile")
-	if prof == "" {
-		prof = profile.DefaultProfile
 	}
 	// retro compatibility
 	_ = preferences.SetGlobal(func(prefs *preferences.Preferences) { prefs.Kube.DefaultProject = "" })
-	err := preferences.Set(prof, func(prefs *preferences.Preferences) { prefs.Kube.DefaultProject = def })
+	err := preferences.Set(p.Name, func(prefs *preferences.Preferences) { prefs.Kube.DefaultProject = def })
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 	if def == "" {
-		messages.Success("The default project has been reset for profile %q", prof)
+		messages.Success("The default project has been reset for profile %q", p.Name)
 	} else {
-		messages.Success("%q is now the default project for profile %q", def, prof)
+		messages.Success("%q is now the default project for profile %q", def, p.Name)
 	}
+	return nil
 }
 
-func useCluster(cmd *cobra.Command, args []string) {
+func useCluster(ctx context.Context, cmd *cobra.Command, args []string, p *profile.Profile) error {
 	var def string
 	if len(args) > 0 {
 		def = args[0]
 	}
-	prof, _ := cmd.Flags().GetString("profile")
-	if prof == "" {
-		prof = profile.DefaultProfile
-	}
+
 	// retro compatibility
-	err := preferences.Set(prof, func(prefs *preferences.Preferences) { prefs.Kube.DefaultCluster = def })
+	err := preferences.Set(p.Name, func(prefs *preferences.Preferences) { prefs.Kube.DefaultCluster = def })
 	if err != nil {
-		messages.ExitErr(err)
+		return err
 	}
 	if def == "" {
-		messages.Success("The default cluster has been reset for profile %q", prof)
+		messages.Success("The default cluster has been reset for profile %q", p.Name)
 	} else {
-		messages.Success("%q is now the default cluster for profile %q", def, prof)
+		messages.Success("%q is now the default cluster for profile %q", def, p.Name)
 	}
+	return nil
 }
