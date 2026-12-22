@@ -11,6 +11,7 @@ import (
 	"fmt"
 
 	"github.com/outscale/octl/pkg/messages"
+	"github.com/outscale/octl/pkg/preferences"
 	"github.com/outscale/octl/pkg/update"
 	"github.com/spf13/cobra"
 )
@@ -19,9 +20,23 @@ import (
 var updateCmd = &cobra.Command{
 	Use:   "update",
 	Short: "Update octl to the latest version",
+	Long: `--preview will configure octl to download preview versions for this commands and all future updates.
+Use --preview=false to return to official versions.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		var opts []update.UpdateOption
+		pre := cmd.Flags().Lookup("preview")
+		if pre != nil && pre.Changed {
+			val, _ := cmd.Flags().GetBool("preview")
+			_ = preferences.Set("", func(prefs *preferences.Preferences) {
+				prefs.Update.AllowPrereleases = val
+				if val {
+					messages.Info("octl will now update to preview releases")
+				} else {
+					messages.Info("octl will now update to official releases")
+				}
+			})
+		}
 
+		var opts []update.UpdateOption
 		if cmd.Flag("ignore-signature-verification").Value.String() == "true" {
 			opts = append(opts, update.WithIgnoreSignature())
 		}
@@ -41,4 +56,5 @@ func init() {
 
 	updateCmd.Flags().Bool("ignore-signature-verification", false, "Ignore signature verification for the update")
 	updateCmd.Flags().Bool("ignore-digest-verification", false, "Ignore digest verification for the update")
+	updateCmd.Flags().Bool("preview", false, "Update to preview releases")
 }

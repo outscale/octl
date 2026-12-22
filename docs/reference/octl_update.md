@@ -2,6 +2,11 @@
 
 Update octl to the latest version
 
+### Synopsis
+
+--preview will configure octl to download preview versions for this commands and all future updates.
+Use --preview=false to return to official versions.
+
 ```
 octl update [flags]
 ```
@@ -12,6 +17,7 @@ octl update [flags]
   -h, --help                            help for update
       --ignore-digest-verification      Ignore digest verification for the update
       --ignore-signature-verification   Ignore signature verification for the update
+      --preview                         Update to preview releases
 ```
 
 ### Options inherited from parent commands

@@ -29,12 +29,12 @@ func installGHRedirect(t *testing.T, rel update.RepositoryRelease) {
 		_ = json.NewEncoder(w).Encode(rel)
 	}))
 
-	real := update.GhURL
-	update.GhURL = srv.URL
+	real := update.GhLatestURL
+	update.GhLatestURL = srv.URL
 
 	t.Cleanup(func() {
 		srv.Close()
-		update.GhURL = real
+		update.GhLatestURL = real
 	})
 }
 

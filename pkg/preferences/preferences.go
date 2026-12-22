@@ -18,8 +18,13 @@ type Kube struct {
 	DefaultCluster string `yaml:"default_cluster,omitempty"`
 }
 
+type Update struct {
+	AllowPrereleases bool `yaml:"allow_prereleases,omitempty"`
+}
+
 type Preferences struct {
-	Kube Kube `yaml:"kube,omitzero"`
+	Kube   Kube   `yaml:"kube,omitzero"`
+	Update Update `yaml:"update,omitzero"`
 }
 
 type File struct {
@@ -52,12 +57,13 @@ func Load() (File, error) {
 	return pf, nil
 }
 
+// Get returns a preference (merge from global and per profile). Use "" to restrict to global preferences.
 func Get(profile string) (Preferences, error) {
 	pf, err := Load()
 	if err != nil {
 		return Preferences{}, fmt.Errorf("unable to load preferences: %w", err)
 	}
-	if pf.PerProfile == nil {
+	if pf.PerProfile == nil || profile == "" {
 		return pf.Global, nil
 	}
 	prefs := pf.PerProfile[profile]
@@ -68,17 +74,22 @@ func Get(profile string) (Preferences, error) {
 	return prefs, nil
 }
 
+// Set sets a preference. Use "" to set a global preference.
 func Set(profile string, fn func(prefs *Preferences)) error {
 	pf, err := Load()
 	if err != nil {
 		return fmt.Errorf("unable to load preferences: %w", err)
 	}
-	if pf.PerProfile == nil {
-		pf.PerProfile = map[string]Preferences{}
+	if profile == "" {
+		fn(&pf.Global)
+	} else {
+		if pf.PerProfile == nil {
+			pf.PerProfile = map[string]Preferences{}
+		}
+		pref := pf.PerProfile[profile]
+		fn(&pref)
+		pf.PerProfile[profile] = pref
 	}
-	pref := pf.PerProfile[profile]
-	fn(&pref)
-	pf.PerProfile[profile] = pref
 	return pf.Save()
 }
 
