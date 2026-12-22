@@ -133,16 +133,17 @@ func TestProfileList(t *testing.T) {
 func TestMultiprofile(t *testing.T) {
 	path := configFilePath(t, "multi.json")
 	cf := configFile(t, path)
-	err := cf.AddProfile(profile.Profile{Name: "foo"})
+	err := cf.AddProfile(profile.Profile{Name: "foo", AccessKey: "foo", SecretKey: "foo"})
 	require.NoError(t, err)
-	err = cf.AddProfile(profile.Profile{Name: "bar"})
+	err = cf.AddProfile(profile.Profile{Name: "bar", AccessKey: "bar", SecretKey: "bar"})
 	require.NoError(t, err)
 	err = cf.Save()
 	require.NoError(t, err)
 
 	t.Run("Multiple profiles can be queried by name", func(t *testing.T) {
 		buf := run(t, []string{"profile", "current", "--config", path, "-o", "yaml", "--profile", "foo,bar"}, nil)
-		assert.Equal(t, `endpoints:
+		assert.Equal(t, `access_key: foo
+endpoints:
   api: https://api.eu-west-2.outscale.com/api/v1
   direct_link: https://directlink.eu-west-2.outscale.com
   eim: https://eim.eu-west-2.outscale.com
@@ -153,8 +154,10 @@ func TestMultiprofile(t *testing.T) {
 name: foo
 protocol: https
 region: eu-west-2
+secret_key: '[REDACTED]'
 tls_skip_verify: false
 
+access_key: bar
 endpoints:
   api: https://api.eu-west-2.outscale.com/api/v1
   direct_link: https://directlink.eu-west-2.outscale.com
@@ -166,13 +169,15 @@ endpoints:
 name: bar
 protocol: https
 region: eu-west-2
+secret_key: '[REDACTED]'
 tls_skip_verify: false
 
 `, string(buf))
 	})
 	t.Run("Multiple profiles can be queried with -A", func(t *testing.T) {
 		buf := run(t, []string{"profile", "current", "--config", path, "-o", "yaml", "-A"}, nil)
-		assert.Equal(t, `endpoints:
+		assert.Equal(t, `access_key: bar
+endpoints:
   api: https://api.eu-west-2.outscale.com/api/v1
   direct_link: https://directlink.eu-west-2.outscale.com
   eim: https://eim.eu-west-2.outscale.com
@@ -183,8 +188,10 @@ tls_skip_verify: false
 name: bar
 protocol: https
 region: eu-west-2
+secret_key: '[REDACTED]'
 tls_skip_verify: false
 
+access_key: foo
 endpoints:
   api: https://api.eu-west-2.outscale.com/api/v1
   direct_link: https://directlink.eu-west-2.outscale.com
@@ -196,6 +203,7 @@ endpoints:
 name: foo
 protocol: https
 region: eu-west-2
+secret_key: '[REDACTED]'
 tls_skip_verify: false
 
 `, string(buf))
