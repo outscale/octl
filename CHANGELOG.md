@@ -1,5 +1,19 @@
 # 📜 Changelog
 
+## [v0.0.39-preview.2](https://github.com/outscale/octl/releases/tag/v0.0.39-preview.2) - 2026-12-30
+
+### ✨ Added
+* ✨ feat(storage): sync command by @ryohkhn in https://github.com/outscale/octl/pull/449
+### 🐛 Fixed
+* 🐛 fix(kube): project/cluster use took the wrong profile by @jfbus in https://github.com/outscale/octl/pull/450
+### 📦 Dependency updates
+* ⬆️ deps(gomod): update module github.com/itchyny/gojq to v0.12.21 by @Open-Source-Bot in https://github.com/outscale/octl/pull/451
+* ⬆️ deps(gomod): update module golang.org/x/tools to v0.54.0 by @Open-Source-Bot in https://github.com/outscale/octl/pull/455
+### 🌱 Others
+* 🚸 ux: update to preview releases by @jfbus in https://github.com/outscale/octl/pull/447
+* ✅ tests: add unit tests by @jfbus in https://github.com/outscale/octl/pull/445
+
+
 ## [v0.0.38](https://github.com/outscale/octl/releases/tag/v0.0.38) - 2026-12-16
 
 ### ✨ Added
